@@ -25,7 +25,7 @@ partie.demander("tom111", { type: "entrer", secret: "secret2", nom: "Tom", avata
 """
 ETAT = """() => {
   const z = visualViewport, r = {};
-  for (const s of ["body", "#jeu", "#revele", "#buzz", "#classement", "#podium", "#salon", ".pochette", "#rv-titre", "#rv-suite", ".platine", "#numero"]) {
+  for (const s of ["body", "#jeu", "#revele", "#buzz", "#classement", "#podium", "#salon", ".pochette", "#rv-titre", "#scene", ".platine", "#numero"]) {
     const b = document.querySelector(s).getBoundingClientRect();
     r[s] = [b.left, b.top].map(Math.round).join();
   }

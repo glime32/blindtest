@@ -69,10 +69,10 @@ async function budget() {
   const style = css => `(() => { let e = document.getElementById("essai-css") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "essai-css" })); e.textContent = ${JSON.stringify(css)}; })()`;
   const l = [
     ["tout allumé"], ["sans ondes", "#ondes { display: none }"], ["ondes sans rotation", "#ondes { animation: none }"], ["ondes sans adoucir", "#ondes canvas { transition: none !important }"],
-    ["sans vinyle", ".disque { display: none }"], ["vinyle arrêté", ".disque svg { animation: none }"], ["sans barre", ".temps { display: none }"], ["sans joueurs", "#joueurs { display: none }"],
+    ["sans vinyle", ".disque { display: none }"], ["vinyle arrêté", ".disque svg { animation: none }"], ["sans barre", ".temps { display: none }"], ["sans joueurs", "#scene { display: none }"],
     ["sans calcul du son", "", "Son.vrai = Son.spectre, Son.spectre = () => new Uint8Array(128)", "Son.spectre = Son.vrai"],
     ["sans envoi aux tels", "", "salle.vrai = salle.publier, salle.publier = () => {}", "salle.publier = salle.vrai"],
-    ["tout éteint", "#ondes, .disque, .temps, #joueurs { display: none }"],
+    ["tout éteint", "#ondes, .disque, .temps, #scene { display: none }"],
   ];
   for (const mode of ["qcm", "texte"]) {
     const jouer = async () => { if (await lire("v.phase === 'ecoute' && v.reste > 6000")) return; if (await lire("v.phase !== 'salon'")) await lire("void partie.commander({ type: 'salon' })"); await lire(`['mode:${mode}', 'manches:10', 'duree:30'].forEach(x => { const [cle, y] = x.split(':'); partie.commander({ type: 'regler', cle, v: +y || y }); }), void partie.commander({ type: 'lancer' })`); await jusqua("v.phase === 'ecoute'", 40); await pause(2500); };
