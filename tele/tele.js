@@ -54,9 +54,19 @@ async function tirer(url) {
 // La pochette est décodée d'avance : à la révélation, il n'y a plus qu'à la poser.
 async function image(url) {
   const i = new Image();
+  i.crossOrigin = "anonymous"; // sans quoi ses couleurs ne se lisent pas
   i.src = url;
   await Promise.race([i.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 5000))]);
   return i;
+}
+const petite = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+petite.canvas.width = petite.canvas.height = 16;
+function couleurs(i) {
+  try {
+    petite.clearRect(0, 0, 16, 16);
+    petite.drawImage(i, 0, 0, 16, 16);
+    return Couleurs.choisir(petite.getImageData(0, 0, 16, 16).data);
+  } catch { return { fond: ORANGE, encre: "#000000", accent: "#000000" }; }
 }
 const musique = creerMusique({
   tirer,
@@ -65,6 +75,7 @@ const musique = creerMusique({
     while (v && v.phase !== "chargement" && performance.now() - passe < 900) await new Promise(ok => setTimeout(ok, 150));
     const [son, i] = await Promise.all([Son.preparer(octets), image(pochette)]);
     son.pochette = i;
+    son.couleurs = couleurs(i);
     return son;
   },
 });
@@ -265,7 +276,7 @@ function verdict(boite, j, viser) {
 
 // La réponse est mise en place hors de l'écran pendant l'écoute : pochette et textes sont déjà dessinés
 // quand il faut la montrer. Rien n'en part vers les téléphones.
-let preparee = -1;
+let preparee = -1, habit = null;
 function preparerReponse() {
   const m = partie.reponse();
   if (!m || preparee === m.cle) return;
@@ -279,13 +290,15 @@ function preparerReponse() {
   $("trouves").className = "";
   $("trouves").innerHTML = "";
   $("attend").hidden = true;
-  if (v.reglages.mode !== "buzzer") return teindre(ORANGE);
+  habit = m.son && m.son.couleurs || { fond: ORANGE, encre: "#000000", accent: "#000000" };
+  for (const e of [$("revele"), $("ensuite")]) for (const c of ["fond", "encre", "accent"]) e.style.setProperty("--" + c, habit[c]);
+  if (v.reglages.mode !== "buzzer") return teindre(habit.fond);
   verdict($("verdict"), true);
   $("buzz-reste").textContent = 10;
 }
 function revele() {
   preparerReponse();
-  teindre(ORANGE);
+  teindre(habit.fond);
 }
 function trouves() {
   const j = v.attend && joueur(v.attend);

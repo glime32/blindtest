@@ -1,10 +1,11 @@
 // L'essai sur la vraie télé : l'appli y est lancée avec son inspecteur, des téléphones simulés jouent par les vrais relais.
 //   aerotizen --tv ADRESSE inspect BlindTest1.BlindTest --port 9222     (dans un autre terminal)
 //   node essais/tele.mjs [ADRESSE] [PORT]
+//   node essais/tele.mjs [ADRESSE] [PORT] budget     cherche ce qui coûte des images pendant l'écoute
 // Affiche l'appli et joue du son pendant une minute environ.
 import { readFileSync } from "node:fs";
 const R = new URL("..", import.meta.url).pathname;
-const [adresse = "", port = 9222] = process.argv.slice(2);
+const [adresse = "", port = 9222, quoi = ""] = process.argv.slice(2);
 const pause = ms => new Promise(r => setTimeout(r, ms));
 let rates = 0;
 const dire = (quoi, bon, plus = "") => { if (!bon) rates++; console.log(bon ? "ok  " : "RATÉ", quoi, plus); };
@@ -58,10 +59,35 @@ dire("quatre téléphones entrés", (await lire("v.joueurs.length")) === 4, "sal
 const d = performance.now(); await tels[3].faire({ type: "heure" });
 console.log("     aller-retour par le relais :", Math.round(performance.now() - d), "ms");
 
-process.on("uncaughtException", async e => { console.log("ARRÊT :", e.message); if (sienne) await rendre().catch(() => {}); process.exit(1); });
+const arreter = async e => { console.log("ARRÊT :", e.message || e); if (sienne) await rendre().catch(() => {}); process.exit(1); };
+process.on("uncaughtException", arreter);
+process.on("SIGTERM", arreter);
 
 const chef = tels[0];
-for (const mode of ["qcm", "texte", "buzzer", "voix"]) {
+// Un élément éteint à la fois : celui qui rend le plus d'images est le plus cher.
+async function budget() {
+  const style = css => `(() => { let e = document.getElementById("essai-css") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "essai-css" })); e.textContent = ${JSON.stringify(css)}; })()`;
+  const l = [
+    ["tout allumé"], ["sans ondes", "#ondes { display: none }"], ["ondes sans rotation", "#ondes { animation: none }"], ["ondes sans adoucir", "#ondes canvas { transition: none !important }"],
+    ["sans vinyle", ".disque { display: none }"], ["vinyle arrêté", ".disque svg { animation: none }"], ["sans barre", ".temps { display: none }"], ["sans joueurs", "#joueurs { display: none }"],
+    ["sans calcul du son", "", "Son.vrai = Son.spectre, Son.spectre = () => new Uint8Array(128)", "Son.spectre = Son.vrai"],
+    ["sans envoi aux tels", "", "salle.vrai = salle.publier, salle.publier = () => {}", "salle.publier = salle.vrai"],
+    ["tout éteint", "#ondes, .disque, .temps, #joueurs { display: none }"],
+  ];
+  for (const mode of ["qcm", "texte"]) {
+    const jouer = async () => { if (await lire("v.phase === 'ecoute' && v.reste > 6000")) return; if (await lire("v.phase !== 'salon'")) await lire("void partie.commander({ type: 'salon' })"); await lire(`['mode:${mode}', 'manches:10', 'duree:30'].forEach(x => { const [cle, y] = x.split(':'); partie.commander({ type: 'regler', cle, v: +y || y }); }), void partie.commander({ type: 'lancer' })`); await jusqua("v.phase === 'ecoute'", 40); await pause(2500); };
+    const notes = l.map(() => []);
+    for (let tour = 0; tour < 2; tour++) for (const [i, [, css = "", avant = "0", apres = "0"]] of l.entries()) {
+      await jouer();
+      await lire(style(css)); await lire("void (" + avant + ")"); await pause(250);
+      notes[i].push(await images());
+      await lire("void (" + apres + ")"); await lire(style(""));
+    }
+    console.log(mode); l.forEach(([nom], i) => console.log("    ", nom.padEnd(22), notes[i].join("  ")));
+  }
+}
+if (quoi === "budget") await budget();
+else for (const mode of ["qcm", "texte", "buzzer", "voix"]) {
   await chef.faire({ type: "regler", cle: "mode", v: mode });
   await chef.faire({ type: "regler", cle: "duree", v: 15 });
   await chef.faire({ type: "regler", cle: "manches", v: 10 });
@@ -105,16 +131,18 @@ for (const mode of ["qcm", "texte", "buzzer", "voix"]) {
   await jusqua("v.phase === 'podium'");
   await pause(1500);
 }
-await chef.faire({ type: "regler", cle: "mode", v: "qcm" });
-await chef.faire({ type: "regler", cle: "duree", v: 1 });
-await chef.faire({ type: "lancer" });
-await jusqua("v.phase === 'ecoute'", 40);
-const top = await lire("performance.now()");
-await jusqua("!Son.joue()", 5);
-dire("une seconde de musique", Math.abs(await lire("performance.now()") - top - 1000) < 350, "puis " + await lire("$('reponds').textContent"));
-await pause(1000);
-dire("la salle attend les réponses", await lire("v.phase === 'ecoute' && $('jeu').classList.contains('silence')"));
-await chef.faire({ type: "finir" });
+if (quoi !== "budget") {
+  await chef.faire({ type: "regler", cle: "mode", v: "qcm" });
+  await chef.faire({ type: "regler", cle: "duree", v: 1 });
+  await chef.faire({ type: "lancer" });
+  await jusqua("v.phase === 'ecoute'", 40);
+  const top = await lire("performance.now()");
+  await jusqua("!Son.joue()", 5);
+  dire("une seconde de musique", Math.abs(await lire("performance.now()") - top - 1000) < 350, "puis " + await lire("$('reponds').textContent"));
+  await pause(1000);
+  dire("la salle attend les réponses", await lire("v.phase === 'ecoute' && $('jeu').classList.contains('silence')"));
+  await chef.faire({ type: "finir" });
+}
 dire("aucune erreur dans la page", !erreurs.length, erreurs.join(" ; "));
 if (erreurs.length || rates) console.log("     vérifie avant de quitter");
 if (sienne) await rendre();
