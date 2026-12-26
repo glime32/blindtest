@@ -8,10 +8,11 @@
 set -eu
 ici=$(cd "$(dirname "$0")/.." && pwd)
 CPU=${CPU:-7} MHZ=${MHZ:-1000} PART=${PART:-35}
-exec 9> "${XDG_RUNTIME_DIR:-/tmp}/petit-coeur-$CPU"
-flock -n 9 || { echo "cœur $CPU déjà pris par une autre mesure"; exit 1; }
+# Un seul essai à la fois ; si un autre a laissé le cœur bridé, on remet la fréquence des cœurs voisins.
+exec 9> "${XDG_RUNTIME_DIR:-/tmp}/petit-coeur.verrou"
+flock -w 600 9
 f=/sys/devices/system/cpu/cpu$CPU/cpufreq
-avant=$(cat "$f/scaling_max_freq")
+avant=$(sort -n /sys/devices/system/cpu/cpu[4-7]/cpufreq/scaling_max_freq | tail -1)
 D=$(mktemp -d)
 remettre() { echo "$avant" | sudo -n tee "$f/scaling_max_freq" > /dev/null; rm -r "$D"; echo "cœur $CPU remis à $(($(cat "$f/scaling_max_freq") / 1000)) MHz"; }
 trap remettre EXIT
