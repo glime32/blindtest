@@ -5,7 +5,8 @@ const { normaliser, comparer, meilleur } = Texte;
 
 const MODES = ["qcm", "buzzer", "texte", "voix"];
 const MANCHES = [10, 15, 20, 30];
-const DUREES = [15, 20, 30];
+const DUREES = [1, 5, 10, 15, 20, 30];
+const APRES = 10000; // après 1, 5 ou 10 secondes de musique, le temps qui reste pour répondre
 const AVATARS = 12;
 const REPONDRE = 10000; // le temps de parler après un buzz
 const TOP = { id: "top", nom: "Top du moment", type: "chanson", playlist: 1109890291 };
@@ -96,6 +97,8 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   const themes = morceaux.themes.concat(TOP);
   const themeDe = id => themes.find(t => t.id === id) || reglages.libres.find(t => t.id === id);
   const manche = () => manches[n];
+  const apres = () => reglages.duree < 15 ? APRES : 0;
+  const duree = () => reglages.duree * 1000 + apres();
   const enJeu = () => [...joueurs.values()];
   const actifs = () => enJeu().filter(j => j.ici);
 
@@ -205,7 +208,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
 
   function compter() {
     phase = "compte";
-    dans(n === 0 ? 3600 : 1900, ecouter);
+    dans(n === 0 ? 3600 : 3000, ecouter);
     diffuser();
   }
 
@@ -213,14 +216,14 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     phase = "ecoute";
     const m = manche();
     m.trouvees = {};
-    dans(reglages.duree * 1000, reveler);
+    dans(duree(), reveler);
     diffuser();
   }
 
   // « quand » est l'heure d'appui dite par le téléphone : au mieux une seconde et demie avant sa réception.
   const temps = quand => {
     const retard = Number.isFinite(quand) ? Math.min(1500, Math.max(0, Date.now() - quand)) : 0;
-    return Math.max(0, reglages.duree * 1000 - (reste() + retard) * vitesse);
+    return Math.max(0, duree() - (reste() + retard) * vitesse);
   };
   const reponse = j => {
     const r = manche().reponses;
@@ -293,7 +296,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
       }, 300);
     }
     if (!buzz.appuis.some(x => x.id === j.id)) {
-      buzz.appuis.push({ id: j.id, temps: Math.max(0, reglages.duree * 1000 - (buzz.reste + buzz.depuis - appui) * vitesse) });
+      buzz.appuis.push({ id: j.id, temps: Math.max(0, duree() - (buzz.reste + buzz.depuis - appui) * vitesse) });
     }
     diffuser();
   }
@@ -331,7 +334,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
 
   function points(r, m) {
     if (!r) return { gain: 0, juste: false };
-    const part = t => 1 - Math.min(1, t / (reglages.duree * 1000));
+    const part = t => 1 - Math.min(1, t / duree());
     if (reglages.mode === "qcm") {
       const juste = r.choix === m.bonne;
       return { gain: juste ? dizaine(300 + 700 * part(r.temps)) : 0, juste };
@@ -556,6 +559,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     const montre = m && (phase === "revele" || phase === "classement");
     const v = {
       phase, erreur, hote, pause, manche: n + 1, total, reste: Math.round(reste()), gele: !!minuteur && !minuteur.id,
+      duree: duree(), apres: apres(),
       reglages: { ...reglages, libres: reglages.libres.map(({ id, nom, type }) => ({ id, nom, type })) },
       themes: themes.map(({ id, nom }) => ({ id, nom })),
       joueurs: [...joueurs.values()].map(j => {

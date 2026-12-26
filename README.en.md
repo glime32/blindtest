@@ -10,11 +10,13 @@ A party music quiz for Samsung TVs (Tizen). The TV plays the music and shows the
 
 1. Open the app on the TV: it shows a QR code and a four-letter code.
 2. Everyone scans it, then picks a name and a character. The first one in is the host and sets up the game from their phone, or with the TV remote.
-3. The music starts and the TV says what to find: film, series, cartoon, anime, or artist and title. Four ways to play:
+3. The TV announces the theme of the track and what to find (film, series, cartoon, anime, or artist and title), then the music starts. Four ways to play:
    - **4 choix**: the faster you answer, the more you score (1000 down to 300). Three right answers in a row give ×1.5, five give ×2.
    - **Buzzer**: the first to buzz stops the music and has ten seconds to speak. Then the answer shows and the host says if it was right.
    - **Clavier**: everyone types on their phone. Typos are fine, and the first to find it gets a bonus.
    - **Voix haute**: no buzzer, no choices, the TV gives the answer at the end. Works without any phone.
+
+You choose how long the music plays, from 30 seconds down to one. At 1, 5 or 10 seconds the music stops and everyone has 10 more seconds to answer.
 
 ![A round](docs/manche.webp)
 ![Phones](docs/tels.webp)

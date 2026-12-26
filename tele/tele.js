@@ -181,15 +181,16 @@ function salon() {
   boutons($("themes"), v.themes.concat(r.libres), id => r.themes.includes(id), id => regler("theme", id));
   boutons($("modes"), MODES, id => r.mode === id, id => regler("mode", id));
   boutons($("manches"), [10, 15, 20, 30].map(n => ({ id: n, nom: String(n) })), id => r.manches === id, id => regler("manches", id));
-  boutons($("durees"), [15, 20, 30].map(n => ({ id: n, nom: String(n) })), id => r.duree === id, id => regler("duree", id));
+  boutons($("durees"), [1, 5, 10, 15, 20, 30].map(n => ({ id: n, nom: String(n) })), id => r.duree === id, id => regler("duree", id));
   const eteint = $("lancer").disabled;
   $("lancer").disabled = (!ici.length && r.mode !== "voix") || !r.themes.length;
   if (eteint && !$("lancer").disabled && !navigue && !fenetre.ouverte) viser();
   $("salon-aide").classList.toggle("erreur", !!v.erreur);
-  $("salon-aide").textContent = v.erreur || (!r.themes.length ? "Choisis un thème." : AIDES[r.mode]);
+  $("salon-aide").textContent = v.erreur || (!r.themes.length ? "Choisis un thème." : AIDES[r.mode] + (v.apres ? ` ${r.duree} s de musique, puis ${v.apres / 1000} s pour répondre.` : ""));
 }
 
-const DIRE = { chanson: "Artiste et titre", titre: "Titre", film: "Film", serie: "Série", dessin: "Dessin animé", anime: "Anime" };
+const DIRE = { chanson: "Artiste et titre", titre: "Titre", film: "Film", serie: "Série", dessin: "Dessin animé", anime: "Anime", jeu: "Jeu vidéo" };
+const REDIT = ["anime", "jeu"]; // le nom du thème le dit déjà
 const CIBLES = { artiste: "Artiste", titre: "Titre", oeuvre: "Trouvé" };
 const CONSIGNES = { buzzer: "Buzze dès que tu sais.", texte: "Écris sur ton tel.", voix: "Dis-le à voix haute." };
 
@@ -199,6 +200,9 @@ function manche() {
   $("theme").textContent = v.theme;
   $("question").textContent = DIRE[v.genre];
   $("jeu").dataset.mode = mode;
+  $("reponds").textContent = v.apres ? v.apres / 1000 + " secondes pour répondre" : "";
+  $("butee").hidden = !v.apres;
+  $("butee").style.left = v.apres / v.duree * 100 + "%";
   const cle = v.manche + mode;
   const p = $("propositions");
   if (p.dataset.cle !== cle) {
@@ -219,9 +223,15 @@ function manche() {
 }
 
 function compte() {
-  const c = $("chiffre");
-  const montrer = (t, texte) => { c.textContent = t; c.className = texte ? "texte" : ""; c.offsetWidth; c.classList.add("bat"); };
-  if (v.manche > 1) { montrer(v.manche === v.total ? "Dernière manche" : "Manche " + v.manche, true); return plusTard(1000, () => Son.effet.compte()); }
+  const c = $("chiffre"), premier = v.manche === 1;
+  const montrer = t => { c.textContent = t; c.className = ""; c.offsetWidth; c.className = "bat"; };
+  $("compte").classList.toggle("premier", premier);
+  $("compte-manche").textContent = premier ? "" : v.manche === v.total ? "Dernière manche" : `Manche ${v.manche} sur ${v.total}`;
+  $("compte-theme").textContent = v.theme;
+  $("compte-theme").className = v.theme.length > 18 ? "long" : "";
+  $("compte-dire").textContent = REDIT.includes(v.genre) ? "" : DIRE[v.genre];
+  c.hidden = !premier;
+  if (!premier) return plusTard(2000, () => Son.effet.compte());
   [3, 2, 1].forEach((n, i) => plusTard(200 + i * 1100, () => { montrer(n); Son.effet.compte(); }));
   c.textContent = "";
 }
@@ -329,7 +339,7 @@ function podium() {
 
 /* ce qui bouge */
 function barre() {
-  const b = $("barre"), total = v.reglages.duree * 1000;
+  const b = $("barre"), total = v.duree;
   for (const a of b.getAnimations()) a.cancel();
   fin = performance.now() + v.reste;
   b.style.transform = `scaleX(${v.reste / total})`;
@@ -357,13 +367,14 @@ const couronnes = Array.from({ length: COURONNES }, (_, g) => {
   $("ondes").append(c);
   return c;
 });
-let ecrit = "", presse = false, battement = null;
+let ecrit = "", presse = false, tu = false, battement = null;
+const muet = oui => $("jeu").classList.toggle("silence", tu = oui);
 function battre() {
   if (!v || v.phase !== "ecoute") {
     clearInterval(battement);
     battement = null;
     tailles.fill(0);
-    return;
+    return muet(false);
   }
   const s = Son.joue() ? Son.spectre() : null;
   for (let k = 0; k < COURONNES; k++) {
@@ -372,7 +383,9 @@ function battre() {
     couronnes[k].style.transform = `scale(${(0.75 + tailles[k] * tailles[k] * 0.25).toFixed(3)})`;
   }
   const reste = v.gele ? v.reste : fin - performance.now();
-  const n = String(Math.max(0, Math.ceil(reste / 1000)));
+  const silence = v.apres > 0 && reste <= v.apres;
+  if (silence !== tu) muet(silence);
+  const n = String(Math.max(0, Math.ceil((silence ? reste : reste - v.apres) / 1000)));
   if (n !== ecrit) $("secondes").textContent = ecrit = n;
   if (reste < 5000 !== presse) $("jeu").classList.toggle("presse", presse = !presse);
 }
@@ -401,8 +414,8 @@ function confettis() {
 function sons(change) {
   const p = v.phase, a = avant ? avant.phase : "";
   if (change) {
-    if (p === "ecoute" && a !== "buzz") { const s = partie.son(); if (s && s.son) Son.jouer(s.son); }
-    else if (p === "ecoute" || p === "revele") Son.reprendre();
+    if (p === "ecoute" && a !== "buzz") { const s = partie.son(); if (s && s.son) Son.jouer(s.son, v.reglages.duree); }
+    else if (p === "ecoute" || p === "revele") Son.reprendre(p === "revele");
     else if (p === "buzz") { Son.pause(); Son.effet.buzz(); }
     else Son.couper(0.5);
   }
@@ -580,13 +593,13 @@ async function chauffer() {
   $("rangs").innerHTML = `<li class="un" style="transform:none"><span class="rang">1</span>${tete(1)}<span class="nom">a</span></li>`;
   $("marches").innerHTML = `<div class="marche p1">${tete(2)}<div class="bloc">1<span>1</span></div></div>`;
   $("buzz-qui").innerHTML = Avatars.dessin(3);
-  for (const [ou, texte] of [["buzz-nom", "Abc"], ["buzz-reste", "10"], ["rv-titre", "Abcdefg"], ["rv-artiste", "Hij"], ["chiffre", "3"], ["question", "Film"], ["secondes", "20"]]) $(ou).textContent = texte;
+  for (const [ou, texte] of [["buzz-nom", "Abc"], ["buzz-reste", "10"], ["rv-titre", "Abcdefg"], ["rv-artiste", "Hij"], ["chiffre", "3"], ["compte-theme", "Abc"], ["reponds", "10 secondes"], ["question", "Film"], ["secondes", "20"]]) $(ou).textContent = texte;
   for (const p of ["salon", "compte", "ecoute", "revele", "buzz", "classement", "podium"]) {
     document.body.dataset.ecran = p;
     await new Promise(ok => setTimeout(ok, 90));
   }
   document.body.dataset.ecran = "ouverture";
-  for (const ou of ["trouves", "rangs", "marches", "buzz-qui", "buzz-nom", "rv-titre", "rv-artiste", "chiffre"]) $(ou).innerHTML = "";
+  for (const ou of ["trouves", "rangs", "marches", "buzz-qui", "buzz-nom", "rv-titre", "rv-artiste", "chiffre", "compte-theme", "reponds"]) $(ou).innerHTML = "";
   c.remove("chauffe");
 }
 const chaude = chauffer().catch(() => {});

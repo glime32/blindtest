@@ -199,6 +199,29 @@ async function pannes() {
   await attendre(() => u.v.phase === "salon" && u.v.erreur, "message d'erreur au salon");
 }
 
+// Une seconde de musique, puis dix pour répondre : le buzz et les points comptent sur les onze.
+async function court() {
+  const t = table(undefined, 12);
+  t.entrer("lea111", "Léa"); t.entrer("tom111", "Tom");
+  t.faire("lea111", { type: "regler", cle: "duree", v: 1 });
+  t.faire("lea111", { type: "lancer" });
+  await t.phase("compte");
+  assert.ok(t.v.theme, "le thème est annoncé avant la musique");
+  await t.phase("ecoute");
+  assert.deepEqual([t.v.duree, t.v.apres], [11000, 10000]);
+  await pause(300);
+  assert.equal(t.v.phase, "ecoute", "la musique est finie, on répond encore");
+  t.faire("lea111", { type: "choix", i: bonne(t) });
+  t.faire("tom111", { type: "choix", i: (bonne(t) + 1) % 4 });
+  assert.ok(t.v.joueurs[0].gain > 600 && t.v.joueurs[0].gain < 850, "points " + t.v.joueurs[0].gain);
+  t.faire("lea111", { type: "suivant" });
+  await attendre(() => t.v.phase === "ecoute" && t.v.manche === 2, "manche 2");
+  const d = Date.now();
+  await t.phase("revele");
+  assert.ok(Math.abs(Date.now() - d - 917) < 80, "onze secondes en tout : " + (Date.now() - d));
+  t.p.fermer();
+}
+
 // Tous les morceaux avec TOUT=1, un sur six sinon (long sur un petit processeur).
 function choix() {
   const pas = process.env.TOUT ? 1 : 6;
@@ -215,7 +238,7 @@ function choix() {
   }
 }
 
-const essais = { qcm, ecriture, buzzer, dixSecondes, voix, pannes, choix };
+const essais = { qcm, ecriture, buzzer, dixSecondes, voix, court, pannes, choix };
 const res = await Promise.allSettled(Object.values(essais).map(f => f()));
 res.forEach((r, i) => console.log(Object.keys(essais)[i].padEnd(12), r.status === "fulfilled" ? "ok" : "RATÉ " + r.reason.stack.split("\n").slice(0, 4).join("\n   ")));
 process.exit(res.every(r => r.status === "fulfilled") ? 0 : 1);

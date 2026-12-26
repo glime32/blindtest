@@ -31,6 +31,11 @@ await jusqua("document.body.dataset.ecran === 'salon'");
 console.log("    ", await lire("navigator.userAgent"));
 await lire("prete");
 console.log("     musique :", await lire("enService") ? "par le petit service" : "directement, petit service pas lancé");
+// La télé affiche 50 ou 60 images par seconde : on la mesure au repos, et le jeu doit suivre.
+const images = () => lire("new Promise(ok => { let k = 0; const d = performance.now(); (function f() { k++; performance.now() - d < 2000 ? requestAnimationFrame(f) : ok(Math.round(k / 2)); })(); })");
+const ecran = await images();
+dire("écran de la télé, images par seconde au repos", ecran >= 48, ecran);
+const droite = async ou => { const z = await lire("[visualViewport.scale, visualViewport.width, scrollX, scrollY].join(' ')"); dire(ou + " : la page ne rétrécit pas", z === "1 1920 0 0", z); };
 const code = await lire("salle.code");
 const tels = [];
 for (const [i, nom] of ["Essai 1", "Essai 2", "Essai 3", "Essai 4"].entries()) {
@@ -55,8 +60,8 @@ for (const mode of ["qcm", "texte", "buzzer", "voix"]) {
   const son = await lire("({ etat: Son.ctx.state, joue: Son.joue(), force: Math.max(...Son.spectre()), hz: Son.ctx.sampleRate })");
   dire(mode + " : la musique sort", son.etat === "running" && son.joue && son.force > 40, JSON.stringify(son));
   {
-    const ips = await lire("new Promise(ok => { let k = 0; const d = performance.now(); (function f() { k++; performance.now() - d < 2000 ? requestAnimationFrame(f) : ok(Math.round(k / 2)); })(); })");
-    dire(mode + " : images par seconde", ips >= 55, ips);
+    const ips = await images();
+    dire(mode + " : images par seconde", ips >= ecran * 0.93, ips);
   }
   const b = await lire("({ i: partie.triche().bonne, p: partie.triche().piste })");
   if (mode === "qcm") await Promise.all(tels.map((t, i) => t.faire({ type: "choix", i: i < 2 ? b.i : (b.i + 1) % 4 })));
@@ -77,15 +82,28 @@ for (const mode of ["qcm", "texte", "buzzer", "voix"]) {
   await jusqua("v.phase === 'revele'", 20);
   const g = await lire("v.joueurs.map(j => j.gain)");
   dire(mode + " : points", mode === "qcm" ? g[0] > 300 && g[1] > 300 && !g[2] && !g[3] : mode === "texte" ? g.every(x => x > 300) : mode === "voix" ? g.every(x => !x) : g[1] === 1000 && !g[2], g.join(" "));
-  await pause(2000);
+  await pause(700);
+  for (let i = 0; i < 2; i++) { await chef.faire({ type: "pause" }); await pause(350); }
+  await droite(mode + ", pause sur la réponse");
+  await pause(700);
   const avant = await lire("performance.now()");
   await chef.faire({ type: "suivant" });
   await jusqua("v.phase === 'ecoute' && v.manche === 2", 20);
-  console.log("     morceau suivant prêt sans attente :", Math.round(await lire("performance.now()") - avant), "ms, dont 1900 d'annonce");
+  console.log("     morceau suivant prêt sans attente :", Math.round(await lire("performance.now()") - avant), "ms, dont 3000 d'annonce");
   await chef.faire({ type: "finir" });
   await jusqua("v.phase === 'podium'");
   await pause(1500);
 }
+await chef.faire({ type: "regler", cle: "mode", v: "qcm" });
+await chef.faire({ type: "regler", cle: "duree", v: 1 });
+await chef.faire({ type: "lancer" });
+await jusqua("v.phase === 'ecoute'", 40);
+const top = await lire("performance.now()");
+await jusqua("!Son.joue()", 5);
+dire("une seconde de musique", Math.abs(await lire("performance.now()") - top - 1000) < 350, "puis " + await lire("$('reponds').textContent"));
+await pause(1000);
+dire("la salle attend les réponses", await lire("v.phase === 'ecoute' && $('jeu').classList.contains('silence')"));
+await chef.faire({ type: "finir" });
 dire("aucune erreur dans la page", !erreurs.length, erreurs.join(" ; "));
 if (erreurs.length || rates) console.log("     vérifie avant de quitter");
 await lire("quitter()");

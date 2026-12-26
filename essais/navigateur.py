@@ -23,6 +23,7 @@ threading.Thread(target=web.serve_forever, daemon=True).start()
 SEUL = bool(os.environ.get("SANS_SERVICE"))
 # PAGE_TELS=https://glime32.github.io/blindtest/ : les téléphones ouvrent la page en ligne.
 TELS = os.environ.get("PAGE_TELS") or f"http://127.0.0.1:{PORT}/index.html"
+DUREE = int(os.environ.get("DUREE", 15))
 THEMES = [t for t in os.environ.get("THEMES", "").split(",") if t]
 service = subprocess.Popen(["sleep", "300"] if SEUL else ["node", str(RACINE / "service/index.js")], stderr=subprocess.DEVNULL, env={**os.environ, "PORT": str(PORT + 10)})
 soucis = []
@@ -103,7 +104,7 @@ with sync_playwright() as p:
             dire("service arrêté :", service.wait(5) is not None)
         else:
             for t in THEMES and tele.evaluate("v.reglages.themes") + THEMES: tele.evaluate("t => partie.commander({ type: 'regler', cle: 'theme', v: t })", t)
-            for cle, val in (("mode", MODE), ("manches", 10), ("duree", 15)):
+            for cle, val in (("mode", MODE), ("manches", 10), ("duree", DUREE)):
                 tele.evaluate("a => partie.commander({ type: 'regler', cle: a[0], v: a[1] })", [cle, val])
             tele.wait_for_timeout(400)
             if MODE == "buzzer": photo(tels[0], "tel-hote-buzzer")
@@ -115,7 +116,11 @@ with sync_playwright() as p:
                 if n == 1:
                     tele.wait_for_timeout(1500); photo(tele, "ecoute")
                     for i in (0, 1): photo(tels[i], f"tel-ecoute-{i}")
-                    dire("son joué, énergie :", tele.evaluate("Math.max(...Son.spectre())"))
+                    if DUREE < 10:
+                        tele.wait_for_function("document.querySelector('.silence')", timeout=9000)
+                        dire("musique finie :", not tele.evaluate("Son.joue()"), "reste", tele.inner_text("#secondes")); tele.wait_for_timeout(400); photo(tele, "silence")
+                    else: dire("son joué, énergie :", tele.evaluate("Math.max(...Son.spectre())"))
+                if n == 2: photo(tele, "ecoute-2")
                 for t in tels: attends(t, "n => v && v.manche === n && v.phase === 'ecoute'", n)
                 bon = tele.evaluate("({ i: partie.triche().bonne, t: partie.triche().piste })")
                 if MODE == "qcm":
@@ -151,7 +156,9 @@ with sync_playwright() as p:
                     tele.wait_for_function("v.phase === 'revele' && !v.attend", timeout=5000)
                 phase("revele", 20)
                 if n in (1, 4): tele.wait_for_timeout(1700); photo(tele, f"revele-{n}"); photo(tels[0], f"tel-juste-{n}"); photo(tels[-1], f"tel-dernier-{n}")
+                if n == 1: dire("musique à la réponse :", tele.evaluate("Son.joue()"))
                 tele.keyboard.press("ArrowRight")
+                if n < 4: phase("compte"); tele.wait_for_timeout(900); photo(tele, f"annonce-{n + 1}"); photo(tels[0], f"tel-annonce-{n + 1}")
                 if n == 5 and MODE != "voix": phase("classement"); tele.wait_for_timeout(2300); photo(tele, "classement"); photo(tels[1], "tel-classement"); tele.keyboard.press("ArrowRight")
             phase("podium"); tele.wait_for_timeout(3000); photo(tele, "podium"); photo(tels[0], "tel-podium"); photo(tels[-1], "tel-podium-dernier")
             dire("scores :", tele.evaluate("v.joueurs.map(j => j.nom + ' ' + j.score)"))

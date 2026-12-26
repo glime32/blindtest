@@ -101,7 +101,7 @@ function salon() {
       ${ui.liste ? `<div class="resultats">${ui.liste.map((x, i) => `<button data-a="ajouter" data-v="${i}"><img src="${esc(x.image)}" alt="" loading="lazy"><span><b>${esc(x.nom)}</b><small>${esc(x.detail)}</small></span></button>`).join("") || '<p class="aide">Rien trouvé. Essaie un autre mot.</p>'}</div>` : ""}</div>
     <div class="groupe"><h2>Jeu</h2><div class="choix deux">${boutonsDe("mode", MODES, r.mode)}</div><p class="aide">${AIDES[r.mode]}</p></div>
     <div class="groupe"><h2>Nombre de morceaux</h2><div class="choix egal">${boutonsDe("manches", [10, 15, 20, 30].map(n => [n, n]), r.manches)}</div></div>
-    <div class="groupe"><h2>Secondes d'écoute</h2><div class="choix egal">${boutonsDe("duree", [15, 20, 30].map(n => [n, n]), r.duree)}</div></div>
+    <div class="groupe"><h2>Secondes d'écoute</h2><div class="choix egal">${boutonsDe("duree", [1, 5, 10, 15, 20, 30].map(n => [n, n]), r.duree)}</div>${v.apres ? `<p class="aide">Puis ${v.apres / 1000} secondes sans musique pour répondre.</p>` : ""}</div>
     <div class="groupe"><h2>Joueurs</h2>${gens}</div>
     <div class="bas">${v.erreur ? `<p class="erreur">${esc(v.erreur)}</p>` : ""}<button class="gros" data-a="lancer" ${r.themes.length ? "" : "disabled"}>${r.themes.length ? "Lancer la partie" : "Choisis un thème"}</button></div>`;
 }
@@ -109,7 +109,8 @@ function salon() {
 const haut = j => `<div class="haut">${tete(j.avatar)}<b>${esc(j.nom)}</b><span>${v.reglages.mode === "voix" ? "" : nombre(j.score)}</span></div>`;
 const commandes = () => !hote() ? "" : `<div class="commandes"><button data-a="pause">${v.pause ? "Reprendre" : "Pause"}</button><button data-a="suivant">Suivant</button><button data-a="finir">${ui.finir ? "Sûr ?" : "Arrêter"}</button></div>`;
 const NOMS = { artiste: "Artiste", titre: "Titre", oeuvre: "Réponse" };
-const DIRE = { chanson: "Artiste et titre", titre: "Titre", film: "Film", serie: "Série", dessin: "Dessin animé", anime: "Anime" };
+const DIRE = { chanson: "Artiste et titre", titre: "Titre", film: "Film", serie: "Série", dessin: "Dessin animé", anime: "Anime", jeu: "Jeu vidéo" };
+const REDIT = ["anime", "jeu"];
 
 function ecoute() {
   const j = mien(), mode = v.reglages.mode, debut = `${haut(j)}<div class="temps"><i></i></div><h2 class="dire">${DIRE[v.genre] || ""}</h2>`;
@@ -160,7 +161,7 @@ function page() {
   switch (v.phase) {
     case "salon": return salon();
     case "chargement": return attente("Ça arrive");
-    case "compte": return attente(v.manche === 1 ? "Prêt ?" : `Manche ${v.manche} sur ${v.total}`, "");
+    case "compte": return `<div class="centre"><p class="aide">${v.manche === 1 ? "Prêt ?" : `Manche ${v.manche} sur ${v.total}`}</p><h1>${esc(v.theme)}</h1>${REDIT.includes(v.genre) ? "" : `<p class="dire">${DIRE[v.genre]}</p>`}</div>`;
     case "ecoute": return ecoute();
     case "buzz": return buzz();
     case "revele": return revele();
@@ -194,7 +195,7 @@ function afficher() {
   }
   const b = app.querySelector(".temps i");
   if (b) {
-    const total = v.phase === "buzz" ? 10000 : v.reglages.duree * 1000;
+    const total = v.phase === "buzz" ? 10000 : v.duree || v.reglages.duree * 1000;
     const reste = v.gele ? v.reste : Math.max(0, v.reste - (v.h - v.date));
     for (const a of b.getAnimations()) a.cancel();
     b.style.transform = `scaleX(${reste / total})`;

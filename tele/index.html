@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <meta charset="utf-8">
-<meta name="viewport" content="width=1920">
+<meta name="viewport" content="width=1920, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>Blind Test</title>
 <link rel="stylesheet" href="tele.css">
 <body data-ecran="ouverture">
@@ -37,7 +37,7 @@
 <section id="jeu">
   <header>
     <p id="numero"></p><p id="theme"></p>
-    <div class="temps"><i id="barre"></i></div>
+    <div class="temps"><i id="barre"></i><b id="butee"></b></div>
   </header>
   <div class="platine">
     <div id="ondes"></div>
@@ -45,6 +45,7 @@
       <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#ff4f2e"/><g fill="none" stroke="#000" stroke-opacity=".17" stroke-width="1.6"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="58"/></g><path d="M100 6a94 94 0 0 1 66 27.5L141 59a58 58 0 0 0-41-17zM100 194a94 94 0 0 1-66-27.5L59 141a58 58 0 0 0 41 17z" fill="#fff" fill-opacity=".16"/><circle cx="100" cy="100" r="46" fill="#000"/></svg>
     </div>
     <p id="secondes"></p>
+    <p id="reponds"></p>
   </div>
   <div class="cote">
     <h2 id="question"></h2>
@@ -53,7 +54,7 @@
   <ul id="joueurs"></ul>
 </section>
 
-<section id="compte"><p id="chiffre"></p></section>
+<section id="compte"><p id="compte-manche"></p><p id="compte-theme"></p><p id="compte-dire"></p><p id="chiffre"></p></section>
 
 <section id="buzz">
   <div id="buzz-qui"></div>
@@ -99,6 +100,7 @@
 <script src="../jeu/texte.js"></script>
 <script src="../jeu/morceaux.js"></script>
 <script src="../jeu/musique.js"></script>
+<script src="../jeu/debut.js"></script>
 <script src="../jeu/partie.js"></script>
 <script src="son.js"></script>
 <script src="tele.js"></script>

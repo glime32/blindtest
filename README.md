@@ -10,11 +10,13 @@ Un blind test de soirée pour télé Samsung (Tizen). La télé joue la musique 
 
 1. Ouvre l'appli sur la télé, un QR code et un code à quatre lettres s'affichent.
 2. Chacun scanne, choisit un pseudo et un personnage. Le premier arrivé est l'hôte : il règle la partie depuis son tel, ou avec la télécommande.
-3. La musique part, et la télé dit quoi trouver : Film, Série, Dessin animé, Anime, ou Artiste et titre. Quatre façons de jouer :
+3. La télé annonce le thème du morceau et ce qu'il faut trouver (Film, Série, Dessin animé, Anime, ou Artiste et titre), puis la musique part. Quatre façons de jouer :
    - **4 choix** : plus tu réponds vite, plus tu marques (de 1000 à 300 points). Trois bonnes réponses de suite donnent ×1,5, cinq donnent ×2.
    - **Buzzer** : le premier qui buzze coupe la musique. Il a dix secondes pour parler, puis la réponse s'affiche et l'hôte dit si c'était bon.
    - **Clavier** : chacun écrit sur son tel, les fautes de frappe passent, le premier a un bonus.
    - **Voix haute** : ni buzzer ni propositions, la télé donne la réponse à la fin. Marche même sans téléphone.
+
+On choisit la durée d'écoute, de 30 secondes à une seule. À 1, 5 ou 10 secondes, la musique s'arrête et il reste 10 secondes pour répondre.
 
 ![Une manche](docs/manche.webp)
 ![Un buzz](docs/buzz.webp)
@@ -25,7 +27,7 @@ Un blind test de soirée pour télé Samsung (Tizen). La télé joue la musique 
 
 Environ 1 260 morceaux en sept thèmes (rap FR, rap US, pop, variété et soirée, années 2000-2010, films et séries, animés), le top français du jour, et un thème libre : l'hôte tape un artiste, un genre ou colle un lien de playlist Deezer.
 
-Les extraits de 30 secondes viennent des API publiques de Deezer, et d'iTunes en secours. Rien n'est enregistré, il n'y a ni compte ni clé.
+Les extraits de 30 secondes viennent des API publiques de Deezer, et d'iTunes en secours. Rien n'est enregistré, il n'y a ni compte ni clé. Le jeu mesure la force du son de chaque extrait pour ne jamais partir sur un silence, et pour choisir un passage fort quand on n'en écoute que quelques secondes.
 
 ## Comment ça marche
 
@@ -64,11 +66,13 @@ Le bouton « QR Wi-Fi » montre un QR code de connexion pour les invités. Le no
 node essais/texte.mjs                 # comparaison des réponses
 node essais/partie.mjs                # parties entières, en accéléré
 python essais/navigateur.py qcm       # une vraie partie dans des navigateurs cachés (Playwright)
+python essais/place.py                # des pauses partout : rien ne doit bouger à l'écran
 node essais/salle.mjs                 # la liaison, par les vrais relais
 essais/petit-coeur.sh                 # images affichées, sur un seul petit cœur bridé (Linux, sudo)
 node essais/tele.mjs ADRESSE          # une partie sur la vraie télé
 node tools/verifier-morceaux.mjs      # recherche les morceaux après un ajout dans morceaux/
 node tools/verifier-extraits.mjs      # vérifie que chaque extrait répond
+node tools/mesurer-debuts.mjs         # écoute chaque extrait et mesure son départ (ffmpeg)
 ```
 
 Pour une autre adresse que `glime32.github.io/blindtest`, change `PAGE` dans `tele/tele.js`.
