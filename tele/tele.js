@@ -224,14 +224,11 @@ function manche() {
 
 function compte() {
   const c = $("chiffre"), premier = v.manche === 1;
-  const montrer = t => { c.textContent = t; c.className = ""; c.offsetWidth; c.className = "bat"; };
-  $("compte").classList.toggle("premier", premier);
-  $("compte-manche").textContent = premier ? "" : v.manche === v.total ? "Dernière manche" : `Manche ${v.manche} sur ${v.total}`;
-  $("compte-theme").textContent = v.theme;
+  const montrer = (t, texte) => { c.textContent = t; c.className = texte ? "texte" : ""; c.offsetWidth; c.classList.add("bat"); };
+  $("compte-theme").textContent = premier ? v.theme : "";
   $("compte-theme").className = v.theme.length > 18 ? "long" : "";
-  $("compte-dire").textContent = REDIT.includes(v.genre) ? "" : DIRE[v.genre];
-  c.hidden = !premier;
-  if (!premier) return plusTard(2000, () => Son.effet.compte());
+  $("compte-dire").textContent = !premier || REDIT.includes(v.genre) ? "" : DIRE[v.genre];
+  if (!premier) { montrer(v.dernier ? "Dernière manche" : "Manche " + v.manche, true); return plusTard(1000, () => Son.effet.compte()); }
   [3, 2, 1].forEach((n, i) => plusTard(200 + i * 1100, () => { montrer(n); Son.effet.compte(); }));
   c.textContent = "";
 }
@@ -441,6 +438,7 @@ function afficher(e) {
   document.body.classList.toggle("arret", v.pause || v.phase !== "ecoute");
   sons(change);
   if (v.phase === "salon") salon();
+  $("ensuite").textContent = v.dernier ? "Dernier morceau" : v.suite ? "Ensuite : " + v.suite : "";
   if (v.phase === "ecoute") {
     manche();
     if (change || avant.gele !== v.gele) barre();

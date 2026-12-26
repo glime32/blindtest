@@ -9,6 +9,7 @@ h1, h2, .geant, .code { font-family: Titre, system-ui, sans-serif; font-weight: 
 h1 { font-size: 46px; }
 h2 { font-size: 21px; font-weight: 700; letter-spacing: 0; line-height: 1.2; }
 .aide { color: var(--gris); }
+.ensuite { text-align: right; font-weight: 700; }
 .centre { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
 .avatar { display: block; width: 100%; height: 100%; overflow: visible; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }

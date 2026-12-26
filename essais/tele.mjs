@@ -27,7 +27,16 @@ const lire = async js => { const d = await appel("Runtime.evaluate", { expressio
 const jusqua = async (js, s = 30) => { for (const fin = Date.now() + s * 1000; Date.now() < fin; await pause(80)) if (await lire(js)) return true; throw new Error("jamais arrivé : " + js); };
 await appel("Runtime.enable");
 
-await jusqua("document.body.dataset.ecran === 'salon'");
+const salonPret = "typeof v !== 'undefined' && !!v && !document.body.classList.contains('chauffe')";
+await jusqua(salonPret);
+if (await lire("v.phase !== 'salon'")) { console.log("Une partie est en cours sur la télé : essai refusé, rien n'a été touché."); process.exit(2); }
+// Une salle neuve : un vrai tel resté dans la sienne n'y entre pas. Elle lui est rendue à la fin.
+const sienne = await lire("localStorage.getItem('bt-code')");
+await lire("localStorage.removeItem('bt-code')");
+const rendre = () => lire(`localStorage.setItem('bt-code', ${JSON.stringify(sienne)})`);
+await lire("window.ancienne = true, void location.reload()");
+await pause(1500);
+await jusqua("!window.ancienne && " + salonPret);
 console.log("    ", await lire("navigator.userAgent"));
 await lire("prete");
 console.log("     musique :", await lire("enService") ? "par le petit service" : "directement, petit service pas lancé");
@@ -48,6 +57,8 @@ for (const [i, nom] of ["Essai 1", "Essai 2", "Essai 3", "Essai 4"].entries()) {
 dire("quatre téléphones entrés", (await lire("v.joueurs.length")) === 4, "salle " + code);
 const d = performance.now(); await tels[3].faire({ type: "heure" });
 console.log("     aller-retour par le relais :", Math.round(performance.now() - d), "ms");
+
+process.on("uncaughtException", async e => { console.log("ARRÊT :", e.message); if (sienne) await rendre().catch(() => {}); process.exit(1); });
 
 const chef = tels[0];
 for (const mode of ["qcm", "texte", "buzzer", "voix"]) {
@@ -89,7 +100,7 @@ for (const mode of ["qcm", "texte", "buzzer", "voix"]) {
   const avant = await lire("performance.now()");
   await chef.faire({ type: "suivant" });
   await jusqua("v.phase === 'ecoute' && v.manche === 2", 20);
-  console.log("     morceau suivant prêt sans attente :", Math.round(await lire("performance.now()") - avant), "ms, dont 3000 d'annonce");
+  console.log("     morceau suivant prêt sans attente :", Math.round(await lire("performance.now()") - avant), "ms, dont 1900 d'annonce");
   await chef.faire({ type: "finir" });
   await jusqua("v.phase === 'podium'");
   await pause(1500);
@@ -106,6 +117,7 @@ dire("la salle attend les réponses", await lire("v.phase === 'ecoute' && $('jeu
 await chef.faire({ type: "finir" });
 dire("aucune erreur dans la page", !erreurs.length, erreurs.join(" ; "));
 if (erreurs.length || rates) console.log("     vérifie avant de quitter");
+if (sienne) await rendre();
 await lire("quitter()");
 await pause(2500);
 dire("les téléphones savent que la salle est fermée", tels.every(t => t.etat === null));

@@ -108,12 +108,13 @@ function salon() {
 
 const haut = j => `<div class="haut">${tete(j.avatar)}<b>${esc(j.nom)}</b><span>${v.reglages.mode === "voix" ? "" : nombre(j.score)}</span></div>`;
 const commandes = () => !hote() ? "" : `<div class="commandes"><button data-a="pause">${v.pause ? "Reprendre" : "Pause"}</button><button data-a="suivant">Suivant</button><button data-a="finir">${ui.finir ? "Sûr ?" : "Arrêter"}</button></div>`;
+const ensuite = () => v.dernier || v.suite ? `<p class="ensuite">${v.dernier ? "Dernier morceau" : "Ensuite : " + esc(v.suite)}</p>` : "";
 const NOMS = { artiste: "Artiste", titre: "Titre", oeuvre: "Réponse" };
 const DIRE = { chanson: "Artiste et titre", titre: "Titre", film: "Film", serie: "Série", dessin: "Dessin animé", anime: "Anime", jeu: "Jeu vidéo" };
 const REDIT = ["anime", "jeu"];
 
 function ecoute() {
-  const j = mien(), mode = v.reglages.mode, debut = `${haut(j)}<div class="temps"><i></i></div><h2 class="dire">${DIRE[v.genre] || ""}</h2>`;
+  const j = mien(), mode = v.reglages.mode, debut = `${ensuite()}${haut(j)}<div class="temps"><i></i></div><h2 class="dire">${DIRE[v.genre] || ""}</h2>`;
   if (mode === "voix") return `${debut}<div class="centre"><p class="aide">Dis-le à voix haute.</p></div>${commandes()}`;
   if (mode === "qcm") {
     const pris = j.fini || ui.choix !== null;
@@ -137,11 +138,12 @@ function revele() {
   const j = mien(), s = v.solution;
   const sol = `<p class="solution"><b>${esc(s.oeuvre || s.titre)}</b>${esc(s.detail)}</p>`;
   const rang = `${j.rang}${j.rang === 1 ? "er" : "e"} avec ${nombre(j.score)} points`;
+  const suite = ensuite();
   const parle = v.attend && v.joueurs.find(x => x.id === v.attend);
-  if (parle) return `<div class="centre">${sol}${tete(parle.avatar, "grandetete")}<h1>${esc(parle.nom)}</h1></div>${verdict()}`;
-  if (v.reglages.mode === "voix") return `<div class="centre">${sol}</div>${commandes()}`;
-  if (j.juste) return `<div class="centre pleine"><p class="geant">+${nombre(j.gain)}</p>${j.fois > 1 ? `<p><b>${j.serie} de suite, points ×${String(j.fois).replace(".", ",")}</b></p>` : ""}${sol}<p>${rang}</p></div>${hote() ? '<div style="height:20px"></div>' + commandes() : ""}`;
-  return `<div class="centre">${tete(j.avatar, "grandetete")}<p class="geant">Raté</p>${sol}<p class="aide">${rang}</p></div>${commandes()}`;
+  if (parle) return `${suite}<div class="centre">${sol}${tete(parle.avatar, "grandetete")}<h1>${esc(parle.nom)}</h1></div>${verdict()}`;
+  if (v.reglages.mode === "voix") return `${suite}<div class="centre">${sol}</div>${commandes()}`;
+  if (j.juste) return `${suite}<div class="centre pleine"><p class="geant">+${nombre(j.gain)}</p>${j.fois > 1 ? `<p><b>${j.serie} de suite, points ×${String(j.fois).replace(".", ",")}</b></p>` : ""}${sol}<p>${rang}</p></div>${hote() ? '<div style="height:20px"></div>' + commandes() : ""}`;
+  return `${suite}<div class="centre">${tete(j.avatar, "grandetete")}<p class="geant">Raté</p>${sol}<p class="aide">${rang}</p></div>${commandes()}`;
 }
 
 const scores = () => `<ol class="score">${[...v.joueurs].sort((a, b) => a.rang - b.rang).map(j => `<li class="${j.id === moi.id ? "moi" : ""}"><span>${j.rang}</span>${tete(j.avatar)}<span>${esc(j.nom)}</span><span>${nombre(j.score)}</span></li>`).join("")}</ol>`;
@@ -161,11 +163,11 @@ function page() {
   switch (v.phase) {
     case "salon": return salon();
     case "chargement": return attente("Ça arrive");
-    case "compte": return `<div class="centre"><p class="aide">${v.manche === 1 ? "Prêt ?" : `Manche ${v.manche} sur ${v.total}`}</p><h1>${esc(v.theme)}</h1>${REDIT.includes(v.genre) ? "" : `<p class="dire">${DIRE[v.genre]}</p>`}</div>`;
+    case "compte": return v.manche > 1 ? attente(`Manche ${v.manche} sur ${v.total}`) : `<div class="centre"><p class="aide">Prêt ?</p><h1>${esc(v.theme)}</h1>${REDIT.includes(v.genre) ? "" : `<p class="dire">${DIRE[v.genre]}</p>`}</div>`;
     case "ecoute": return ecoute();
     case "buzz": return buzz();
     case "revele": return revele();
-    case "classement": return `<h1>Classement</h1>${scores()}${commandes()}`;
+    case "classement": return `${ensuite()}<h1>Classement</h1>${scores()}${commandes()}`;
     case "podium": return podium();
   }
 }

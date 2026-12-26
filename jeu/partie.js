@@ -170,13 +170,14 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     const m = manches[i] = { pret: false, reponses: new Map() };
     let ratees = 0;
     while (file.length && ratees < 12) {
-      const p = file.shift();
+      const p = file.shift(), t = themeDe(p.th) || { nom: "", type: "chanson" };
+      m.theme = t.nom;
+      if (ratees) diffuser();
       try {
         const son = await musique.charger(p);
         if (moi !== passage) return;
-        const t = themeDe(p.th) || { nom: "", type: "chanson" };
         Object.assign(m, son, proposer(p, pool), {
-          piste: p, pret: true, theme: t.nom,
+          piste: p, pret: true,
           genre: p.o ? p.e : t.type === "artiste" ? "titre" : "chanson",
           cibles: ciblesDe(p, t.type),
         });
@@ -208,7 +209,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
 
   function compter() {
     phase = "compte";
-    dans(n === 0 ? 3600 : 3000, ecouter);
+    dans(n === 0 ? 3600 : 1900, ecouter);
     diffuser();
   }
 
@@ -571,7 +572,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
         };
       }),
     };
-    if (m) Object.assign(v, { theme: m.theme, genre: m.genre, cibles: m.cibles.map(c => c.cle) });
+    if (m) Object.assign(v, { theme: m.theme, genre: m.genre, cibles: m.cibles.map(c => c.cle), dernier: n + 1 >= total, suite: n + 1 < total && manches[n + 1] ? manches[n + 1].theme : "" });
     if ((ouverte || (m && tele)) && reglages.mode === "qcm") v.options = m.options;
     if (phase === "buzz") v.buzz = { id: buzz.id, premier: buzz.appuis[0].id };
     if (montre) Object.assign(v, { bonne: m.bonne, attend: m.attend || null, solution: { ...solutionDe(m.piste), pochette: m.pochette, cle: cleDe(m.piste) } });

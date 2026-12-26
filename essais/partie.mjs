@@ -45,10 +45,14 @@ async function qcm() {
   t.faire("lea111", { type: "regler", cle: "manches", v: 10 });
   t.faire("lea111", { type: "lancer" });
   const vus = new Set();
+  let annonce = "";
   for (let n = 1; n <= 10; n++) {
     await attendre(() => t.v.phase === "ecoute" && t.v.manche === n, "manche " + n);
     assert.equal(t.v.options.length, 4);
     assert.equal(new Set(t.v.options.map(o => o.join())).size, 4);
+    if (n > 1) assert.equal(t.v.theme, annonce, "le thème annoncé est le bon");
+    annonce = t.v.suite;
+    assert.ok(n === 10 ? t.v.dernier && !annonce : annonce && !t.v.dernier, "le prochain thème est là dès le début du morceau");
     const b = bonne(t);
     t.faire("lea111", { type: "choix", i: b });
     t.faire("lea111", { type: "choix", i: (b + 1) % 4 });
@@ -206,7 +210,7 @@ async function court() {
   t.faire("lea111", { type: "regler", cle: "duree", v: 1 });
   t.faire("lea111", { type: "lancer" });
   await t.phase("compte");
-  assert.ok(t.v.theme, "le thème est annoncé avant la musique");
+  assert.ok(t.v.theme, "le premier thème est connu avant la musique");
   await t.phase("ecoute");
   assert.deepEqual([t.v.duree, t.v.apres], [11000, 10000]);
   await pause(300);
