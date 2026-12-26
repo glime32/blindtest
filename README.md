@@ -53,7 +53,7 @@ aerotizen --tv ADRESSE uninstall BlindTest1.BlindTest    # pour l'enlever
 
 Il faut une télé en mode développeur et un outil qui signe et installe le paquet, par exemple AeroTizen ou Tizen Studio.
 
-Le bouton « QR Wi-Fi » montre un QR code de connexion pour les invités. Le nom et le mot de passe se tapent sur la télé et y restent.
+Le bouton « QR Wi-Fi » montre un QR code de connexion pour les invités. Le nom et le mot de passe se tapent sur la télé et y restent, ou viennent de `~/.config/tele-soiree/wifi.json` au moment de faire le paquet.
 
 ## Essais
 

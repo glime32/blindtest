@@ -3,14 +3,15 @@
 //   node essais/tele.mjs [ADRESSE] [PORT]
 // Affiche l'appli et joue du son pendant une minute environ.
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 const R = new URL("..", import.meta.url).pathname;
 const [adresse = "", port = 9222] = process.argv.slice(2);
 const pause = ms => new Promise(r => setTimeout(r, ms));
 let rates = 0;
 const dire = (quoi, bon, plus = "") => { if (!bon) rates++; console.log(bon ? "ok  " : "RATÉ", quoi, plus); };
 
-globalThis.mqtt = createRequire(import.meta.url)(R + "lib/mqtt.min.js");
+globalThis.mqtt = new Function("self", "module", "exports", "define", readFileSync(R + "lib/mqtt.min.js", "utf8") + ";return typeof mqtt === 'object' ? mqtt : self.mqtt")(globalThis);
+const { connect } = mqtt;
+globalThis.mqtt = { connect: (u, o) => connect(u, { ...o, forceNativeWebSocket: true }) };
 globalThis.document = { visibilityState: "visible", addEventListener() {}, removeEventListener() {} };
 const Salle = new Function(readFileSync(R + "lib/salle.js", "utf8") + ";return Salle")();
 
@@ -33,13 +34,14 @@ await jusqua("document.body.dataset.ecran === 'salon'");
 console.log("    ", await lire("navigator.userAgent"));
 dire("petit service joignable", await lire("enService"), "(sinon la page va chercher la musique elle-même)");
 const code = await lire("salle.code");
-const tels = await Promise.all(["Essai 1", "Essai 2", "Essai 3", "Essai 4"].map(async (nom, i) => {
+const tels = [];
+for (const [i, nom] of ["Essai 1", "Essai 2", "Essai 3", "Essai 4"].entries()) {
   const t = { id: Salle.uid(), s: Salle.uid(), etat: null };
   t.lien = Salle.rejoindre({ base: "blindtest-x7k2/", code, id: t.id, surEtat: e => { t.etat = e; } });
   t.faire = a => t.lien.demander({ ...a, s: t.s, quand: t.lien.heure() });
   await t.faire({ type: "entrer", secret: t.s, nom, avatar: i });
-  return t;
-}));
+  tels.push(t);
+}
 dire("quatre téléphones entrés", (await lire("v.joueurs.length")) === 4, "salle " + code);
 const d = performance.now(); await tels[3].faire({ type: "heure" });
 console.log("     aller-retour par le relais :", Math.round(performance.now() - d), "ms");
