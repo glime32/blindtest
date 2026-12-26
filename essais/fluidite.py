@@ -1,67 +1,96 @@
-"""Ce que l'écran de la télé coûte, avec un processeur bridé et douze joueurs.
+"""Ce que l'écran de la télé montre vraiment : images affichées, pire trou, travail du processeur, mémoire.
 
-    python essais/fluidite.py [DOSSIER_DU_JEU] [BRIDE]        # BRIDE : fois plus lent (8 par défaut)
+    python essais/fluidite.py [DOSSIER_DU_JEU]        # douze joueurs, quatre choix puis buzzer
 
-Avec une vraie carte graphique : DRAPEAUX="--use-angle=gl-egl --enable-gpu --ignore-gpu-blocklist".
-Sans elle, le navigateur recopie chaque image à la main et la mesure ne vaut rien pour la télé.
+À lancer par essais/petit-coeur.sh, qui tient le navigateur sur un seul cœur très lent.
+Sans vraie carte graphique la mesure ne vaut rien pour la télé : DRAPEAUX="--use-angle=gl-egl --enable-gpu --ignore-gpu-blocklist --enable-gpu-rasterization"
 """
-import functools, http.server, os, subprocess, sys, threading, time
+import functools, http.server, json, os, sys, threading, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 R = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
-BRIDE = float(sys.argv[2]) if len(sys.argv) > 2 else 8
-PORT = 8170 + os.getpid() % 20
+COEUR, GROUPE = os.environ.get("COEUR"), os.environ.get("GROUPE")
 
 
 class Muet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
-web = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Muet, directory=R))
+web = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Muet, directory=R))
 threading.Thread(target=web.serve_forever, daemon=True).start()
-service = subprocess.Popen(["node", str(R / "service/index.js")], env={**os.environ, "PORT": str(PORT + 30)}, stderr=subprocess.DEVNULL)
-IMAGES = "ms => new Promise(ok => { const l = []; let d = performance.now(); const fin = d + ms; (function f(t) { const n = performance.now(); l.push(n - d); d = n; n < fin ? requestAnimationFrame(f) : ok(l.slice(2).sort((a, b) => a - b)); })(); })"
+frequences = []
+
+
+def ecouter():
+    f = open(f"/sys/devices/system/cpu/cpu{COEUR}/cpufreq/scaling_cur_freq")
+    while True:
+        f.seek(0)
+        frequences.append(int(f.read()) / 1000)
+        time.sleep(0.1)
+
+
+def consomme():
+    return int(open("/sys/fs/cgroup" + open(GROUPE).read().strip() + "/cpu.stat").readline().split()[1]) / 1e6 if GROUPE else 0
+
+
+if COEUR: threading.Thread(target=ecouter, daemon=True).start()
+JOUEUR = "'joueur' + String.fromCharCode(97 + i)"
 with sync_playwright() as p:
-    nav = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None, args=["--autoplay-policy=no-user-gesture-required", "--mute-audio", "--enable-precise-memory-info", "--js-flags=--expose-gc"] + (os.environ.get("DRAPEAUX") or "").split())
+    nav = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None,
+                            args=["--autoplay-policy=no-user-gesture-required", "--mute-audio", "--disable-web-security"] + os.environ.get("DRAPEAUX", "").split())
     page = nav.new_page(viewport={"width": 1920, "height": 1080})
+    page.on("pageerror", lambda e: print("ERREUR", e))
     cdp = page.context.new_cdp_session(page)
     cdp.send("Performance.enable")
-    cdp.send("Emulation.setCPUThrottlingRate", {"rate": BRIDE})
-    lire = lambda: {m["name"]: m["value"] for m in cdp.send("Performance.getMetrics")["metrics"]}
-    phase = lambda x, t=60: page.wait_for_function("x => document.body.dataset.ecran === x", arg=x, timeout=t * 1000)
+    phase = lambda x, t=60: page.wait_for_function("x => document.body.dataset.ecran === x", arg=x, timeout=t * 1000, polling=50)
+    faire = lambda a: page.evaluate("a => { partie.commander(a); }", a)
 
-    def mesurer(nom, ms):
-        a = lire()
-        l = page.evaluate(IMAGES, ms)
-        b = lire()
-        d = lambda k: (b[k] - a[k]) * 1000 / BRIDE / max(1, len(l))
-        print(f"{nom:22} {len(l) / ms * 1000:5.1f} i/s   la plus longue {l[-1]:5.0f} ms   par image, sans bride : fil {d('TaskDuration'):.2f} ms, script {d('ScriptDuration'):.2f}, style et mise en page {d('RecalcStyleDuration') + d('LayoutDuration'):.2f}", flush=True)
+    # « quand » : le trou n'est cherché que là où quelque chose bouge en continu, de ce début à cette fin (ms).
+    def mesurer(nom, ms, action=None, quand=None):
+        nav.start_tracing(page=page, categories=["viz", "blink.user_timing"])
+        page.evaluate("performance.mark('top')")
+        c, t, n = consomme(), time.time(), len(frequences)
+        if action: page.evaluate(action)
+        page.wait_for_timeout(ms)
+        c, t, hz = consomme() - c, time.time() - t, frequences[n:]
+        e = json.loads(nav.stop_tracing())["traceEvents"]
+        top = next(x["ts"] for x in e if x["name"] == "top")
+        a, b = quand or (0, ms)
+        l = sorted(x["ts"] for x in e if x["name"] == "Display::DrawAndSwap" and top + a * 1000 <= x["ts"] <= top + b * 1000)
+        trous = sorted(y - x for x, y in zip(l, l[1:])) or [0]
+        ou = max(zip(l, l[1:]), key=lambda x: x[1] - x[0], default=(top, top))[0] - top
+        m = sum(hz) / len(hz) if hz else 0
+        print(f"{nom:24} {len(trous) / max(1e-6, (l[-1] - l[0]) / 1e6) if len(l) > 1 else 0:5.1f} images/s   pire trou {trous[-1] / 1000:4.0f} ms (à {ou / 1000:4.0f})   trous de plus de 40 ms : {sum(x > 40000 for x in trous):2}"
+              + (f"   {c / t * m:4.0f} MHz utiles" if m else ""), flush=True)
 
-    def memoire(nom):
-        page.evaluate("window.gc && gc()")
-        m = lire()
-        son = page.evaluate("(() => { let o = 0; const vu = new Set(); for (const m of partie.triche().tous || []) if (m && m.son && !vu.has(m.son)) { vu.add(m.son); o += m.son.length * m.son.numberOfChannels * 4; } return o; })()")
-        print(f"{nom:22} JavaScript {m['JSHeapUsedSize'] / 1e6:.1f} Mo, {int(m['Nodes'])} éléments, son décodé {son / 1e6:.0f} Mo", flush=True)
-
-    page.goto(f"http://127.0.0.1:{PORT}/tele/index.html?port={PORT + 30}")
-    print(f"{'carte graphique':22}", page.evaluate("(() => { const g = document.createElement('canvas').getContext('webgl'); const e = g && g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'aucune'; })()"))
-    print(f"{'ouverture':22} scripts lus et lancés : {lire()['ScriptDuration'] * 1000 / BRIDE:.0f} ms sans bride")
+    d = time.time()
+    page.goto(f"http://127.0.0.1:{web.server_port}/tele/index.html")
     phase("salon")
-    for i in range(12):
-        page.evaluate("i => partie.demander('joueur' + String.fromCharCode(97 + i), { type: 'entrer', secret: 'secret0', nom: 'Joueur ' + i, avatar: i })", i)
-    page.wait_for_timeout(800)
-    memoire("salon, 12 joueurs"); mesurer("salon", 1500)
-    page.evaluate("partie.commander({ type: 'lancer' })")
-    for m in range(1, 6):
-        page.wait_for_function("m => v.phase === 'ecoute' && v.manche === m", arg=m, timeout=60000)
-        if m == 1: page.wait_for_timeout(300); mesurer("manche, au début", 2000); page.wait_for_timeout(600); mesurer("manche, ensuite", 2500); print(f"{'':22} ondes :", page.evaluate("typeof un === 'undefined' ? '' : un === 1 ? 'pleine cadence' : 'allégées'"))
-        page.evaluate("(() => { const b = partie.triche().bonne; for (let i = 0; i < 11; i++) partie.demander('joueur' + String.fromCharCode(97 + i), { type: 'choix', s: 'secret0', i: b }); })()")
-        if m == 1:
-            page.evaluate("partie.demander('joueurl', { type: 'choix', s: 'secret0', i: 0 })"); mesurer("passage à la réponse", 1500)
-        else: page.evaluate("partie.demander('joueurl', { type: 'choix', s: 'secret0', i: 0 })")
-        phase("revele"); page.evaluate("partie.commander({ type: 'suivant' })")
-    phase("classement"); mesurer("classement", 2200); memoire("après 5 manches")
-    page.evaluate("partie.commander({ type: 'finir' })"); phase("podium"); mesurer("podium et confettis", 4000)
+    print(f"salon affiché en {time.time() - d:.1f} s")
+    page.evaluate("(() => { window.durees = []; const f = Son.preparer; Son.preparer = async o => { const d = performance.now(); const b = await f(o); durees.push(Math.round(performance.now() - d)); return b; }; })()")
+    for i in range(12): page.evaluate(f"i => {{ partie.demander({JOUEUR}, {{ type: 'entrer', secret: 'secret0', nom: 'Joueur ' + i, avatar: i }}); }}", i)
+    page.wait_for_timeout(1500)
+    d = time.time()
+    faire({"type": "lancer"}); phase("compte")
+    print(f"premier morceau prêt en {time.time() - d:.1f} s")
+    page.wait_for_timeout(2900)
+    mesurer("début de la musique", 2200, quand=(900, 2200))
+    mesurer("manche", 2500)
+    mesurer("onze joueurs répondent", 1500, f"(() => {{ const b = partie.triche().bonne; for (let i = 0; i < 11; i++) setTimeout(() => partie.demander({JOUEUR}, {{ type: 'choix', s: 'secret0', i: i % 3 ? b : (b + 1) % 4 }}), i * 110); }})()")
+    mesurer("réponse", 1700, "partie.demander('joueurl', { type: 'choix', s: 'secret0', i: 0 })", (0, 1100))
+    mesurer("morceau suivant", 2600, "partie.commander({ type: 'suivant' })", (0, 500))
+    for m in range(2, 6):
+        page.wait_for_function("m => v.phase === 'ecoute' && v.manche === m", arg=m, timeout=60000, polling=50)
+        page.wait_for_timeout(1600 if m == 3 else 100)
+        if m == 3: mesurer("réponse, 2e fois", 1700, "partie.commander({ type: 'suivant' })", (0, 1100))
+        else: faire({"type": "suivant"})
+        phase("revele")
+        if m < 5: faire({"type": "suivant"})
+    mesurer("classement", 2300, "partie.commander({ type: 'suivant' })", (900, 1900))
+    mesurer("podium et confettis", 4500, "partie.commander({ type: 'finir' })", (150, 4200))
+    faire({"type": "salon"}); faire({"type": "regler", "cle": "mode", "v": "buzzer"}); faire({"type": "lancer"}); phase("ecoute"); page.wait_for_timeout(1800)
+    mesurer("buzz", 1500, "partie.demander('joueurc', { type: 'buzz', s: 'secret0' })", (0, 700))
+    m = {x["name"]: x["value"] for x in cdp.send("Performance.getMetrics")["metrics"]}
+    print(f"mémoire JavaScript {m['JSHeapUsedSize'] / 1e6:.1f} Mo, {int(m['Nodes'])} éléments ; extraits décodés en {page.evaluate('durees.join(chr)'.replace('chr', repr(', ')))} ms")
     nav.close()
-service.terminate()

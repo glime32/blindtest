@@ -42,7 +42,7 @@ La télé tient la partie et compte les points. Elle n'envoie jamais la réponse
 
 Le service ne démarre pas avec la télé et s'arrête avec l'appli.
 
-Tout est fait pour une télé lente : les mouvements sont confiés à la puce graphique, la musique et la pochette suivantes sont prêtes d'avance, et si l'image ralentit, les ondes s'allègent d'elles-mêmes. `lib/salle.js` parle aux relais sans bibliothèque.
+Tout est fait pour une télé lente : chaque écran est dessiné d'avance hors du cadre puis glissé à sa place, les mouvements sont confiés à la puce graphique, et la musique suivante n'est décodée que quand rien ne bouge. Sur un seul cœur tenu à 500 MHz utiles, la manche s'affiche à 60 images par seconde. `lib/salle.js` parle aux relais sans bibliothèque.
 
 Les relais sont publics : quelqu'un qui devinerait le code de la salle pourrait voir les pseudos et les scores.
 
@@ -65,7 +65,7 @@ node essais/texte.mjs                 # comparaison des réponses
 node essais/partie.mjs                # parties entières, en accéléré
 python essais/navigateur.py qcm       # une vraie partie dans des navigateurs cachés (Playwright)
 node essais/salle.mjs                 # la liaison, par les vrais relais
-python essais/fluidite.py . 8         # images par seconde et mémoire, processeur 8 fois plus lent
+essais/petit-coeur.sh                 # images affichées, sur un seul petit cœur bridé (Linux, sudo)
 node essais/tele.mjs ADRESSE          # une partie sur la vraie télé
 node tools/verifier-morceaux.mjs      # recherche les morceaux après un ajout dans morceaux/
 node tools/verifier-extraits.mjs      # vérifie que chaque extrait répond

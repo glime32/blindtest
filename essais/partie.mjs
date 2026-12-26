@@ -28,6 +28,7 @@ function fuite(v) {
   if (!["compte", "ecoute", "buzz", "chargement"].includes(v.phase)) return;
   assert.equal(v.solution, undefined);
   assert.equal(v.bonne, undefined);
+  if (v.phase !== "ecoute") assert.equal(v.options, undefined, "les propositions n'arrivent aux téléphones qu'avec la musique");
   for (const j of v.joueurs) assert.equal(j.choix, undefined);
 }
 const bonne = t => t.p.triche().bonne;

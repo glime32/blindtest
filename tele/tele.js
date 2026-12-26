@@ -13,7 +13,7 @@ const garde = {
 const COCHE = '<svg class="marque" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#3ddc84"/><path d="M11 21l6 6 12-13" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CROIX = '<svg class="marque" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ff8a75"/><path d="M13 13l14 14M27 13L13 27" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg>';
 
-let navigue = false, v = null, avant = null, enService = false, fin = 0, demande = false;
+let navigue = false, v = null, avant = null, enService = false, fin = 0, demande = false, envoi = null, envoye = "", envoyeA = 0, passe = 0;
 
 /* musique : directement si la télé le permet, sinon par le petit service, qui n'est lancé que là */
 const lire = async (u, ms = 12000) => {
@@ -61,6 +61,8 @@ async function image(url) {
 const musique = creerMusique({
   tirer,
   async preparer(octets, pochette) {
+    // Décoder prend une seconde sur un petit processeur : jamais pendant un passage d'écran.
+    while (v && v.phase !== "chargement" && performance.now() - passe < 900) await new Promise(ok => setTimeout(ok, 150));
     const [son, i] = await Promise.all([Son.preparer(octets), image(pochette)]);
     son.pochette = i;
     return son;
@@ -72,7 +74,18 @@ const partie = creerPartie({ musique, morceaux: MORCEAUX, diffuser });
 function diffuser() {
   if (demande) return;
   demande = true;
-  queueMicrotask(() => { demande = false; const e = partie.vue(); salle.publier(e); afficher(e); });
+  // L'écran d'abord, les téléphones juste après. Dans une même manche, au plus quatre envois par seconde :
+  // celui qui répond a déjà sa confirmation, les autres peuvent attendre un peu.
+  queueMicrotask(() => {
+    demande = false;
+    const e = partie.vue(true), ou = e.phase + e.manche + e.pause + (e.buzz ? e.buzz.id : "") + (e.attend || "");
+    afficher(e);
+    if (envoi && ou === envoye) return;
+    clearTimeout(envoi);
+    const attente = ou === envoye ? Math.max(0, 250 - (performance.now() - envoyeA)) : 0;
+    envoye = ou;
+    envoi = setTimeout(() => { envoi = null; envoyeA = performance.now(); salle.publier(partie.vue()); }, attente);
+  });
 }
 const vieux = garde.lire("bt-code");
 const salle = Salle.ouvrir({
@@ -80,7 +93,7 @@ const salle = Salle.ouvrir({
   code: vieux && Date.now() - vieux.t < 6 * 3600e3 ? vieux.code : "",
   surDemande: (id, a) => partie.demander(id, a),
   surSigne: (id, la) => partie.signe(id, la),
-  surLien: ok => { document.body.classList.toggle("sans-reseau", !ok && !!v); if (ok && !v) diffuser(); },
+  surLien: ok => { document.body.classList.toggle("sans-reseau", !ok && !!v); if (ok && !v) chaude.then(diffuser); },
 });
 garde.ecrire("bt-code", { code: salle.code, t: Date.now() });
 partie.dejaVus(garde.lire("bt-vus") || []);
@@ -133,6 +146,18 @@ function boutons(boite, choix, actif, action) {
 }
 const regler = (cle, valeur) => { Son.effet.choix(); partie.commander({ type: "regler", cle, v: valeur }); };
 
+// L'aplat est une image de disque qu'on agrandit : la puce n'a rien à redessiner en route.
+const aplat = $("inonde").getContext("2d");
+const ORANGE = "#ff4f2e";
+let teinte = "";
+function teindre(couleur) {
+  if (couleur === teinte) return;
+  teinte = aplat.fillStyle = couleur;
+  aplat.beginPath();
+  aplat.arc(200, 200, 199, 0, 7);
+  aplat.fill();
+}
+
 /* écrans */
 const MODES = [{ id: "qcm", nom: "4 choix" }, { id: "buzzer", nom: "Buzzer" }, { id: "texte", nom: "Clavier" }, { id: "voix", nom: "Voix haute" }];
 const AIDES = {
@@ -184,10 +209,12 @@ function manche() {
   const jouent = mode === "voix" ? [] : v.joueurs;
   if (mode === "texte") for (const e of p.querySelectorAll(".cible")) e.lastChild.textContent = `${jouent.filter(j => j.trouve.includes(e.dataset.c)).length} / ${jouent.length}`;
   liste($("joueurs"), jouent, j => elem("li", `${tete(j.avatar)}<div class="nom">${esc(j.nom)}</div><div class="points"></div>`), (li, j) => {
-    li.className = (j.fini && !j.bloque ? "fait" : "") + (j.ici ? "" : " parti");
+    const classe = (j.fini && !j.bloque ? "fait" : "") + (j.ici ? "" : " parti");
+    if (li.className !== classe) li.className = classe;
     const etat = j.bloque ? "x" : j.fini ? "o" : "";
     if (li.etat !== etat) { li.etat = etat; li.querySelector(".marque")?.remove(); if (etat) li.firstChild.insertAdjacentHTML("beforeend", etat === "o" ? COCHE : CROIX); }
-    li.lastChild.innerHTML = mode === "texte" && !j.fini ? v.cibles.map(c => `<i class="${j.trouve.includes(c) ? "oui" : ""}"></i>`).join("") : "";
+    const p = mode === "texte" && !j.fini ? v.cibles.map(c => `<i class="${j.trouve.includes(c) ? "oui" : ""}"></i>`).join("") : "";
+    if (li.points !== p) li.lastChild.innerHTML = li.points = p;
   });
 }
 
@@ -200,12 +227,14 @@ function compte() {
 }
 
 function buzz() {
-  const j = v.buzz.id && joueur(v.buzz.id);
-  const q = $("buzz-qui");
-  if (q.joueur !== v.buzz.id) { q.joueur = v.buzz.id; q.innerHTML = j ? Avatars.dessin(j.avatar) : ""; }
-  $("buzz-nom").textContent = j ? j.nom : "";
-  verdict($("verdict"), j);
-  if (j) $("inonde").style.setProperty("--fond", Avatars.couleur(j.avatar));
+  const id = v.buzz.id || v.buzz.premier, j = joueur(id), q = $("buzz-qui");
+  if (j && q.joueur !== id) {
+    q.joueur = id;
+    teindre(Avatars.couleur(j.avatar));
+    q.innerHTML = Avatars.dessin(j.avatar);
+    $("buzz-nom").textContent = j.nom;
+  }
+  if (v.buzz.id) verdict($("verdict"), j, true);
 }
 function rebours() {
   const e = $("buzz-reste"), fin = performance.now() + v.reste;
@@ -213,7 +242,7 @@ function rebours() {
   e.textContent = Math.ceil(v.reste / 1000);
 }
 // Bon, la moitié (artiste ou titre seulement) ou raté : au buzz comme après la réponse.
-function verdict(boite, j) {
+function verdict(boite, j, viser) {
   boite.style.visibility = j ? "visible" : "hidden";
   if (!j) return;
   const l = v.cibles.length === 2 ? [["tout", "Tout bon"], ["moitie", "La moitié"], ["non", "Raté"]] : [["tout", "Bon"], ["non", "Raté"]];
@@ -224,30 +253,43 @@ function verdict(boite, j) {
     b.onclick = () => partie.commander({ type: "juger", v: x.id });
     return b;
   }, () => {});
-  if (!deja && !fenetre.ouverte) boite.firstElementChild.focus();
+  if (viser && !deja && !fenetre.ouverte) boite.firstElementChild.focus();
 }
 
-function revele() {
-  const s = v.solution, titre = s.oeuvre || s.titre, son = partie.son();
-  $("inonde").style.setProperty("--fond", "var(--v)");
-  if (son && son.son) { son.son.pochette.id = "pochette"; $("pochette").replaceWith(son.son.pochette); }
+// La réponse est mise en place hors de l'écran pendant l'écoute : pochette et textes sont déjà dessinés
+// quand il faut la montrer. Rien n'en part vers les téléphones.
+let preparee = -1;
+function preparerReponse() {
+  const m = partie.reponse();
+  if (!m || preparee === m.cle) return;
+  preparee = m.cle;
+  const titre = m.solution.oeuvre || m.solution.titre;
+  if (m.son) { m.son.pochette.id = "pochette"; $("pochette").replaceWith(m.son.pochette); }
   $("rv-titre").textContent = titre;
   $("rv-titre").className = titre.length > 44 ? "enorme" : titre.length > 20 ? "long" : "";
-  $("rv-artiste").textContent = s.detail;
+  $("rv-artiste").textContent = m.solution.detail;
   $("rv-suite").textContent = `${v.manche} / ${v.total}`;
   $("trouves").className = "";
   $("trouves").innerHTML = "";
+  $("attend").hidden = true;
+  if (v.reglages.mode !== "buzzer") return teindre(ORANGE);
+  verdict($("verdict"), true);
+  $("buzz-reste").textContent = 10;
+}
+function revele() {
+  preparerReponse();
+  teindre(ORANGE);
 }
 function trouves() {
   const j = v.attend && joueur(v.attend);
   $("attend").hidden = !j;
-  if (j) { $("attend-qui").innerHTML = tete(j.avatar) + `<span>${esc(j.nom)}</span>`; return verdict($("attend-boutons"), j); }
+  if (j) { $("attend-qui").innerHTML = tete(j.avatar) + `<span>${esc(j.nom)}</span>`; return verdict($("attend-boutons"), j, true); }
   if (v.reglages.mode === "voix") return;
   const ok = v.joueurs.filter(j => j.juste).sort((a, b) => a.temps - b.temps);
   const l = $("trouves");
   l.className = ok.length > 5 ? "beaucoup" : "";
-  l.innerHTML = ok.map((j, i) => `<li style="--i:${i}">${tete(j.avatar)}<span class="nom">${esc(j.nom)}</span><span class="duree">${secondes(j.temps)}</span><span class="gain">${j.fois > 1 ? `<span class="fois">×${String(j.fois).replace(".", ",")}</span>` : ""}+${nombre(j.gain)}</span></li>`).join("")
-    || '<li class="personne" style="--i:0">Personne</li>';
+  l.innerHTML = ok.map(j => `<li>${tete(j.avatar)}<span class="nom">${esc(j.nom)}</span><span class="duree">${secondes(j.temps)}</span><span class="gain">${j.fois > 1 ? `<span class="fois">×${String(j.fois).replace(".", ",")}</span>` : ""}+${nombre(j.gain)}</span></li>`).join("") || '<li class="personne">Personne</li>';
+  l.classList.add("entre");
   plusTard(250, () => ok.length ? Son.effet.bravo() : Son.effet.rate());
 }
 
@@ -294,70 +336,66 @@ function barre() {
   if (!v.gele) b.animate([{ transform: `scaleX(${v.reste / total})` }, { transform: "scaleX(0)" }], { duration: v.reste, fill: "forwards" });
 }
 
-// Les barres ne changent que de longueur : leur rotation est faite par la feuille de style, sans travail pour le processeur.
-const ondes = $("ondes").getContext("2d"), haut = new Float32Array(12), sens = [];
-let cote = 0;
-function tailler(n) {
-  $("ondes").width = $("ondes").height = cote = n;
-  ondes.strokeStyle = "#fff";
-  ondes.lineCap = "round";
-  ondes.lineWidth = n / 100;
-  for (let i = 0; i < 72; i++) { sens[2 * i] = Math.cos(i / 36 * Math.PI) * n / 900; sens[2 * i + 1] = Math.sin(i / 36 * Math.PI) * n / 900; }
-}
-tailler(780);
-let ecrit = "", presse = false, dessine = false, un = 1, images = 0, depuis = 0;
-function boucle(t) {
-  if (!v || v.phase !== "ecoute") { dessine = false; haut.fill(0); return; }
-  // Moins de 52 images par seconde : la télé peine. Les barres changent alors une image sur deux, sur une toile
-  // plus petite ; la rotation, le temps et les passages d'écran gardent leur pleine cadence, ils n'occupent pas ce fil.
-  if (un === 1) {
-    if (++images % 60 === 0) { if (images > 60 && t - depuis > 1150) { un = 2; tailler(390); } depuis = t; }
-    requestAnimationFrame(boucle);
-  } else setTimeout(() => requestAnimationFrame(boucle), 22);
-  const s = Son.joue() ? Son.spectre() : null;
-  ondes.clearRect(0, 0, cote, cote);
-  for (let k = 0; k < 12; k++) {
-    const h = s ? s[1 + ((k * 3.2) | 0)] / 255 : 0;
-    haut[k] += (h - haut[k]) * Math.min(1, (h > haut[k] ? 0.5 : 0.14) * un);
-  }
-  const o = cote / 2;
-  ondes.beginPath();
+// Six couronnes de barres, dessinées une seule fois. Les agrandir fait sortir leurs bouts de sous le disque :
+// la puce graphique s'en charge à chaque image, le processeur ne donne une taille que onze fois par seconde.
+const COURONNES = 6, tailles = new Float32Array(COURONNES);
+const couronnes = Array.from({ length: COURONNES }, (_, g) => {
+  const c = elem("canvas"), x = c.getContext("2d");
+  c.width = c.height = 640;
+  x.translate(320, 320);
+  x.scale(640 / 900, 640 / 900);
+  x.strokeStyle = "#fff";
+  x.lineCap = "round";
+  x.lineWidth = 10;
   for (let i = 0; i < 72; i++) {
-    const m = i % 24, h = haut[m < 12 ? m : 23 - m], l = 292 + h * h * 105, c = sens[2 * i], d = sens[2 * i + 1];
-    ondes.moveTo(o + c * 288, o + d * 288);
-    ondes.lineTo(o + c * l, o + d * l);
+    const m = i % (2 * COURONNES), a = i / 36 * Math.PI;
+    if ((m < COURONNES ? m : 2 * COURONNES - 1 - m) !== g) continue;
+    x.moveTo(Math.cos(a) * 180, Math.sin(a) * 180);
+    x.lineTo(Math.cos(a) * 394, Math.sin(a) * 394);
   }
-  ondes.stroke();
+  x.stroke();
+  $("ondes").append(c);
+  return c;
+});
+let ecrit = "", presse = false, battement = null;
+function battre() {
+  if (!v || v.phase !== "ecoute") {
+    clearInterval(battement);
+    battement = null;
+    tailles.fill(0);
+    return;
+  }
+  const s = Son.joue() ? Son.spectre() : null;
+  for (let k = 0; k < COURONNES; k++) {
+    const h = s ? s[1 + k * 6] / 255 : 0;
+    tailles[k] += (h - tailles[k]) * (h > tailles[k] ? 0.85 : 0.5);
+    couronnes[k].style.transform = `scale(${(0.75 + tailles[k] * tailles[k] * 0.25).toFixed(3)})`;
+  }
   const reste = v.gele ? v.reste : fin - performance.now();
   const n = String(Math.max(0, Math.ceil(reste / 1000)));
   if (n !== ecrit) $("secondes").textContent = ecrit = n;
   if (reste < 5000 !== presse) $("jeu").classList.toggle("presse", presse = !presse);
 }
 
+// Trois rideaux de confettis dessinés d'avance, qui tombent à des vitesses différentes.
 function confettis() {
-  const toile = elem("canvas"), c = toile.getContext("2d"), alea = (a, b) => a + Math.random() * (b - a);
-  toile.id = "confettis";
-  toile.width = 960;
-  toile.height = 540;
-  $("podium").prepend(toile);
-  const l = Array.from({ length: 90 }, (_, i) => [alea(0, 960), alea(-470, -20), alea(-30, 30), alea(150, 300), alea(7, 16), alea(0, 6), alea(-5, 5), Avatars.couleur(i % 12)]);
-  l.sort((a, b) => a[7] < b[7] ? -1 : 1);
-  const debut = performance.now();
-  (function tomber() {
-    const t = (performance.now() - debut) / 1000;
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, 960, 540);
-    if (!v || v.phase !== "podium" || t > 6.8) return toile.remove();
-    for (const [x, y, vx, vy, n, a, va, couleur] of l) {
-      const Y = y + vy * t;
-      if (Y < -20 || Y > 560) continue;
-      const r = a + va * t, k = Math.cos(r), d = Math.sin(r);
-      c.setTransform(k, d, -d, k, x + vx * t, Y);
-      c.fillStyle = couleur;
+  const boite = elem("div");
+  boite.id = "confettis";
+  for (let r = 0; r < 3; r++) {
+    const toile = elem("canvas"), c = toile.getContext("2d");
+    toile.width = 960;
+    toile.height = 540;
+    for (let i = 0; i < 34; i++) {
+      const a = Math.random() * 6, n = 7 + Math.random() * 9;
+      c.setTransform(Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), 15 + Math.random() * 930, 15 + Math.random() * 510);
+      c.fillStyle = Avatars.couleur((i + r) % 12);
       c.fillRect(-n / 2, -n / 3, n, n * 0.66);
     }
-    requestAnimationFrame(tomber);
-  })();
+    toile.style.animationDuration = 3.6 + r * 0.9 + "s";
+    boite.append(toile);
+  }
+  $("podium").prepend(boite);
+  boite.lastChild.onanimationend = () => boite.remove();
 }
 
 function sons(change) {
@@ -380,6 +418,7 @@ function afficher(e) {
   v = e;
   const change = !avant || avant.phase !== v.phase || avant.manche !== v.manche;
   if (change) {
+    passe = performance.now();
     for (const m of minuteurs) clearTimeout(m);
     minuteurs.clear();
     document.body.dataset.ecran = v.phase;
@@ -392,12 +431,16 @@ function afficher(e) {
   if (v.phase === "ecoute") {
     manche();
     if (change || avant.gele !== v.gele) barre();
-    if (change && !dessine) { dessine = true; images = 0; requestAnimationFrame(boucle); }
+    if (change) {
+      battre();
+      if (!battement) battement = setInterval(battre, 90);
+      if (avant.phase !== "buzz") plusTard(1300, preparerReponse);
+    }
   }
   if (v.phase === "buzz") { buzz(); if (change) rebours(); }
   if (change) {
     if (v.phase === "chargement") $("ouverture-texte").textContent = v.manche > 1 ? "Le prochain morceau arrive" : "On choisit les morceaux";
-    if (v.phase === "compte") compte();
+    if (v.phase === "compte") { compte(); plusTard(450, manche); }
     if (v.phase === "revele") {
       revele();
       garde.ecrire("bt-vus", (garde.lire("bt-vus") || []).filter(c => c !== v.solution.cle).concat(v.solution.cle).slice(-500));
@@ -406,7 +449,9 @@ function afficher(e) {
     if (v.phase === "podium") podium();
     if (!fenetre.ouverte) viser();
   }
-  if (v.phase === "revele" && (change || avant.attend !== v.attend)) trouves();
+  // La liste vient une fois l'aplat passé, pour ne pas tout calculer dans la même image.
+  if (v.phase === "revele" && change && !v.attend) plusTard(480, trouves);
+  else if (v.phase === "revele" && (change || avant.attend !== v.attend)) trouves();
   if (v.phase === "salon" && !fenetre.ouverte && !document.activeElement.closest("#salon")) viser();
 }
 
@@ -524,6 +569,27 @@ document.addEventListener("keydown", e => {
 $("lancer").onclick = $("rejouer").onclick = () => partie.commander({ type: "lancer" });
 $("changer").onclick = () => partie.commander({ type: "salon" });
 $("wifi").onclick = wifi;
+
+// Chaque écran passe une fois sous le titre d'ouverture, à peine transparent : la puce graphique apprend à les
+// dessiner maintenant, et pas au moment de la première réponse.
+async function chauffer() {
+  const c = document.body.classList, li = `<li>${tete(0)}<span class="nom">a</span><span class="duree">1</span><span class="gain">+1</span></li>`;
+  c.add("chauffe");
+  teindre(ORANGE);
+  $("trouves").innerHTML = li;
+  $("rangs").innerHTML = `<li class="un" style="transform:none"><span class="rang">1</span>${tete(1)}<span class="nom">a</span></li>`;
+  $("marches").innerHTML = `<div class="marche p1">${tete(2)}<div class="bloc">1<span>1</span></div></div>`;
+  $("buzz-qui").innerHTML = Avatars.dessin(3);
+  for (const [ou, texte] of [["buzz-nom", "Abc"], ["buzz-reste", "10"], ["rv-titre", "Abcdefg"], ["rv-artiste", "Hij"], ["chiffre", "3"], ["question", "Film"], ["secondes", "20"]]) $(ou).textContent = texte;
+  for (const p of ["salon", "compte", "ecoute", "revele", "buzz", "classement", "podium"]) {
+    document.body.dataset.ecran = p;
+    await new Promise(ok => setTimeout(ok, 90));
+  }
+  document.body.dataset.ecran = "ouverture";
+  for (const ou of ["trouves", "rangs", "marches", "buzz-qui", "buzz-nom", "rv-titre", "rv-artiste", "chiffre"]) $(ou).innerHTML = "";
+  c.remove("chauffe");
+}
+const chaude = chauffer().catch(() => {});
 
 $("qr").innerHTML = Salle.qr(`https://${PAGE}/#${salle.code}`);
 $("code").textContent = salle.code;

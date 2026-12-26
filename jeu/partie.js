@@ -549,7 +549,8 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     }
   }
 
-  function vue() {
+  // « tele » : l'écran reçoit les propositions dès le compte à rebours, pour les dessiner d'avance. Jamais les téléphones.
+  function vue(tele) {
     const m = ["compte", "ecoute", "buzz", "revele", "classement"].includes(phase) ? manche() : null;
     const ouverte = m && phase !== "compte";
     const montre = m && (phase === "revele" || phase === "classement");
@@ -567,8 +568,8 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
       }),
     };
     if (m) Object.assign(v, { theme: m.theme, genre: m.genre, cibles: m.cibles.map(c => c.cle) });
-    if (ouverte && reglages.mode === "qcm") v.options = m.options;
-    if (phase === "buzz") v.buzz = { id: buzz.id };
+    if ((ouverte || (m && tele)) && reglages.mode === "qcm") v.options = m.options;
+    if (phase === "buzz") v.buzz = { id: buzz.id, premier: buzz.appuis[0].id };
     if (montre) Object.assign(v, { bonne: m.bonne, attend: m.attend || null, solution: { ...solutionDe(m.piste), pochette: m.pochette, cle: cleDe(m.piste) } });
     if (podium) v.podium = { ...podium, morceaux: jouees };
     return v;
@@ -576,6 +577,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
 
   return {
     demander, signe, tic, commander, vue,
+    reponse: () => { const m = manche(); return m && m.piste ? { cle: passage + "/" + n, solution: solutionDe(m.piste), son: m.son } : null; },
     son: () => { const m = manche(); return m ? { n, son: m.son, pochette: m.pochette } : null; },
     triche: () => ({ ...manche(), proposer, tous: manches }), // pour les essais
     dejaVus: l => { for (const c of l) vus.add(String(c)); },
