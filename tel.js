@@ -10,7 +10,7 @@ const garde = {
 const moi = garde.lire("bt-moi") || { id: Salle.uid(), secret: Salle.uid() + Salle.uid(), nom: "", avatar: Math.floor(Math.random() * Avatars.nombre) };
 let code = (/^#([a-z]{4})$/i.exec(location.hash) || [])[1]?.toUpperCase() || "";
 let tel = null, v = null, entre = false, ecran = "";
-const ui = { erreur: "", attente: false, manche: 0, choix: null, retour: "", solution: null, liste: null, cherche: false, q: "", ajout: "" };
+const ui = { erreur: "", attente: false, manche: 0, choix: null, retour: "", liste: null, cherche: false, q: "", ajout: "" };
 
 const nombre = n => n.toLocaleString("fr-FR");
 const tete = (n, c = "tete") => `<div class="${c}">${Avatars.dessin(n)}</div>`;
@@ -80,7 +80,13 @@ function accueil() {
     <div class="bas"><button class="gros" data-a="entrer" ${ui.attente ? "disabled" : ""}>${ui.attente ? "Connexion" : "Entrer"}</button></div>`;
 }
 
-const MODES = [["qcm", "Quatre choix"], ["texte", "Au clavier"], ["buzzer", "Buzzer"]];
+const MODES = [["qcm", "4 choix"], ["buzzer", "Buzzer"], ["texte", "Clavier"], ["voix", "Voix haute"]];
+const AIDES = {
+  qcm: "Quatre réponses, le plus rapide marque le plus.",
+  buzzer: "Tu buzzes, la musique s'arrête, tu as 10 secondes.",
+  texte: "Chacun écrit, les petites fautes passent.",
+  voix: "Personne ne buzze, la télé donne la réponse à la fin.",
+};
 const boutonsDe = (cle, l, actif) => l.map(([x, nom]) => `<button data-a="regler" data-k="${cle}" data-v="${esc(JSON.stringify(x))}" aria-pressed="${x === actif}">${esc(nom)}</button>`).join("");
 
 function salon() {
@@ -93,57 +99,57 @@ function salon() {
     <div class="groupe"><h2>Thème libre</h2><div class="ligne"><input type="text" id="q" maxlength="100" placeholder="Artiste, genre, lien" autocomplete="off" enterkeyhint="search" value="${esc(ui.q)}"><button class="second" data-a="chercher">${ui.cherche ? "Recherche" : "Chercher"}</button></div>
       ${ui.ajout ? `<p class="erreur">${esc(ui.ajout)}</p>` : ""}
       ${ui.liste ? `<div class="resultats">${ui.liste.map((x, i) => `<button data-a="ajouter" data-v="${i}"><img src="${esc(x.image)}" alt="" loading="lazy"><span><b>${esc(x.nom)}</b><small>${esc(x.detail)}</small></span></button>`).join("") || '<p class="aide">Rien trouvé. Essaie un autre mot.</p>'}</div>` : ""}</div>
-    <div class="groupe"><h2>Jeu</h2><div class="choix egal">${boutonsDe("mode", MODES, r.mode)}</div></div>
-    ${r.mode === "buzzer" ? `<button class="bascule" data-a="regler" data-k="hoteJoue" data-v="${!r.hoteJoue}" aria-pressed="${r.hoteJoue}"><span>Je joue aussi<br><small class="aide">Sinon tu animes et tu valides les réponses.</small></span><i></i></button>` : ""}
+    <div class="groupe"><h2>Jeu</h2><div class="choix deux">${boutonsDe("mode", MODES, r.mode)}</div><p class="aide">${AIDES[r.mode]}</p></div>
     <div class="groupe"><h2>Nombre de morceaux</h2><div class="choix egal">${boutonsDe("manches", [10, 15, 20, 30].map(n => [n, n]), r.manches)}</div></div>
     <div class="groupe"><h2>Secondes d'écoute</h2><div class="choix egal">${boutonsDe("duree", [15, 20, 30].map(n => [n, n]), r.duree)}</div></div>
     <div class="groupe"><h2>Joueurs</h2>${gens}</div>
     <div class="bas">${v.erreur ? `<p class="erreur">${esc(v.erreur)}</p>` : ""}<button class="gros" data-a="lancer" ${r.themes.length ? "" : "disabled"}>${r.themes.length ? "Lancer la partie" : "Choisis un thème"}</button></div>`;
 }
 
-const haut = j => `<div class="haut">${tete(j.avatar)}<b>${esc(j.nom)}</b><span>${nombre(j.score)}</span></div>`;
+const haut = j => `<div class="haut">${tete(j.avatar)}<b>${esc(j.nom)}</b><span>${v.reglages.mode === "voix" ? "" : nombre(j.score)}</span></div>`;
 const commandes = () => !hote() ? "" : `<div class="commandes"><button data-a="pause">${v.pause ? "Reprendre" : "Pause"}</button><button data-a="suivant">Suivant</button><button data-a="finir">${ui.finir ? "Sûr ?" : "Arrêter"}</button></div>`;
 const NOMS = { artiste: "Artiste", titre: "Titre", oeuvre: "Réponse" };
-const INVITES = { chanson: "Artiste, titre", titre: "Titre", film: "Film ou série", anime: "Animé" };
+const DIRE = { chanson: "Artiste et titre", titre: "Titre", film: "Film", serie: "Série", dessin: "Dessin animé", anime: "Anime" };
 
 function ecoute() {
-  const j = mien(), mode = v.reglages.mode, barre = '<div class="temps"><i></i></div>';
-  if (!j.joue) return `${haut(j)}${barre}<div class="centre"><h1>Tu animes</h1><p class="aide">Attends qu'un joueur buzze.</p></div>${commandes()}`;
+  const j = mien(), mode = v.reglages.mode, debut = `${haut(j)}<div class="temps"><i></i></div><h2 class="dire">${DIRE[v.genre] || ""}</h2>`;
+  if (mode === "voix") return `${debut}<div class="centre"><p class="aide">Dis-le à voix haute.</p></div>${commandes()}`;
   if (mode === "qcm") {
     const pris = j.fini || ui.choix !== null;
-    return `${haut(j)}${barre}<div class="props ${pris ? "pris" : ""}">${v.options.map((o, i) => `<button class="prop" data-a="choix" data-v="${i}" aria-pressed="${ui.choix === i}" ${pris ? "disabled" : ""}><b>${"ABCD"[i]}</b><span><strong>${esc(o[0])}</strong>${o[1] ? `<small>${esc(o[1])}</small>` : ""}</span></button>`).join("")}</div>${commandes()}`;
+    return `${debut}<div class="props ${pris ? "pris" : ""}">${v.options.map((o, i) => `<button class="prop" data-a="choix" data-v="${i}" aria-pressed="${ui.choix === i}" ${pris ? "disabled" : ""}><b>${"ABCD"[i]}</b><span><strong>${esc(o[0])}</strong>${o[1] ? `<small>${esc(o[1])}</small>` : ""}</span></button>`).join("")}</div>${commandes()}`;
   }
-  if (mode === "texte") return `${haut(j)}${barre}<div class="cibles">${v.cibles.map(c => `<div class="cible" data-c="${c}">${NOMS[c]}<span></span></div>`).join("")}</div>
-    <div class="ligne"><input type="text" id="saisie" maxlength="80" placeholder="${INVITES[v.genre]}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="second" data-a="envoyer">OK</button></div>
-    <p class="retour" role="status"></p><button class="lien" data-a="passer">Je ne trouve pas, je passe</button>${commandes()}`;
-  return `${haut(j)}${barre}<div class="centre"><button class="buzzer" data-a="buzz" ${j.bloque ? "disabled" : ""}>${j.bloque ? "Raté" : "Buzz"}</button><p class="aide">${j.bloque ? "Tu rejoues au prochain morceau." : ""}</p></div>${commandes()}`;
+  if (mode === "texte") return `${debut}<div class="cibles">${v.cibles.map(c => `<div class="cible" data-c="${c}">${NOMS[c]}<span></span></div>`).join("")}</div>
+    <div class="ligne"><input type="text" id="saisie" maxlength="80" placeholder="${DIRE[v.genre] || ""}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="second" data-a="envoyer">OK</button></div>
+    <p class="retour" role="status"></p><button class="lien" data-a="passer">Je passe</button>${commandes()}`;
+  return `${debut}<div class="centre"><button class="buzzer" data-a="buzz" ${j.bloque ? "disabled" : ""}>${j.bloque ? "Raté" : "Buzz"}</button></div>${commandes()}`;
 }
 
+const verdict = () => !hote() ? "" : `<div class="arbitre"><div class="duo"><button data-a="juger" data-v="tout">${v.cibles.length === 2 ? "Tout bon" : "Bon"}</button>${v.cibles.length === 2 ? '<button data-a="juger" data-v="moitie">La moitié</button>' : ""}<button class="non" data-a="juger" data-v="non">Raté</button></div></div>`;
+
 function buzz() {
-  const j = mien(), b = v.buzz.id && v.joueurs.find(x => x.id === v.buzz.id);
-  const qui = !b ? '<div class="centre"><h1>Buzz</h1></div>' : `<div class="centre">${tete(b.avatar, "grandetete")}<h1>${b.id === moi.id ? "À toi !" : esc(b.nom)}</h1><p class="aide">${b.id === moi.id ? "Donne ta réponse à voix haute." : "répond à voix haute"}</p></div>`;
-  if (!hote() || !b) return haut(j) + qui;
-  const s = ui.solution, deux = v.cibles.length === 2;
-  return `${haut(j)}${qui}<div class="arbitre">${s ? `<p class="solution"><b>${esc(s.oeuvre || s.titre)}</b>${esc(s.detail)}</p>` : `<button class="second" data-a="solution">Voir la réponse</button><p class="aide">${j.joue ? "Si c'est raté, tu ne pourras plus buzzer sur ce morceau." : ""}</p>`}
-    <div class="duo"><button data-a="juger" data-v="tout">${deux ? "Tout bon" : "Bonne réponse"}</button><button class="non" data-a="juger" data-v="non">Raté</button>${deux ? '<button data-a="juger" data-v="artiste">Juste l\'artiste</button><button data-a="juger" data-v="titre">Juste le titre</button>' : ""}</div></div>`;
+  const b = v.buzz.id && v.joueurs.find(x => x.id === v.buzz.id);
+  if (!b) return `${haut(mien())}<div class="centre"><h1>Buzz</h1></div>`;
+  return `${haut(mien())}<div class="temps"><i></i></div><div class="centre">${tete(b.avatar, "grandetete")}<h1>${b.id === moi.id ? "À toi, parle !" : esc(b.nom)}</h1></div>${verdict()}`;
 }
 
 function revele() {
   const j = mien(), s = v.solution;
   const sol = `<p class="solution"><b>${esc(s.oeuvre || s.titre)}</b>${esc(s.detail)}</p>`;
   const rang = `${j.rang}${j.rang === 1 ? "er" : "e"} avec ${nombre(j.score)} points`;
-  if (!j.joue) return `<div class="centre">${sol}</div>${commandes()}`;
+  const parle = v.attend && v.joueurs.find(x => x.id === v.attend);
+  if (parle) return `<div class="centre">${sol}${tete(parle.avatar, "grandetete")}<h1>${esc(parle.nom)}</h1></div>${verdict()}`;
+  if (v.reglages.mode === "voix") return `<div class="centre">${sol}</div>${commandes()}`;
   if (j.juste) return `<div class="centre pleine"><p class="geant">+${nombre(j.gain)}</p>${j.fois > 1 ? `<p><b>${j.serie} de suite, points ×${String(j.fois).replace(".", ",")}</b></p>` : ""}${sol}<p>${rang}</p></div>${hote() ? '<div style="height:20px"></div>' + commandes() : ""}`;
   return `<div class="centre">${tete(j.avatar, "grandetete")}<p class="geant">Raté</p>${sol}<p class="aide">${rang}</p></div>${commandes()}`;
 }
 
-const scores = () => `<ol class="score">${v.joueurs.filter(j => j.joue).sort((a, b) => a.rang - b.rang).map(j => `<li class="${j.id === moi.id ? "moi" : ""}"><span>${j.rang}</span>${tete(j.avatar)}<span>${esc(j.nom)}</span><span>${nombre(j.score)}</span></li>`).join("")}</ol>`;
+const scores = () => `<ol class="score">${[...v.joueurs].sort((a, b) => a.rang - b.rang).map(j => `<li class="${j.id === moi.id ? "moi" : ""}"><span>${j.rang}</span>${tete(j.avatar)}<span>${esc(j.nom)}</span><span>${nombre(j.score)}</span></li>`).join("")}</ol>`;
 
 function podium() {
   const j = mien();
-  const titre = !j.joue ? "Fin de la partie" : j.rang === 1 ? "Tu gagnes !" : `Tu finis ${j.rang}e`;
-  return `<h1>${titre}</h1>${scores()}
-    <details><summary>Les morceaux de la partie</summary><ul class="morceaux">${v.podium.morceaux.map(m => `<li><img src="${esc(m.pochette)}" alt="" loading="lazy"><span>${esc(m.titre)}<small>${esc(m.artiste)}${m.oeuvre ? " · " + esc(m.oeuvre) : ""}</small></span></li>`).join("")}</ul></details>
+  const voix = v.reglages.mode === "voix", titre = voix ? "C'est fini" : j.rang === 1 ? "Tu gagnes !" : `Tu finis ${j.rang}e`;
+  return `<h1>${titre}</h1>${voix ? "" : scores()}
+    <details ${voix ? "open" : ""}><summary>Les morceaux de la partie</summary><ul class="morceaux">${v.podium.morceaux.map(m => `<li><img src="${esc(m.pochette.replace("600x600", "120x120"))}" alt="" loading="lazy"><span>${esc(m.titre)}<small>${esc(m.artiste)}${m.oeuvre ? " · " + esc(m.oeuvre) : ""}</small></span></li>`).join("")}</ul></details>
     ${hote() ? '<div class="bas"><button class="gros" data-a="lancer">Rejouer</button><button class="second" data-a="salon">Changer les réglages</button></div>' : `<p class="aide">Reste là : l'hôte peut relancer une partie.</p>`}`;
 }
 
@@ -154,7 +160,7 @@ function page() {
   switch (v.phase) {
     case "salon": return salon();
     case "chargement": return attente("Ça arrive");
-    case "compte": return attente(v.manche === 1 ? "Prêt ?" : `Manche ${v.manche} sur ${v.total}`, "Écoute la télé.");
+    case "compte": return attente(v.manche === 1 ? "Prêt ?" : `Manche ${v.manche} sur ${v.total}`, "");
     case "ecoute": return ecoute();
     case "buzz": return buzz();
     case "revele": return revele();
@@ -166,7 +172,6 @@ function page() {
 function afficher() {
   if (v && v.manche !== ui.manche) Object.assign(ui, { manche: v.manche, choix: null, retour: "" });
   if (!v || v.phase === "chargement" || v.phase === "compte") ui.choix = null;
-  if (!v || v.phase !== "buzz") ui.solution = null;
   const q = document.getElementById("q"), s = document.getElementById("saisie");
   if (q) ui.q = q.value;
   const phase = v && mien() ? v.phase + v.manche : "attente", nouveau = phase !== ecran;
@@ -186,11 +191,16 @@ function afficher() {
     for (const c of app.querySelectorAll(".cible")) { const ok = j.trouve.includes(c.dataset.c); c.classList.toggle("oui", ok); c.lastChild.textContent = ok ? "trouvé" : ""; }
     const r = app.querySelector(".retour");
     if (r) r.textContent = j.fini ? "Terminé, regarde la télé." : ui.retour;
-    const b = app.querySelector(".temps i"), total = v.reglages.duree * 1000;
+  }
+  const b = app.querySelector(".temps i");
+  if (b) {
+    const total = v.phase === "buzz" ? 10000 : v.reglages.duree * 1000;
     const reste = v.gele ? v.reste : Math.max(0, v.reste - (v.h - v.date));
     for (const a of b.getAnimations()) a.cancel();
     b.style.transform = `scaleX(${reste / total})`;
     if (!v.gele) b.animate([{ transform: `scaleX(${reste / total})` }, { transform: "scaleX(0)" }], { duration: reste, fill: "forwards" });
+  }
+  if (v && v.phase === "ecoute") {
     if (nouveau && matchMedia("(pointer: fine)").matches) document.getElementById("saisie")?.focus();
   }
   if (nouveau && v && navigator.vibrate) {
@@ -240,7 +250,6 @@ const gestes = {
   envoyer: ecrire, chercher,
   ajouter: i => ajouter(ui.liste[i]),
   juger: x => demander({ type: "juger", v: x }).catch(() => {}),
-  async solution() { const r = await demander({ type: "solution" }).catch(() => ({})); ui.solution = r.solution || null; afficher(); },
   finir() { if (ui.finir) { ui.finir = false; return demander({ type: "finir" }).catch(() => {}); } ui.finir = true; afficher(); setTimeout(() => { ui.finir = false; if (entre) afficher(); }, 3000); },
 };
 document.addEventListener("click", e => {

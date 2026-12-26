@@ -1,0 +1,35 @@
+// La liaison seule, par les vrais relais : une télé et un téléphone dans Node, gros messages, accents, coupure.
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+globalThis.document = { visibilityState: "visible", addEventListener() {}, removeEventListener() {} };
+const prises = [];
+const Vrai = WebSocket;
+globalThis.WebSocket = class extends Vrai { constructor(...a) { super(...a); prises.push(this); } };
+const Salle = new Function(readFileSync(new URL("../lib/salle.js", import.meta.url), "utf8") + ";return Salle")();
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const attendre = async (f, quoi, s = 12) => { for (let i = 0; i < s * 50; i++) { if (f()) return; await pause(20); } throw new Error("jamais : " + quoi); };
+const base = "blindtest-essai/";
+let faites = 0, la = null, etat = "rien", liens = [];
+const tele = Salle.ouvrir({ base, surDemande: (id, a) => { faites++; return { recu: a.v }; }, surSigne: (id, x) => { la = x; }, surLien: ok => liens.push(ok) });
+const gros = "é".repeat(9000);
+tele.publier({ phase: "a", gros });
+const tel = Salle.rejoindre({ base, code: tele.code, id: "telessai1", surEtat: e => { etat = e; } });
+await attendre(() => etat?.gros === gros, "un état de 18 Ko avec accents");
+const t = []; for (let i = 0; i < 8; i++) { const d = performance.now(); assert.equal((await tel.demander({ v: "Ça " + i })).recu, "Ça " + i); t.push(Math.round(performance.now() - d)); }
+assert.equal(faites, 8, "une demande reçue par deux relais ne compte qu'une fois");
+console.log("ok   8 demandes, aller-retour", t.join(" "), "ms");
+assert.equal(la, true);
+assert.ok(Math.abs(tel.heure() - Date.now()) < 200);
+prises[0].close(); prises[1].close();
+await attendre(() => liens.at(-1) === false, "coupure vue");
+const d = Date.now();
+await attendre(() => liens.at(-1) === true, "liaison revenue");
+tele.publier({ phase: "b" });
+await attendre(() => etat?.phase === "b", "état après la coupure");
+console.log("ok   coupure des deux relais : revenue en", Date.now() - d, "ms");
+tele.fermer();
+await attendre(() => etat === null, "fin de la salle");
+tel.quitter();
+console.log("ok   fermeture");
+await pause(400);
+process.exit(0);

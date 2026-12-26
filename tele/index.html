@@ -14,7 +14,7 @@
   <aside>
     <div id="qr"></div>
     <p class="code" id="code"></p>
-    <p class="adresse">Scanne avec ton tel, en Wi-Fi ou en 4G.<br>Sans appareil photo : <b id="adresse"></b></p>
+    <p class="adresse">Wi-Fi ou 4G<br><b id="adresse"></b></p>
   </aside>
   <div class="droite">
     <header><h1>Blind Test</h1><p id="combien"></p></header>
@@ -40,7 +40,7 @@
     <div class="temps"><i id="barre"></i></div>
   </header>
   <div class="platine">
-    <canvas id="ondes" width="900" height="900"></canvas>
+    <canvas id="ondes" width="780" height="780"></canvas>
     <div class="disque" id="disque">
       <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#ff4f2e"/><g fill="none" stroke="#000" stroke-opacity=".17" stroke-width="1.6"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="58"/></g><path d="M100 6a94 94 0 0 1 66 27.5L141 59a58 58 0 0 0-41-17zM100 194a94 94 0 0 1-66-27.5L59 141a58 58 0 0 0 41 17z" fill="#fff" fill-opacity=".16"/><circle cx="100" cy="100" r="46" fill="#000"/></svg>
     </div>
@@ -57,15 +57,16 @@
 
 <section id="buzz">
   <div id="buzz-qui"></div>
-  <div><h2 id="buzz-nom"></h2><p id="buzz-texte"></p>
-    <div class="choix" id="verdict"><button data-f data-juge="tout">Bonne réponse</button><button data-f data-juge="non">Raté</button></div></div>
+  <div><h2 id="buzz-nom"></h2><p id="buzz-reste"></p>
+    <div class="choix verdict" id="verdict"></div></div>
 </section>
 
 <section id="revele">
   <div class="pochette"><div class="disque-sorti"></div><img id="pochette" alt=""></div>
   <div class="cote">
-    <p id="rv-sur"></p><h1 id="rv-titre"></h1><p id="rv-artiste"></p>
+    <h1 id="rv-titre"></h1><p id="rv-artiste"></p>
     <ul id="trouves"></ul>
+    <div id="attend" hidden><p id="attend-qui"></p><div class="choix verdict" id="attend-boutons"></div></div>
   </div>
   <p id="rv-suite"></p>
 </section>
@@ -73,8 +74,8 @@
 <section id="classement"><h1>Le classement</h1><ol id="rangs"></ol></section>
 
 <section id="podium">
-  <canvas id="confettis" width="1920" height="1080"></canvas>
   <div id="marches"></div>
+  <ul id="ecoutes"></ul>
   <div class="cote">
     <ol id="suite"></ol>
     <ul id="stats"></ul>
@@ -92,7 +93,6 @@
 
 <script src="$WEBAPIS/webapis/webapis.js"></script>
 <script src="../wifi.local.js"></script>
-<script src="../lib/mqtt.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="../lib/salle.js"></script>
 <script src="../lib/avatars.js"></script>

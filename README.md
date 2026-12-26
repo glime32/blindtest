@@ -10,10 +10,11 @@ Un blind test de soirée pour télé Samsung (Tizen). La télé joue la musique 
 
 1. Ouvre l'appli sur la télé, un QR code et un code à quatre lettres s'affichent.
 2. Chacun scanne, choisit un pseudo et un personnage. Le premier arrivé est l'hôte : il règle la partie depuis son tel, ou avec la télécommande.
-3. La musique part. Trois façons de jouer :
-   - **Quatre choix** : plus tu réponds vite, plus tu marques (de 1000 à 300 points). Trois bonnes réponses de suite donnent ×1,5, cinq donnent ×2.
-   - **Au clavier** : écris l'artiste et le titre, les fautes de frappe passent, le premier a un bonus.
-   - **Buzzer** : le premier qui buzze coupe la musique et répond à voix haute, l'hôte valide.
+3. La musique part, et la télé dit quoi trouver : Film, Série, Dessin animé, Anime, ou Artiste et titre. Quatre façons de jouer :
+   - **4 choix** : plus tu réponds vite, plus tu marques (de 1000 à 300 points). Trois bonnes réponses de suite donnent ×1,5, cinq donnent ×2.
+   - **Buzzer** : le premier qui buzze coupe la musique. Il a dix secondes pour parler, puis la réponse s'affiche et l'hôte dit si c'était bon.
+   - **Clavier** : chacun écrit sur son tel, les fautes de frappe passent, le premier a un bonus.
+   - **Voix haute** : ni buzzer ni propositions, la télé donne la réponse à la fin. Marche même sans téléphone.
 
 ![Une manche](docs/manche.webp)
 ![Un buzz](docs/buzz.webp)
@@ -34,12 +35,14 @@ Les extraits de 30 secondes viennent des API publiques de Deezer, et d'iTunes en
 | `index.html`, `tel.js` | la page des téléphones, servie par GitHub Pages |
 | `lib/salle.js` | relie la télé et les téléphones par deux relais MQTT publics |
 | `jeu/` | les règles, la comparaison des réponses, la recherche des extraits |
-| `service/` | un petit serveur Node sur la télé, qui va chercher la musique pendant la partie |
+| `service/` | un petit serveur Node, lancé seulement si la télé interdit à la page d'aller chercher la musique elle-même |
 | `morceaux/` | la liste des morceaux, une ligne chacun |
 
 La télé tient la partie et compte les points. Elle n'envoie jamais la réponse aux téléphones avant la révélation. L'heure des buzz est corrigée du retard de chaque téléphone, pour que la 4G ne soit pas désavantagée.
 
 Le service ne démarre pas avec la télé et s'arrête avec l'appli.
+
+Tout est fait pour une télé lente : les mouvements sont confiés à la puce graphique, la musique et la pochette suivantes sont prêtes d'avance, et si l'image ralentit, les ondes s'allègent d'elles-mêmes. `lib/salle.js` parle aux relais sans bibliothèque.
 
 Les relais sont publics : quelqu'un qui devinerait le code de la salle pourrait voir les pseudos et les scores.
 
@@ -61,6 +64,9 @@ Le bouton « QR Wi-Fi » montre un QR code de connexion pour les invités. Le no
 node essais/texte.mjs                 # comparaison des réponses
 node essais/partie.mjs                # parties entières, en accéléré
 python essais/navigateur.py qcm       # une vraie partie dans des navigateurs cachés (Playwright)
+node essais/salle.mjs                 # la liaison, par les vrais relais
+python essais/fluidite.py . 8         # images par seconde et mémoire, processeur 8 fois plus lent
+node essais/tele.mjs ADRESSE          # une partie sur la vraie télé
 node tools/verifier-morceaux.mjs      # recherche les morceaux après un ajout dans morceaux/
 node tools/verifier-extraits.mjs      # vérifie que chaque extrait répond
 ```
@@ -69,4 +75,4 @@ Pour une autre adresse que `glime32.github.io/blindtest`, change `PAGE` dans `te
 
 ## Licence
 
-MIT. Polices Bricolage Grotesque et Figtree (SIL OFL 1.1), [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT), QR Code Generator de Kazuhiko Arase (MIT). La musique et les pochettes appartiennent à leurs auteurs.
+MIT. Polices Bricolage Grotesque et Figtree (SIL OFL 1.1), QR Code Generator de Kazuhiko Arase (MIT). La musique et les pochettes appartiennent à leurs auteurs.

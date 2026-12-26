@@ -24,7 +24,8 @@ const json = url => insister(async () => {
 const deezer = chemin => json("https://api.deezer.com/" + chemin);
 const itunes = chemin => json("https://itunes.apple.com/" + chemin);
 
-const depuisItunes = t => ({ son: t.previewUrl, pochette: String(t.artworkUrl100 || "").replace("100x100", "800x800") });
+const deezer600 = t => String(t.album.cover_xl || t.album.cover_big || "").replace("1000x1000", "600x600");
+const depuisItunes = t => ({ son: t.previewUrl, pochette: String(t.artworkUrl100 || "").replace("100x100", "600x600") });
 
 async function adresses(p) {
   if (p.s === "i") {
@@ -32,7 +33,7 @@ async function adresses(p) {
     if (t && t.previewUrl) return depuisItunes(t);
   } else {
     const t = await deezer("track/" + p.i);
-    if (t.preview) return { son: t.preview, pochette: t.album.cover_xl || t.album.cover_big || "" };
+    if (t.preview) return { son: t.preview, pochette: deezer600(t) };
   }
   throw new Error("pas d'extrait");
 }
@@ -42,7 +43,7 @@ async function secours(p) {
   const bon = (titre, artiste) => !REFUS.test(titre) && comparer(titre, p.t) === 2 && comparer(artiste, p.a) === 2;
   const d = await deezer("search?limit=10&q=" + q).catch(() => ({ data: [] }));
   const t = d.data.find(x => x.preview && x.id !== p.i && bon(x.title, x.artist.name));
-  if (t) return { son: t.preview, pochette: t.album.cover_xl || "" };
+  if (t) return { son: t.preview, pochette: deezer600(t) };
   const i = (await itunes("search?media=music&entity=song&country=FR&limit=10&term=" + q)).results.find(x => x.previewUrl && bon(x.trackName, x.artistName));
   if (i) return depuisItunes(i);
   throw new Error("introuvable");

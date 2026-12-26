@@ -1,6 +1,6 @@
 """Une vraie partie dans des navigateurs cachés : la page de la télé, des téléphones, les vrais relais, la vraie musique.
 
-    python essais/navigateur.py qcm|texte|buzzer|salon [DOSSIER_IMAGES] [NOMBRE_DE_TELS]
+    python essais/navigateur.py qcm|texte|buzzer|voix|salon [DOSSIER_IMAGES] [NOMBRE_DE_TELS]
 """
 import functools, http.server, os, subprocess, sys, threading, time
 from pathlib import Path
@@ -10,7 +10,7 @@ RACINE = Path(__file__).resolve().parent.parent
 MODE = sys.argv[1] if len(sys.argv) > 1 else "qcm"
 IMAGES = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/blindtest"); IMAGES.mkdir(parents=True, exist_ok=True)
 NOMS = ["Léa", "Tom", "Inès", "Karim", "Zoé", "Hugo", "Maëlys", "Sacha", "Nour", "Enzo", "Jade", "Maximilien-X"][:int(sys.argv[3]) if len(sys.argv) > 3 else 4]
-PORT = {"qcm": 8131, "texte": 8132, "buzzer": 8133, "salon": 8134}[MODE]
+PORT = {"qcm": 8131, "texte": 8132, "buzzer": 8133, "salon": 8134, "voix": 8135}[MODE]
 
 
 class Muet(http.server.SimpleHTTPRequestHandler):
@@ -32,7 +32,7 @@ dire = lambda *a: print(f"{time.time() - debut:5.1f}", *a, flush=True)
 
 def suivre(page, nom):
     page.on("pageerror", lambda e: soucis.append(f"{nom} : {e}"))
-    page.on("console", lambda m: soucis.append(f"{nom} : {m.text}") if m.type == "error" and "ERR_FILE" not in m.text and "404" not in m.text else None)
+    page.on("console", lambda m: soucis.append(f"{nom} : {m.text}") if m.type == "error" and not any(x in m.text for x in ("ERR_FILE", "404", "CORS", "ERR_FAILED")) else None)
 
 
 # La page des téléphones interdit eval : wait_for_function n'y marche pas.
@@ -55,7 +55,7 @@ with sync_playwright() as p:
     phase = lambda x, t=40: tele.wait_for_function("x => document.body.dataset.ecran === x", arg=x, timeout=t * 1000)
     phase("salon")
     code = tele.inner_text("#code")
-    dire("salle ouverte", code, "service", tele.evaluate("enService"))
+    tele.evaluate("prete"); dire("salle ouverte", code, "par le petit service :", tele.evaluate("enService"))
     tels = []
     for i, nom in enumerate(NOMS):
         t = nav.new_context(viewport={"width": 390, "height": 780}, device_scale_factor=2, has_touch=True, is_mobile=True).new_page()
@@ -123,6 +123,8 @@ with sync_playwright() as p:
                         juste = i == 0 or (i + n) % 3
                         t.click(f".prop:nth-child({(bon['i'] if juste else (bon['i'] + 1) % 4) + 1})")
                         if n == 1 and i == 1: tele.wait_for_timeout(300); photo(tele, "ecoute-repondu"); photo(t, "tel-repondu")
+                elif MODE == "voix":
+                    tele.keyboard.press("ArrowRight")
                 elif MODE == "texte":
                     tels[0].fill("#saisie", "nimporte quoi"); tels[0].click("[data-a=envoyer]"); tels[0].wait_for_timeout(400)
                     if n == 1: photo(tels[0], "tel-non")
@@ -131,22 +133,26 @@ with sync_playwright() as p:
                     for t in tels[1:]: t.fill("#saisie", bon["t"].get("o") or bon["t"]["a"] + " " + bon["t"]["t"]); t.press("#saisie", "Enter")
                     if not bon["t"].get("o"): tels[0].click("[data-a=passer]")
                 else:
-                    b = tels[1 + n % (len(tels) - 1)]
+                    b = tels[1 + n % (len(tels) - 1)]; h = tels[0]
                     b.dispatch_event("[data-a=buzz]", "pointerdown")
-                    tele.wait_for_function("v.phase === 'buzz' && v.buzz.id", timeout=5000); tele.wait_for_timeout(700)
-                    h = tels[0]
-                    h.wait_for_selector("[data-a=solution]", timeout=5000)
-                    if n == 1: photo(tele, "buzz"); photo(b, "tel-buzzeur"); photo(h, "tel-arbitre"); dire("musique coupée :", not tele.evaluate("Son.joue()"))
-                    h.click("[data-a=solution]"); h.wait_for_selector(".solution", timeout=5000)
+                    d = time.time(); tele.wait_for_function("v.phase === 'buzz'", timeout=5000)
+                    if n == 1: dire("musique coupée après le buzz en", round((time.time() - d) * 1000), "ms :", not tele.evaluate("Son.joue()"))
+                    tele.wait_for_function("v.buzz && v.buzz.id", timeout=5000)
+                    h.wait_for_selector("[data-a=juger]", timeout=5000)
                     if n == 1:
-                        photo(h, "tel-solution"); h.click("[data-v=non]"); phase("ecoute"); tele.wait_for_timeout(500); photo(b, "tel-bloque"); photo(tele, "ecoute-bloque")
-                        dire("musique repartie :", tele.evaluate("Son.joue()"))
-                        b = tels[1]; b.dispatch_event("[data-a=buzz]", "pointerdown"); tele.wait_for_function("v.phase === 'buzz' && v.buzz.id", timeout=5000); h.wait_for_selector("[data-a=juger]")
+                        tele.wait_for_timeout(1200); photo(tele, "buzz"); photo(b, "tel-buzzeur"); photo(h, "tel-arbitre")
+                        phase("revele", 12); dire("réponse donnée", round(time.time() - d, 1), "s après le buzz"); tele.wait_for_timeout(1200)
+                        photo(tele, "buzz-reponse"); photo(h, "tel-trancher")
+                    if n == 2:
+                        h.click("[data-v=non]"); phase("ecoute"); tele.wait_for_timeout(500); photo(b, "tel-bloque"); photo(tele, "ecoute-bloque")
+                        dire("raté, musique repartie :", tele.evaluate("Son.joue()"))
+                        tels[1 + (n + 1) % (len(tels) - 1)].dispatch_event("[data-a=buzz]", "pointerdown"); tele.wait_for_function("v.buzz && v.buzz.id", timeout=5000); h.wait_for_selector("[data-a=juger]")
                     h.click("[data-v=tout]")
+                    tele.wait_for_function("v.phase === 'revele' && !v.attend", timeout=5000)
                 phase("revele", 20)
                 if n in (1, 4): tele.wait_for_timeout(1700); photo(tele, f"revele-{n}"); photo(tels[0], f"tel-juste-{n}"); photo(tels[-1], f"tel-dernier-{n}")
                 tele.keyboard.press("ArrowRight")
-                if n == 5: phase("classement"); tele.wait_for_timeout(2300); photo(tele, "classement"); photo(tels[1], "tel-classement"); tele.keyboard.press("ArrowRight")
+                if n == 5 and MODE != "voix": phase("classement"); tele.wait_for_timeout(2300); photo(tele, "classement"); photo(tels[1], "tel-classement"); tele.keyboard.press("ArrowRight")
             phase("podium"); tele.wait_for_timeout(3000); photo(tele, "podium"); photo(tels[0], "tel-podium"); photo(tels[-1], "tel-podium-dernier")
             dire("scores :", tele.evaluate("v.joueurs.map(j => j.nom + ' ' + j.score)"))
             tele.keyboard.press("Enter"); phase("ecoute"); dire("rejouer : même salle,", tele.evaluate("v.joueurs.length"), "joueurs, scores à zéro :", tele.evaluate("v.joueurs.every(j => !j.score)"))

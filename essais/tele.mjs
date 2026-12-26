@@ -9,9 +9,6 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 let rates = 0;
 const dire = (quoi, bon, plus = "") => { if (!bon) rates++; console.log(bon ? "ok  " : "RATÉ", quoi, plus); };
 
-globalThis.mqtt = new Function("self", "module", "exports", "define", readFileSync(R + "lib/mqtt.min.js", "utf8") + ";return typeof mqtt === 'object' ? mqtt : self.mqtt")(globalThis);
-const { connect } = mqtt;
-globalThis.mqtt = { connect: (u, o) => connect(u, { ...o, forceNativeWebSocket: true }) };
 globalThis.document = { visibilityState: "visible", addEventListener() {}, removeEventListener() {} };
 const Salle = new Function(readFileSync(R + "lib/salle.js", "utf8") + ";return Salle")();
 
@@ -32,7 +29,8 @@ await appel("Runtime.enable");
 
 await jusqua("document.body.dataset.ecran === 'salon'");
 console.log("    ", await lire("navigator.userAgent"));
-dire("petit service joignable", await lire("enService"), "(sinon la page va chercher la musique elle-même)");
+await lire("prete");
+console.log("     musique :", await lire("enService") ? "par le petit service" : "directement, petit service pas lancé");
 const code = await lire("salle.code");
 const tels = [];
 for (const [i, nom] of ["Essai 1", "Essai 2", "Essai 3", "Essai 4"].entries()) {
@@ -47,7 +45,7 @@ const d = performance.now(); await tels[3].faire({ type: "heure" });
 console.log("     aller-retour par le relais :", Math.round(performance.now() - d), "ms");
 
 const chef = tels[0];
-for (const mode of ["qcm", "texte", "buzzer"]) {
+for (const mode of ["qcm", "texte", "buzzer", "voix"]) {
   await chef.faire({ type: "regler", cle: "mode", v: mode });
   await chef.faire({ type: "regler", cle: "duree", v: 15 });
   await chef.faire({ type: "regler", cle: "manches", v: 10 });
@@ -56,9 +54,9 @@ for (const mode of ["qcm", "texte", "buzzer"]) {
   await pause(1500);
   const son = await lire("({ etat: Son.ctx.state, joue: Son.joue(), force: Math.max(...Son.spectre()), hz: Son.ctx.sampleRate })");
   dire(mode + " : la musique sort", son.etat === "running" && son.joue && son.force > 40, JSON.stringify(son));
-  if (mode === "qcm") {
+  {
     const ips = await lire("new Promise(ok => { let k = 0; const d = performance.now(); (function f() { k++; performance.now() - d < 2000 ? requestAnimationFrame(f) : ok(Math.round(k / 2)); })(); })");
-    dire("images par seconde", ips >= 50, ips);
+    dire(mode + " : images par seconde", ips >= 55, ips);
   }
   const b = await lire("({ i: partie.triche().bonne, p: partie.triche().piste })");
   if (mode === "qcm") await Promise.all(tels.map((t, i) => t.faire({ type: "choix", i: i < 2 ? b.i : (b.i + 1) % 4 })));
@@ -70,12 +68,15 @@ for (const mode of ["qcm", "texte", "buzzer"]) {
     await chef.faire({ type: "juger", v: "non" });
     dire("raté : elle repart", await lire("Son.joue()"));
     await tels[1].faire({ type: "buzz" });
-    await jusqua("v.phase === 'buzz' && v.buzz.id", 5);
+    const d = Date.now();
+    await jusqua("v.phase === 'revele'", 14);
+    dire("la réponse tombe après dix secondes", Math.abs(Date.now() - d - 10000) < 900, Date.now() - d + " ms");
     await chef.faire({ type: "juger", v: "tout" });
   }
+  if (mode === "voix") await chef.faire({ type: "suivant" });
   await jusqua("v.phase === 'revele'", 20);
   const g = await lire("v.joueurs.map(j => j.gain)");
-  dire(mode + " : points", mode === "qcm" ? g[0] > 300 && g[1] > 300 && !g[2] && !g[3] : mode === "texte" ? g.every(x => x > 300) : g[1] === 1000 && !g[2], g.join(" "));
+  dire(mode + " : points", mode === "qcm" ? g[0] > 300 && g[1] > 300 && !g[2] && !g[3] : mode === "texte" ? g.every(x => x > 300) : mode === "voix" ? g.every(x => !x) : g[1] === 1000 && !g[2], g.join(" "));
   await pause(2000);
   const avant = await lire("performance.now()");
   await chef.faire({ type: "suivant" });

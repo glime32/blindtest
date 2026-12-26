@@ -1,5 +1,5 @@
 = films | Films et séries | oeuvre
-# films cultes
+# films cultes : film
 Star Wars | John Williams | Main Title
 Star Wars | John Williams | The Imperial March
 Indiana Jones | John Williams | Raiders March
@@ -64,9 +64,6 @@ Tokyo Drift | Teriyaki Boyz | Tokyo Drift | Fast and Furious ; Fast & Furious
 La La Land | Ryan Gosling | City of Stars
 The Greatest Showman | Hugh Jackman | The Greatest Show
 Bohemian Rhapsody | Queen | Bohemian Rhapsody
-Shrek | Smash Mouth | All Star
-Shrek | The Proclaimers | I'm on My Way
-Spider-Man : New Generation | Post Malone | Sunflower | Spider-Man ; Into the Spider-Verse ; Spiderman
 Les Gardiens de la Galaxie | Blue Swede | Hooked on a Feeling | Guardians of the Galaxy
 Les Gardiens de la Galaxie | Redbone | Come and Get Your Love | Guardians of the Galaxy
 Men in Black | Will Smith | Men In Black | MIB
@@ -80,7 +77,8 @@ Good Morning England | The Kinks | All Day and All of the Night
 The Blues Brothers | The Blues Brothers | Everybody Needs Somebody to Love | Blues Brothers
 The Blues Brothers | Aretha Franklin | Think | Blues Brothers
 Kung Fury | David Hasselhoff | True Survivor
-# français
+Mission : Impossible | Limp Bizkit | Take a Look Around | Mission impossible
+# films français : film
 Amélie Poulain | Yann Tiersen | Comptine d'un autre été | Le Fabuleux Destin d'Amélie Poulain
 Amélie Poulain | Yann Tiersen | La valse d'Amélie | Le Fabuleux Destin d'Amélie Poulain
 Le Grand Bleu | Éric Serra | The Big Blue Overture
@@ -100,12 +98,11 @@ Le Professionnel | Ennio Morricone | Chi mai
 Un homme et une femme | Francis Lai | Un homme et une femme
 Les Demoiselles de Rochefort | Anne Germain | Chanson des jumelles @d429906392
 La Cité de la peur | Philippe Chany | La Carioca @d684971692
-# séries
+# séries : serie
 Game of Thrones | Ramin Djawadi | Main Title | GOT ; Le Trône de fer
 Stranger Things | Kyle Dixon | Stranger Things
 Stranger Things | Kate Bush | Running Up That Hill
 Friends | The Rembrandts | I'll Be There for You
-Les Simpson | Green Day | The Simpsons Theme | The Simpsons @d716739
 Peaky Blinders | Nick Cave & The Bad Seeds | Red Right Hand
 La Casa de papel | Cecilia Krull | My Life Is Going On | Money Heist
 La Casa de papel | Manu Pilas | Bella ciao | Money Heist
@@ -116,8 +113,6 @@ Narcos | Rodrigo Amarante | Tuyo
 Vikings | Fever Ray | If I Had a Heart
 Le Prince de Bel-Air | DJ Jazzy Jeff & The Fresh Prince | The Fresh Prince of Bel-Air | The Fresh Prince of Bel-Air
 Malcolm | They Might Be Giants | Boss of Me | Malcolm in the Middle
-Totally Spies! | Générique | Totally Spies! | Totally Spies @d2466631185
-Code Lyoko | Justine Sainte | Un monde sans danger @d617551662
 Les Experts | The Who | Who Are You | CSI
 Les Experts : Miami | The Who | Won't Get Fooled Again | CSI Miami ; Les Experts
 Dr House | Massive Attack | Teardrop | House
@@ -129,9 +124,7 @@ L'Agence tous risques | Générique | L'Agence tous risques | The A-Team @d37733
 MacGyver | Randy Edelman | MacGyver
 K 2000 | Stu Phillips | Knight Rider | Knight Rider
 Alerte à Malibu | Jimi Jamison | I'm Always Here | Baywatch
-Mission : Impossible | Limp Bizkit | Take a Look Around | Mission impossible
 Batman | Neal Hefti | Batman Theme
-La Panthère rose | Henry Mancini | The Pink Panther Theme | The Pink Panther
 La Famille Addams | Vic Mizzy | The Addams Family | The Addams Family
 Mercredi | Lady Gaga | Bloody Mary | Wednesday
 Mercredi | The Cramps | Goo Goo Muck | Wednesday
@@ -140,14 +133,13 @@ Succession | Nicholas Britell | Succession (Main Title Theme)
 The White Lotus | Cristobal Tapia de Veer | Aloha!
 Squid Game | Jung Jae Il | Way Back Then
 The Last of Us | Gustavo Santaolalla | The Last of Us
-Arcane | Imagine Dragons | Enemy
 Dexter | Rolfe Kent | Dexter Main Title
 Doctor Who | Murray Gold | Doctor Who Theme
 Sherlock | David Arnold | The Game Is On
 Black Mirror | Irma Thomas | Anyone Who Knows What Love Is
 Euphoria | Labrinth | Still Don't Know My Name
 Hélène et les Garçons | Hélène | Pour l'amour d'un garçon @d16558913
-# Disney et animation
+# dessins animés : dessin
 Le Roi lion | Carmen Twillie | Circle of Life | The Lion King
 Le Roi lion | Elton John | Can You Feel the Love Tonight | The Lion King
 Le Roi lion | Debbie Davis | L'histoire de la vie | The Lion King
@@ -184,3 +176,11 @@ Moi, moche et méchant | Pharrell Williams | Happy | Despicable Me
 Le Bossu de Notre-Dame | Francis Lalanne | Rien qu'un jour
 Super Mario Bros. | Jack Black | Peaches | Super Mario ; Mario
 KPop Demon Hunters | HUNTR/X | Golden
+Shrek | Smash Mouth | All Star
+Shrek | The Proclaimers | I'm on My Way
+Spider-Man : New Generation | Post Malone | Sunflower | Spider-Man ; Into the Spider-Verse ; Spiderman
+Les Simpson | Green Day | The Simpsons Theme | The Simpsons @d716739
+Totally Spies! | Générique | Totally Spies! | Totally Spies @d2466631185
+Code Lyoko | Justine Sainte | Un monde sans danger @d617551662
+La Panthère rose | Henry Mancini | The Pink Panther Theme | The Pink Panther
+Arcane | Imagine Dragons | Enemy

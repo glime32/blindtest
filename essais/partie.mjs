@@ -11,11 +11,11 @@ const attendre = async (f, quoi) => {
   throw new Error("jamais arrivé : " + quoi);
 };
 
-function table(charger = async () => ({ son: "son", pochette: "image" })) {
+function table(charger = async () => ({ son: "son", pochette: "image" }), vitesse = V) {
   const faux = Array.from({ length: 30 }, (_, i) => ({ th: "x", g: "", s: "d", i: 9e9 + i, a: "Artiste " + i, t: "Titre " + i }));
   const musique = { charger, liste: async () => faux, chercher: async () => [] };
   let dernier = null;
-  const p = creerPartie({ musique, morceaux, vitesse: V, diffuser: () => { dernier = p.vue(); fuite(dernier); } });
+  const p = creerPartie({ musique, morceaux, vitesse, diffuser: () => { dernier = p.vue(); fuite(dernier); } });
   const t = { p, get v() { return dernier; } };
   t.faire = (id, a) => p.demander(id, { s: "secret" + id, ...a });
   t.entrer = (id, nom) => p.demander(id, { type: "entrer", secret: "secret" + id, nom, avatar: 0 });
@@ -98,33 +98,80 @@ async function ecriture() {
 }
 
 async function buzzer() {
-  const t = table();
+  const t = table(undefined, 12);
   t.entrer("lea111", "Léa"); t.entrer("tom111", "Tom"); t.entrer("ines11", "Inès");
   t.faire("lea111", { type: "regler", cle: "mode", v: "buzzer" });
   t.faire("lea111", { type: "lancer" });
   await t.phase("ecoute");
+  assert.equal(t.v.options, undefined, "pas de propositions au buzzer");
   await pause(100);
   const h = Date.now();
   t.faire("tom111", { type: "buzz", quand: h - 10 });
   assert.equal(t.v.phase, "buzz");
-  const gele = t.v.reste;
-  await pause(80);
+  await pause(40);
   t.faire("ines11", { type: "buzz", quand: h - 60 });
   await attendre(() => t.v.buzz && t.v.buzz.id, "gagnant du buzz");
   assert.equal(t.v.buzz.id, "ines11", "le premier appui gagne, pas le premier reçu");
-  assert.equal(t.v.reste, gele, "le temps est arrêté");
-  assert.ok(!t.faire("tom111", { type: "solution" }));
-  assert.ok(t.faire("lea111", { type: "solution" }).solution.titre);
-  t.faire("lea111", { type: "juger", v: "non" });
-  assert.equal(t.v.phase, "ecoute");
-  t.faire("lea111", { type: "buzz" });
-  assert.equal(t.v.phase, "ecoute", "l'hôte a vu la réponse, il ne buzze plus");
+  t.faire("tom111", { type: "juger", v: "tout" });
+  assert.equal(t.v.phase, "buzz", "seul l'hôte tranche");
+}
+
+// Dix secondes après le buzz la réponse tombe toute seule, et l'hôte dit alors si c'était bon.
+async function dixSecondes() {
+  const t = table(undefined, 12);
+  t.entrer("lea111", "Léa"); t.entrer("tom111", "Tom");
+  t.faire("lea111", { type: "regler", cle: "mode", v: "buzzer" });
+  t.faire("lea111", { type: "lancer" });
+  await t.phase("ecoute");
   t.faire("tom111", { type: "buzz" });
-  await attendre(() => t.v.buzz && t.v.buzz.id === "tom111", "Tom");
-  t.faire("lea111", { type: "pause" });
-  t.p.commander({ type: "juger", v: "artiste" });
-  assert.equal(t.v.phase, "revele");
-  assert.equal(t.v.joueurs[1].gain, 500);
+  const d = Date.now();
+  await attendre(() => t.v.buzz && t.v.buzz.id === "tom111", "Tom a la main");
+  await t.phase("revele");
+  const attendu = Date.now() - d;
+  assert.ok(attendu > 700 && attendu < 1100, "dix secondes, douze fois plus vite : " + attendu);
+  assert.equal(t.v.attend, "tom111");
+  assert.ok(t.v.solution.titre);
+  assert.equal(t.v.joueurs[1].score, 0);
+  t.faire("lea111", { type: "juger", v: "moitie" });
+  assert.equal(t.v.attend, null);
+  assert.deepEqual([t.v.joueurs[1].score, t.v.joueurs[1].serie, t.v.joueurs[1].rang], [500, 1, 1]);
+  t.faire("lea111", { type: "juger", v: "tout" });
+  assert.equal(t.v.joueurs[1].score, 500, "on ne tranche qu'une fois");
+  t.faire("lea111", { type: "suivant" });
+  await attendre(() => t.v.phase === "ecoute" && t.v.manche === 2, "manche 2");
+  const reste = t.v.reste;
+  t.faire("tom111", { type: "buzz" });
+  await attendre(() => t.v.buzz && t.v.buzz.id, "buzz");
+  t.faire("lea111", { type: "juger", v: "non" });
+  assert.equal(t.v.phase, "ecoute", "raté : la musique repart pour les autres");
+  assert.ok(Math.abs(t.v.reste - reste) < 60, "le temps d'écoute n'a pas filé pendant le buzz");
+  t.faire("tom111", { type: "buzz" });
+  assert.equal(t.v.phase, "ecoute", "Tom est hors jeu pour ce morceau");
+  t.faire("lea111", { type: "buzz" });
+  await attendre(() => t.v.buzz && t.v.buzz.id === "lea111", "Léa");
+  t.faire("lea111", { type: "juger", v: "non" });
+  assert.equal(t.v.phase, "revele", "plus personne ne peut buzzer");
+  t.p.fermer();
+}
+
+// Ni buzz ni propositions, et même sans aucun téléphone.
+async function voix() {
+  const t = table();
+  t.p.commander({ type: "lancer" });
+  assert.equal(t.v, null, "les autres jeux demandent un joueur");
+  t.p.commander({ type: "regler", cle: "mode", v: "voix" });
+  t.p.commander({ type: "lancer" });
+  await t.phase("ecoute");
+  assert.equal(t.v.options, undefined);
+  t.entrer("lea111", "Léa");
+  t.faire("lea111", { type: "buzz" });
+  t.faire("lea111", { type: "choix", i: 0 });
+  assert.equal(t.v.phase, "ecoute");
+  await t.phase("revele");
+  for (let i = 0; i < 5; i++) { t.p.commander({ type: "suivant" }); await attendre(() => t.v.phase === "ecoute", "suite"); t.p.commander({ type: "suivant" }); assert.equal(t.v.phase, "revele"); }
+  t.p.commander({ type: "finir" });
+  assert.equal(t.v.phase, "podium");
+  assert.ok(t.v.podium.morceaux.length === 6 && t.v.joueurs[0].score === 0 && !t.v.podium.stats.length);
   t.p.fermer();
 }
 
@@ -159,14 +206,15 @@ function choix() {
   for (const p of morceaux.pistes) (parTheme[p.th] ||= []).push(p);
   for (const l of Object.values(parTheme)) for (let i = Math.floor(Math.random() * pas); i < l.length; i += pas) {
     const p = l[i];
-    const { options, bonne } = t.p.triche().proposer(p, l);
+    const { options, bonne } = t.p.triche().proposer(p, p.o ? morceaux.pistes : l);
     assert.equal(options.length, 4);
     assert.equal(options[bonne][0], p.o || p.t);
+    if (p.o) for (const o of options) assert.ok(morceaux.pistes.some(q => q.o === o[0] && q.e === p.e), `${o[0]} n'est pas un ${p.e} comme ${p.o}`);
     if (p.o) assert.equal(options.filter(o => o[0].includes(p.o) || p.o.includes(o[0])).length, 1, p.o + " : " + options.map(o => o[0]).join(", "));
   }
 }
 
-const essais = { qcm, ecriture, buzzer, pannes, choix };
+const essais = { qcm, ecriture, buzzer, dixSecondes, voix, pannes, choix };
 const res = await Promise.allSettled(Object.values(essais).map(f => f()));
-res.forEach((r, i) => console.log(Object.keys(essais)[i].padEnd(9), r.status === "fulfilled" ? "ok" : "RATÉ " + r.reason.stack.split("\n").slice(0, 4).join("\n   ")));
+res.forEach((r, i) => console.log(Object.keys(essais)[i].padEnd(12), r.status === "fulfilled" ? "ok" : "RATÉ " + r.reason.stack.split("\n").slice(0, 4).join("\n   ")));
 process.exit(res.every(r => r.status === "fulfilled") ? 0 : 1);

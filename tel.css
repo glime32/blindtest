@@ -16,7 +16,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-off
 .gros { width: 100%; min-height: 62px; border-radius: 16px; background: var(--v); color: #000; font-weight: 800; font-size: 20px; }
 .gros:active, .prop:active { transform: scale(.98); }
 .gros:disabled { opacity: .35; }
-.arbitre .second { background: #333; }
 .second { width: 100%; min-height: 54px; border-radius: 16px; background: var(--carte); font-weight: 700; }
 .lien { color: var(--gris); min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; }
 input[type=text] { width: 100%; font: 600 19px/1 Corps, system-ui, sans-serif; color: #fff; background: #000; border: 2px solid var(--trait); border-radius: 14px; height: 58px; padding: 0 16px; }
@@ -38,14 +37,12 @@ input.code { font: 800 46px/1 Titre, sans-serif; letter-spacing: .12em; text-ali
 .choix { display: flex; flex-wrap: wrap; gap: 8px; }
 .choix button { min-height: 48px; padding: 8px 15px; border-radius: 13px; background: var(--carte); font-weight: 600; text-align: left; }
 .choix button[aria-pressed=true] { background: var(--v); color: #000; font-weight: 700; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; }
+.deux button { text-align: center; }
+.dire { font-size: 30px; font-weight: 800; }
 .egal { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .egal button { text-align: center; padding: 8px 4px; }
 .groupe { display: grid; gap: 10px; }
-.bascule { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; text-align: left; font-weight: 600; width: 100%; }
-.bascule i { flex: none; width: 56px; height: 34px; border-radius: 17px; background: #333; padding: 4px; transition: background .15s; }
-.bascule i::after { content: ""; display: block; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .15s; }
-.bascule[aria-pressed=true] i { background: var(--v); }
-.bascule[aria-pressed=true] i::after { transform: translateX(22px); }
 .gens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
 .gens li { list-style: none; text-align: center; font-size: 14px; font-weight: 600; position: relative; min-width: 0; }
 .gens .tete { width: 52px; height: 52px; margin: 0 auto 4px; }
@@ -85,7 +82,7 @@ input.code { font: 800 46px/1 Titre, sans-serif; letter-spacing: .12em; text-ali
 .pleine { margin: -16px -18px -20px; padding: 24px; flex: 1; border-radius: 0; background: var(--fond, var(--v)); color: #000; }
 .solution { font-size: 20px; font-weight: 600; }
 .solution b { display: block; font: 800 28px/1.1 Titre, sans-serif; }
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.duo { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; width: 100%; }
 .duo button { min-height: 76px; border-radius: 18px; font-weight: 800; font-size: 18px; background: #fff; color: #000; }
 .duo .non { background: #333; color: #fff; }
 .arbitre { background: var(--carte); border-radius: 20px; padding: 18px; display: grid; gap: 14px; width: 100%; text-align: center; }

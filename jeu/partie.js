@@ -3,10 +3,11 @@ const creerPartie = (Texte => {
 "use strict";
 const { normaliser, comparer, meilleur } = Texte;
 
-const MODES = ["qcm", "texte", "buzzer"];
+const MODES = ["qcm", "buzzer", "texte", "voix"];
 const MANCHES = [10, 15, 20, 30];
 const DUREES = [15, 20, 30];
 const AVATARS = 12;
+const REPONDRE = 10000; // le temps de parler après un buzz
 const TOP = { id: "top", nom: "Top du moment", type: "chanson", playlist: 1109890291 };
 
 const melanger = l => {
@@ -34,9 +35,10 @@ function memes(p, q) {
   return normaliser(p.a) === normaliser(q.a) && normaliser(p.t) === normaliser(q.t);
 }
 
-// Trois mauvaises réponses du même thème, de la même époque d'abord ; parfois un autre titre du même artiste.
+// Trois mauvaises réponses du même genre (un film parmi des films), de la même époque d'abord ;
+// parfois un autre titre du même artiste.
 function proposer(p, tous) {
-  const autres = melanger(tous.filter(q => q.th === p.th && !memes(p, q)));
+  const autres = melanger(tous.filter(q => (p.o ? q.e === p.e : q.th === p.th) && !memes(p, q)));
   const proches = autres.filter(q => q.g === p.g), loin = autres.filter(q => q.g !== p.g);
   let ordre = proches.concat(loin);
   if (!p.o) {
@@ -86,7 +88,7 @@ function tirage(listes, vus) {
 return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   const joueurs = new Map();
   const vus = new Set();
-  const reglages = { themes: ["rapfr", "pop", "soiree"], libres: [], manches: 15, duree: 20, mode: "qcm", hoteJoue: true };
+  const reglages = { themes: ["rapfr", "pop", "soiree"], libres: [], manches: 15, duree: 20, mode: "qcm" };
   let phase = "salon", hote = null, erreur = "", passage = 0;
   let manches = [], n = 0, total = 0, file = [], pool = [], jouees = [], podium = null;
   let buzz = null, pause = false, minuteur = null;
@@ -94,8 +96,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   const themes = morceaux.themes.concat(TOP);
   const themeDe = id => themes.find(t => t.id === id) || reglages.libres.find(t => t.id === id);
   const manche = () => manches[n];
-  const joue = j => !(reglages.mode === "buzzer" && !reglages.hoteJoue && j.id === hote);
-  const enJeu = () => [...joueurs.values()].filter(joue);
+  const enJeu = () => [...joueurs.values()];
   const actifs = () => enJeu().filter(j => j.ici);
 
   // Un seul minuteur, qui sait s'arrêter et repartir.
@@ -128,7 +129,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   }
 
   async function lancer() {
-    if (!reglages.themes.length || !joueurs.size) return;
+    if (!reglages.themes.length || (!joueurs.size && reglages.mode !== "voix")) return;
     const moi = ++passage;
     arreter();
     phase = "chargement"; erreur = ""; pause = false; buzz = null; podium = null;
@@ -144,6 +145,8 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     }));
     if (moi !== passage) return;
     pool = [].concat(...listes);
+    const genres = new Set(pool.filter(p => p.o).map(p => p.e));
+    pool = pool.concat(morceaux.pistes.filter(p => genres.has(p.e) && !pool.includes(p)));
     file = tirage(listes.filter(l => l.length), vus);
     total = Math.min(total, file.length);
     if (!total) return echouer("Impossible de charger la musique. Vérifie la connexion de la télé.");
@@ -171,7 +174,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
         const t = themeDe(p.th) || { nom: "", type: "chanson" };
         Object.assign(m, son, proposer(p, pool), {
           piste: p, pret: true, theme: t.nom,
-          genre: p.o ? (p.th === "animes" ? "anime" : "film") : t.type === "artiste" ? "titre" : "chanson",
+          genre: p.o ? p.e : t.type === "artiste" ? "titre" : "chanson",
           cibles: ciblesDe(p, t.type),
         });
         if (phase === "chargement" && i === n) compter();
@@ -191,7 +194,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   function ouvrir(i) {
     n = i;
     buzz = null;
-    if (i >= 2) manches[i - 2].son = null;
+    if (i && manches[i - 1]) manches[i - 1].son = null;
     preparer(i, passage);
     preparer(i + 1, passage);
     if (manches[i] && manches[i].pret) return compter();
@@ -229,6 +232,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     if (!r) return false;
     if (reglages.mode === "qcm") return r.choix !== undefined;
     if (reglages.mode === "buzzer") return r.bloque;
+    if (reglages.mode === "voix") return false;
     return r.passe || Object.keys(r.trouve).length === manche().cibles.length;
   };
   function peutEtreFinir() {
@@ -272,48 +276,57 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   }
 
   // Le premier message reçu coupe la musique ; le gagnant est celui qui a appuyé le plus tôt.
+  // Il a dix secondes pour parler, puis la réponse s'affiche et l'hôte dit si c'était bon.
   function buzzer(j, quand) {
-    if (pause || reglages.mode !== "buzzer" || !joue(j) || (phase !== "ecoute" && !(phase === "buzz" && !buzz.id)) || reponse(j).bloque) return;
+    if (pause || reglages.mode !== "buzzer" || (phase !== "ecoute" && !(phase === "buzz" && !buzz.id)) || reponse(j).bloque) return;
+    const h = Date.now(), appui = Number.isFinite(quand) ? Math.min(h, Math.max(h - 1500, quand)) : h;
     if (phase === "ecoute") {
-      buzz = { id: null, temps: 0, vue: false, appuis: [] };
-      geler();
+      const celui = buzz = { id: null, appuis: [], reste: reste(), depuis: h };
       phase = "buzz";
-      const celui = buzz;
+      dans(REPONDRE, reveler);
       setTimeout(() => {
         if (buzz !== celui) return;
         const p = celui.appuis.filter(x => joueurs.has(x.id)).sort((x, y) => x.temps - y.temps)[0];
-        if (!p) { buzz = null; phase = "ecoute"; degeler(); return diffuser(); }
+        if (!p) return reprendre();
         Object.assign(celui, p);
         diffuser();
       }, 300);
     }
-    if (!buzz.appuis.some(x => x.id === j.id)) buzz.appuis.push({ id: j.id, temps: temps(quand) });
+    if (!buzz.appuis.some(x => x.id === j.id)) {
+      buzz.appuis.push({ id: j.id, temps: Math.max(0, reglages.duree * 1000 - (buzz.reste + buzz.depuis - appui) * vitesse) });
+    }
+    diffuser();
+  }
+
+  function reprendre() {
+    const { reste } = buzz;
+    buzz = null;
+    phase = "ecoute";
+    dans(reste * vitesse, reveler);
     diffuser();
   }
 
   function juger(verdict) {
+    const bon = verdict === "tout" || verdict === "moitie";
+    if (!bon && verdict !== "non") return;
+    if (phase === "revele" && manche().attend) {
+      const j = joueurs.get(manche().attend);
+      manche().attend = null;
+      if (j) { if (bon) reponse(j).juste = verdict; crediter(j); rangs(); }
+      dans(5000, suivant);
+      return diffuser();
+    }
     if (phase !== "buzz" || !buzz.id) return;
     const j = joueurs.get(buzz.id);
-    const seule = manche().cibles.length === 1;
-    if (j && (verdict === "tout" || (!seule && (verdict === "artiste" || verdict === "titre")))) {
+    if (bon && j) {
       Object.assign(reponse(j), { juste: verdict, temps: buzz.temps });
+      buzz = null;
       return reveler();
     }
-    if (verdict !== "non") return;
     if (j) reponse(j).bloque = true;
-    if (buzz.vue && joueurs.has(hote)) reponse(joueurs.get(hote)).bloque = true;
-    phase = "ecoute";
-    buzz = null;
     const l = actifs();
-    if (l.length && l.every(fini)) return reveler();
-    degeler();
-    diffuser();
-  }
-
-  function voirSolution() {
-    if (phase !== "buzz") return;
-    buzz.vue = true;
-    return { solution: solutionDe(manche().piste) };
+    if (l.length && l.every(fini)) { buzz = null; return reveler(); }
+    reprendre();
   }
 
   function points(r, m) {
@@ -324,41 +337,47 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
       return { gain: juste ? dizaine(300 + 700 * part(r.temps)) : 0, juste };
     }
     if (reglages.mode === "buzzer") return { gain: !r.juste ? 0 : r.juste === "tout" ? 1000 : 500, juste: !!r.juste };
+    if (reglages.mode === "voix") return { gain: 0, juste: false };
     const l = Object.values(r.trouve), nb = m.cibles.length;
     const gain = l.reduce((s, x) => s + dizaine((300 + 700 * part(x.temps)) / nb) + (x.premier ? 100 : 0), 0);
     return { gain, juste: l.length > 0 };
   }
 
+  function crediter(j) {
+    const m = manche(), r = m.reponses.get(j.id);
+    const { gain, juste } = points(r, m);
+    j.serie = juste ? j.serie + 1 : 0;
+    j.fois = reglages.mode === "qcm" && juste ? (j.serie >= 5 ? 2 : j.serie >= 3 ? 1.5 : 1) : 1;
+    j.gain = dizaine(gain * j.fois);
+    j.juste = juste;
+    j.temps = juste ? r.temps : null;
+    j.score += j.gain;
+    if (!juste) return;
+    j.bons++;
+    j.serieMax = Math.max(j.serieMax, j.serie);
+    if (r.temps < j.rapide.temps) j.rapide = { temps: r.temps, titre: lignes(m.piste)[0] };
+  }
+
   function reveler() {
-    const m = manche();
+    const m = manche(), parle = phase === "buzz" && buzz && joueurs.get(buzz.id);
+    m.attend = parle ? parle.id : null;
+    if (parle) Object.assign(reponse(parle), { temps: buzz.temps });
     buzz = null;
     phase = "revele";
     pause = false;
-    for (const j of enJeu()) {
-      const r = m.reponses.get(j.id);
-      let { gain, juste } = points(r, m);
-      j.serie = juste ? j.serie + 1 : 0;
-      j.fois = reglages.mode === "qcm" && juste ? (j.serie >= 5 ? 2 : j.serie >= 3 ? 1.5 : 1) : 1;
-      gain = dizaine(gain * j.fois);
-      j.gain = gain;
-      j.juste = juste;
-      j.temps = juste ? r.temps : null;
-      j.score += gain;
-      if (juste) {
-        j.bons++;
-        j.serieMax = Math.max(j.serieMax, j.serie);
-        if (r.temps < j.rapide.temps) j.rapide = { temps: r.temps, titre: lignes(m.piste)[0] };
-      }
-    }
+    for (const j of enJeu()) if (j !== parle) crediter(j);
+    if (parle) Object.assign(parle, { gain: 0, juste: false, temps: null });
     rangs();
     vus.add(cleDe(m.piste));
     jouees.push({ cle: cleDe(m.piste), titre: m.piste.t, artiste: m.piste.a, oeuvre: m.piste.o || "", pochette: m.pochette });
-    dans(9000, suivant);
+    // Personne n'a encore dit si c'était bon : on laisse le temps de trancher.
+    dans(m.attend ? 25000 : 9000, suivant);
     diffuser();
   }
 
   function suivant() {
-    if (phase === "revele" && (n + 1) % 5 === 0 && n + 1 < total) {
+    if (manche().attend) { const j = joueurs.get(manche().attend); manche().attend = null; if (j) crediter(j); }
+    if (phase === "revele" && reglages.mode !== "voix" && (n + 1) % 5 === 0 && n + 1 < total) {
       phase = "classement";
       dans(7000, suivant);
       return diffuser();
@@ -426,7 +445,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
 
   function sortir(id) {
     if (!joueurs.delete(id)) return;
-    if (buzz && buzz.id === id) juger("non");
+    if (phase === "buzz" && buzz.id === id) reprendre();
     if (hote === id) nouvelHote();
     peutEtreFinir();
   }
@@ -459,7 +478,6 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     if (cle === "manches" && MANCHES.includes(v)) reglages.manches = v;
     else if (cle === "duree" && DUREES.includes(v)) reglages.duree = v;
     else if (cle === "mode" && MODES.includes(v)) reglages.mode = v;
-    else if (cle === "hoteJoue") reglages.hoteJoue = !!v;
     else if (cle === "theme" && themeDe(v)) {
       const i = reglages.themes.indexOf(v);
       if (i < 0) reglages.themes.push(v); else reglages.themes.splice(i, 1);
@@ -508,7 +526,6 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
       case "suivant": return avancer();
       case "pause": return mettreEnPause();
       case "juger": return juger(a.v);
-      case "solution": return voirSolution();
       case "finir": return jouees.length && !["salon", "podium"].includes(phase) ? terminer() : salon();
       case "salon": return salon();
       case "exclure": return a.id !== hote ? sortir(a.id) : undefined;
@@ -543,7 +560,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
       joueurs: [...joueurs.values()].map(j => {
         const r = ouverte ? m.reponses.get(j.id) : null;
         return {
-          id: j.id, nom: j.nom, avatar: j.avatar, score: j.score, rang: j.rang, avant: j.avant, ici: j.ici, joue: joue(j), serie: j.serie,
+          id: j.id, nom: j.nom, avatar: j.avatar, score: j.score, rang: j.rang, avant: j.avant, ici: j.ici, serie: j.serie,
           fini: ouverte ? fini(j) : false, trouve: r ? Object.keys(r.trouve) : [], bloque: !!(r && r.bloque),
           ...(montre && { gain: j.gain, juste: j.juste, temps: j.temps, fois: j.fois, choix: r ? r.choix : undefined }),
         };
@@ -551,8 +568,8 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     };
     if (m) Object.assign(v, { theme: m.theme, genre: m.genre, cibles: m.cibles.map(c => c.cle) });
     if (ouverte && reglages.mode === "qcm") v.options = m.options;
-    if (phase === "buzz") v.buzz = { id: buzz.id, vue: buzz.vue };
-    if (montre) Object.assign(v, { bonne: m.bonne, solution: { ...solutionDe(m.piste), pochette: m.pochette, cle: cleDe(m.piste) } });
+    if (phase === "buzz") v.buzz = { id: buzz.id };
+    if (montre) Object.assign(v, { bonne: m.bonne, attend: m.attend || null, solution: { ...solutionDe(m.piste), pochette: m.pochette, cle: cleDe(m.piste) } });
     if (podium) v.podium = { ...podium, morceaux: jouees };
     return v;
   }
@@ -560,7 +577,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   return {
     demander, signe, tic, commander, vue,
     son: () => { const m = manche(); return m ? { n, son: m.son, pochette: m.pochette } : null; },
-    triche: () => ({ ...manche(), proposer }), // pour les essais
+    triche: () => ({ ...manche(), proposer, tous: manches }), // pour les essais
     dejaVus: l => { for (const c of l) vus.add(String(c)); },
     fermer() { passage++; arreter(); },
   };

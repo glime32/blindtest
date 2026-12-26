@@ -1,5 +1,5 @@
 // Cherche chaque ligne de morceaux/*.txt sur Deezer (puis iTunes), garde celles qui ont un extrait
-// (« @d123 » en fin de ligne impose un numéro Deezer)
+// (« @d123 » en fin de ligne impose un numéro Deezer ; « # séries : serie » donne le mot affiché : film, serie, dessin, anime)
 // et écrit jeu/morceaux.js. Relance sans risque : ce qui est déjà trouvé est gardé en mémoire.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -79,16 +79,16 @@ for (const f of ORDRE) {
   const [entete, ...lignes] = readFileSync(`${ici}morceaux/${f}.txt`, "utf8").trim().split("\n");
   const [id, nom, type] = entete.replace(/^=\s*/, "").split("|").map(x => x.trim());
   themes.push({ id, nom, type });
-  let groupe = "";
+  let groupe = "", genre = "";
   for (let ligne of lignes) {
     const force = (/ @(d\d+)$/.exec(ligne) || [])[1];
     ligne = ligne.replace(/ @d\d+$/, "");
-    if (ligne.startsWith("#")) { groupe = ligne.slice(1).trim(); continue; }
+    if (ligne.startsWith("#")) { [groupe, genre = ""] = ligne.slice(1).split(" : ").map(x => x.trim()); continue; }
     const c = ligne.split("|").map(x => x.trim());
     const o = type === "oeuvre" ? c.shift() : "";
     const [a, t, al = ""] = c;
     const alias = al.split(";").map(x => x.trim()).filter(Boolean);
-    demandes.push({ force, id, groupe, ligne, a, t, o, alias, artistes: o ? [a] : [a, ...alias], net: nettoyer(t) || t });
+    demandes.push({ force, genre, id, groupe, ligne, a, t, o, alias, artistes: o ? [a] : [a, ...alias], net: nettoyer(t) || t });
   }
 }
 let suivante = 0;
@@ -98,13 +98,13 @@ await Promise.all(Array.from({ length: 12 }, async () => {
 garder();
 
 const pistes = [], absents = [], douteux = [], vus = new Set();
-for (const { id, groupe, ligne, a, t, o, alias, net, p } of demandes) {
+for (const { id, groupe, genre, ligne, a, t, o, alias, net, p } of demandes) {
   if (!p) { absents.push(`${id} : ${ligne}`); continue; }
   const cle = id + p.s + p.id;
   if (vus.has(cle)) continue;
   vus.add(cle);
   if (process.argv.includes("--voir") || p.note < 25) douteux.push(`${id} : ${o ? o + " = " : ""}${a} / ${t}  ->  ${p.artiste} / ${p.titre} [${p.album}] ${p.s}${p.id} ${p.rang}`);
-  pistes.push({ th: id, g: groupe, s: p.s, i: p.id, a, t: net, ...(o && { o }), ...(alias.length && { al: alias }) });
+  pistes.push({ th: id, g: groupe, s: p.s, i: p.id, a, t: net, ...(o && { o, e: genre }), ...(alias.length && { al: alias }) });
 }
 for (const { id } of themes) console.log(id, pistes.filter(p => p.th === id).length, "gardés");
 writeFileSync(ici + "jeu/morceaux.js", "// Fait par tools/verifier-morceaux.mjs, à partir de morceaux/*.txt.\nconst MORCEAUX = " + JSON.stringify({ themes, pistes }).replace(/\},\{/g, "},\n{") + ";\nif (typeof module === \"object\") module.exports = MORCEAUX;\n");

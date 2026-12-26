@@ -1,5 +1,5 @@
-= animes | Animés | oeuvre
-# génériques français
+= animes | Animes | oeuvre
+# génériques français : anime
 Dragon Ball | Ariane | Dragon Ball | DBZ ; Dragon Ball Z
 Dragon Ball Z | Ariane | Dragon Ball Z | DBZ ; Dragon Ball
 Les Chevaliers du Zodiaque | Bernard Minet | Les chevaliers du zodiaque | Saint Seiya
@@ -13,9 +13,6 @@ Albator | Éric Charden | Albator, le corsaire de l'espace | Albator 78
 Capitaine Flam | Richard Simon | Capitaine Flam @d66114627
 Candy | Dominique Poulain | Au pays de Candy | Candy Candy @d3744570
 Cat's Eyes | Isabelle Guillard | Signé Cat's Eyes | Signé Cat's Eyes
-Les Mystérieuses Cités d'or | Jacques Cardona | Les Mystérieuses Cités d'or | Cités d'or @d81670594
-Ulysse 31 | Lionel Leroy | Ulysse 31 @d81670602
-Inspecteur Gadget | Jacques Cardona | Inspecteur Gadget
 Tom Sawyer | Elfie | Tom Sawyer c'est l'Amérique @d2725527131
 Pokémon | Jason Paige | Pokémon Theme | Pokemon @d3504033041
 Pokémon | Le Club des Juniors | Attrapez-les tous ! | Pokemon @d84793863
@@ -24,7 +21,7 @@ Yu-Gi-Oh! | Générique | Yu-Gi-Oh! Theme | Yugioh @d2654708672
 Jeanne et Serge | Bernard Minet | Jeanne et Serge @d872371062
 Juliette, je t'aime | Bernard Minet | Juliette je t'aime | Maison Ikkoku
 Princesse Sarah | Générique | Princesse Sarah @d1436715
-# shonen
+# shonen : anime
 Dragon Ball | Hiroki Takahashi | Makafushigi Adventure! @d3023051121
 Dragon Ball Z | Hironobu Kageyama | CHA-LA HEAD-CHA-LA | Dragon Ball @d1576033002
 Dragon Ball Super | Kazuya Yoshii | Chōzetsu☆Dynamic! | Dragon Ball
@@ -95,7 +92,7 @@ Hell's Paradise | millennium parade | W●RK
 Kaiju No. 8 | YUNGBLUD | Abyss
 Frieren | YOASOBI | The Brave | Sousou no Frieren
 Frieren | Yorushika | Sunny | Sousou no Frieren
-# autres
+# autres : anime
 Death Note | Nightmare | the WORLD
 Death Note | Maximum The Hormone | What's up, people?!
 Death Note | Yoshihisa Hirano | L's Theme
@@ -145,7 +142,7 @@ Sailor Moon | DALI | Moonlight Densetsu
 Lucky Star | Aya Hirano | Motteke! Sailor Fuku
 Elfen Lied | Kumiko Noma | Lilium
 Berserk | Susumu Hirasawa | Forces
-# films
+# films : anime
 Your Name | RADWIMPS | Zenzenzense | Kimi no na wa
 Your Name | RADWIMPS | Nandemonaiya | Kimi no na wa
 Suzume | RADWIMPS | Suzume
@@ -161,3 +158,7 @@ Arrietty | Cécile Corbel | Arrietty's Song | Arrietty le petit monde des chapar
 Akira | Geinoh Yamashirogumi | Kaneda
 Ghost in the Shell | Kenji Kawai | Making of Cyborg
 Le Garçon et le Héron | Kenshi Yonezu | Spinning Globe | The Boy and the Heron
+# dessins animés : dessin
+Les Mystérieuses Cités d'or | Jacques Cardona | Les Mystérieuses Cités d'or | Cités d'or @d81670594
+Ulysse 31 | Lionel Leroy | Ulysse 31 @d81670602
+Inspecteur Gadget | Jacques Cardona | Inspecteur Gadget

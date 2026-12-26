@@ -11,7 +11,7 @@ sortie = R / "construit"
 sortie.mkdir(exist_ok=True)
 page = (R / "tele/index.html").read_text("utf8")
 page = re.sub(r'(src|href)="(?!\.\./|\$)([\w.]+\.(?:js|css))"', r'\1="tele/\2"', page).replace('="../', '="')
-fichiers = ["config.xml", "icon.png", "icon_16b9.png", "service/index.js", "lib/mqtt.min.js", "lib/LICENSE-mqtt.md", "lib/salle.js", "lib/avatars.js",
+fichiers = ["config.xml", "icon.png", "icon_16b9.png", "service/index.js", "lib/salle.js", "lib/avatars.js",
             *(str(f.relative_to(R)) for d in ("tele", "jeu", "polices") for f in sorted((R / d).iterdir()) if f.name != "index.html")]
 f = Path.home() / ".config/tele-soiree/wifi.json"
 wifi = json.loads(f.read_text()) if f.exists() else None
