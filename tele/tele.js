@@ -136,7 +136,8 @@ const tetes = [];
   i.src = "data:image/svg+xml," + encodeURIComponent(Avatars.dessin(n).replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280"'));
 })(0);
 const tete = n => `<div class="tete">${tetes[n] || Avatars.dessin(n)}</div>`;
-const secondes = ms => (ms / 1000).toFixed(1).replace(".", ",") + " s";
+// Récrire le même texte oblige quand même la télé à tout remettre en place.
+const ecrire = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 const nombre = n => n.toLocaleString("fr-FR");
 const joueur = id => v.joueurs.find(j => j.id === id);
 const minuteurs = new Set();
@@ -206,11 +207,11 @@ const CONSIGNES = { buzzer: "Buzze dès que tu sais.", texte: "Écris sur ton te
 
 function manche() {
   const mode = v.reglages.mode;
-  $("numero").textContent = `${v.manche} / ${v.total}`;
-  $("theme").textContent = v.theme;
-  $("question").textContent = DIRE[v.genre];
+  ecrire($("numero"), `${v.manche} / ${v.total}`);
+  ecrire($("theme"), v.theme);
+  ecrire($("question"), DIRE[v.genre]);
   $("jeu").dataset.mode = mode;
-  $("reponds").textContent = v.apres ? v.apres / 1000 + " secondes pour répondre" : "";
+  ecrire($("reponds"), v.apres ? v.apres / 1000 + " secondes pour répondre" : "");
   $("butee").hidden = !v.apres;
   $("butee").style.left = v.apres / v.duree * 100 + "%";
   const cle = v.manche + mode;
@@ -220,7 +221,7 @@ function manche() {
     p.innerHTML = mode === "qcm" ? v.options.map((o, i) => `<div class="prop"><b>${"ABCD"[i]}</b><div><strong>${esc(o[0])}</strong>${o[1] ? `<span>${esc(o[1])}</span>` : ""}</div></div>`).join("")
 : `${mode === "texte" ? v.cibles.map(c => `<div class="cible" data-c="${c}">${CIBLES[c]}<span></span></div>`).join("") : ""}<p class="consigne">${CONSIGNES[mode]}</p>`;
   }
-  if (mode === "texte") for (const e of p.querySelectorAll(".cible")) e.lastChild.textContent = `${v.joueurs.filter(j => j.trouve.includes(e.dataset.c)).length} / ${v.joueurs.length}`;
+  if (mode === "texte") for (const e of p.querySelectorAll(".cible")) ecrire(e.lastChild, `${v.joueurs.filter(j => j.trouve.includes(e.dataset.c)).length} / ${v.joueurs.length}`);
 }
 
 // Sans aucun tel, un petit groupe joue quand même.
@@ -238,13 +239,13 @@ function personnages() {
     c.toggle("pret", ecoute && !!j.fini && !j.bloque);
     c.toggle("parti", !j.ici);
     if (v.phase !== "revele") { c.remove("gagne"); c.toggle("perd", ecoute && !!j.bloque); }
-    if (d.lastChild.textContent !== j.nom) d.lastChild.textContent = j.nom;
+    ecrire(d.lastChild, j.nom);
     const p = ecoute && v.reglages.mode === "texte" && v.cibles.length > 1 && !j.fini ? v.cibles.map(x => `<i class="${j.trouve.includes(x) ? "oui" : ""}"></i>`).join("") : "";
     if (d.points !== p) d.querySelector(".points").innerHTML = d.points = p;
   });
 }
-// La force du son est connue d'avance : toute la danse est écrite pendant l'annonce, puis la puce graphique la joue seule.
-// Un tiers saute sur les attaques, un tiers suit la force, un tiers répond avec un temps de retard.
+// La force du son est connue d'avance : tout ce qui bouge avec la musique est écrit pendant l'annonce, puis la puce
+// graphique le joue seule. Un tiers des personnages saute sur les attaques, un tiers suit la force, un tiers a un temps de retard.
 let danses = [];
 function preparerDanse() {
   const son = (partie.son() || {}).son;
@@ -254,15 +255,13 @@ function preparerDanse() {
   const p = son.profil, fort = Debut.force(p) || 1, depart = Math.round(Debut.choisir(p, v.reglages.duree) / Debut.PAS), n = v.reglages.duree * 10;
   const force = k => p[(depart + 2 * Math.max(0, k)) % p.length] / fort, borne = x => Math.min(1, Math.max(0, x));
   const suites = [k => borne((force(k) - force(k - 1)) * 1.3), k => borne(force(k) / 1.7) ** 2, k => borne((force(k - 1) - force(k - 2)) * 1.1 + 0.15 * force(k))];
-  [...$("scene").querySelectorAll(".danse")].forEach((d, i) => {
-    const pas = Array.from({ length: n + 1 }, (_, k) => {
-      const h = k && k < n ? suites[i % 3](k) : 0;
-      return { transform: `translateY(${(-h * 46).toFixed(0)}px) scale(${(1.03 - h * 0.08).toFixed(3)},${(0.96 + h * 0.14).toFixed(3)}) rotate(${((i % 2 ? 1 : -1) * h * 7).toFixed(1)}deg)` };
-    });
-    const a = d.animate(pas, n * 100);
+  const jouer = (e, suite, dessin) => {
+    const a = e.animate(Array.from({ length: n + 1 }, (_, k) => ({ transform: dessin(k && k < n ? suite(k) : 0) })), n * 100);
     a.pause();
     danses.push(a);
-  });
+  };
+  [...$("scene").querySelectorAll(".danse")].forEach((d, i) => jouer(d, suites[i % 3], h => `translateY(${(-h * 46).toFixed(0)}px) scale(${(1.03 - h * 0.08).toFixed(3)},${(0.96 + h * 0.14).toFixed(3)}) rotate(${((i % 2 ? 1 : -1) * h * 7).toFixed(1)}deg)`));
+  couronnes.forEach((c, i) => jouer(c, k => borne(force(k - i) / 1.6) ** 2, h => `scale(${(0.75 + h * 0.25).toFixed(3)})`));
 }
 // Peu d'étapes : chaque nombre écrit oblige la télé à le redessiner.
 const compter = (e, de, a, signe = "") => { const n = v.joueurs.length > 6 ? 2 : 6; for (let k = 1; k <= n; k++) plusTard(k * 660 / n, () => { e.textContent = signe + nombre(Math.round((de + (a - de) * (1 - (1 - k / n) ** 2)) / 10) * 10); }); };
@@ -419,13 +418,13 @@ function barre() {
 }
 
 // Six couronnes de barres, dessinées une seule fois. Les agrandir fait sortir leurs bouts de sous le disque :
-// la puce graphique s'en charge à chaque image, le processeur ne donne une taille que onze fois par seconde.
-const COURONNES = 6, tailles = new Float32Array(COURONNES);
+// la puce graphique s'en charge.
+const COURONNES = 6;
 const couronnes = Array.from({ length: COURONNES }, (_, g) => {
   const c = elem("canvas"), x = c.getContext("2d");
-  c.width = c.height = 640;
-  x.translate(320, 320);
-  x.scale(640 / 900, 640 / 900);
+  c.width = c.height = 420; // la taille affichée
+  x.translate(210, 210);
+  x.scale(420 / 900, 420 / 900);
   x.strokeStyle = "#fff";
   x.lineCap = "round";
   x.lineWidth = 10;
@@ -445,14 +444,7 @@ function battre() {
   if (!v || v.phase !== "ecoute") {
     clearInterval(battement);
     battement = null;
-    tailles.fill(0);
     return muet(false);
-  }
-  const s = Son.joue() ? Son.spectre() : null;
-  for (let k = 0; k < COURONNES; k++) {
-    const h = s ? s[1 + k * 6] / 255 : 0;
-    tailles[k] += (h - tailles[k]) * (h > tailles[k] ? 0.85 : 0.5);
-    couronnes[k].style.transform = `scale(${(0.75 + tailles[k] * tailles[k] * 0.25).toFixed(3)})`;
   }
   const reste = v.gele ? v.reste : fin - performance.now();
   const silence = v.apres > 0 && reste <= v.apres;
@@ -514,7 +506,7 @@ function afficher(e) {
   sons(change);
   for (const a of danses) if (v.phase === "ecoute" && !v.pause) a.playState === "paused" && a.play(); else if (v.phase === "ecoute" || v.phase === "buzz") a.pause(); else if (change) a.cancel();
   if (v.phase === "salon") salon();
-  $("ensuite").textContent = v.dernier ? "Dernier morceau" : v.suite ? "Ensuite : " + v.suite : "";
+  ecrire($("ensuite"), v.dernier ? "Dernier morceau" : v.suite ? "Ensuite : " + v.suite : "");
   if (["ecoute", "revele"].includes(v.phase)) personnages();
   if (v.phase === "ecoute") {
     manche();

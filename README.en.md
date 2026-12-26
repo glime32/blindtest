@@ -16,6 +16,8 @@ A party music quiz for Samsung TVs (Tizen). The TV plays the music and shows the
    - **Clavier**: everyone types on their phone. Typos are fine, and the first to find it gets a bonus.
    - **Voix haute**: no buzzer, no choices, the TV gives the answer at the end. Works without any phone.
 
+Every player is a character that dances to the music, jumps when it answers, falls over when it is wrong and climbs the ranking.
+
 You choose how long the music plays, from 30 seconds down to one. At 1, 5 or 10 seconds the music stops and everyone has 10 more seconds to answer.
 
 ![A round](docs/manche.webp)

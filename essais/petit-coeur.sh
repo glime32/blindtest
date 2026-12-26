@@ -8,6 +8,8 @@
 set -eu
 ici=$(cd "$(dirname "$0")/.." && pwd)
 CPU=${CPU:-7} MHZ=${MHZ:-1000} PART=${PART:-35}
+exec 9> "${XDG_RUNTIME_DIR:-/tmp}/petit-coeur-$CPU"
+flock -n 9 || { echo "cœur $CPU déjà pris par une autre mesure"; exit 1; }
 f=/sys/devices/system/cpu/cpu$CPU/cpufreq
 avant=$(cat "$f/scaling_max_freq")
 D=$(mktemp -d)

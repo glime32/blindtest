@@ -16,6 +16,8 @@ Un blind test de soirée pour télé Samsung (Tizen). La télé joue la musique 
    - **Clavier** : chacun écrit sur son tel, les fautes de frappe passent, le premier a un bonus.
    - **Voix haute** : ni buzzer ni propositions, la télé donne la réponse à la fin. Marche même sans téléphone.
 
+Chaque joueur est un personnage : il danse sur la musique, saute quand il répond, tombe quand il se trompe et grimpe au classement.
+
 On choisit la durée d'écoute, de 30 secondes à une seule. À 1, 5 ou 10 secondes, la musique s'arrête et il reste 10 secondes pour répondre.
 
 ![Une manche](docs/manche.webp)
@@ -44,7 +46,7 @@ La télé tient la partie et compte les points. Elle n'envoie jamais la réponse
 
 Le service ne démarre pas avec la télé et s'arrête avec l'appli.
 
-Tout est fait pour une télé lente : chaque écran est dessiné d'avance hors du cadre puis glissé à sa place, les mouvements sont confiés à la puce graphique, et la musique suivante n'est décodée que quand rien ne bouge. Sur un seul cœur tenu à 500 MHz utiles, la manche s'affiche à 60 images par seconde. `lib/salle.js` parle aux relais sans bibliothèque.
+Tout est fait pour une télé lente : chaque écran est dessiné d'avance hors du cadre puis glissé à sa place, les mouvements sont confiés à la puce graphique, la danse des personnages est écrite pendant l'annonce à partir de la force du son, et la musique suivante n'est décodée que quand rien ne bouge. Sur un seul cœur tenu à 500 MHz utiles, la manche s'affiche à 60 images par seconde, même à douze joueurs. `lib/salle.js` parle aux relais sans bibliothèque.
 
 Les relais sont publics : quelqu'un qui devinerait le code de la salle pourrait voir les pseudos et les scores.
 

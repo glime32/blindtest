@@ -1,6 +1,6 @@
 """Ce que l'écran de la télé montre vraiment : images affichées, pire trou, travail du processeur, mémoire.
 
-    python essais/fluidite.py [DOSSIER_DU_JEU]        # douze joueurs, les quatre jeux
+    python essais/fluidite.py [DOSSIER_DU_JEU]        # les quatre jeux ; JOUEURS=12 par défaut
 
 À lancer par essais/petit-coeur.sh, qui tient le navigateur sur un seul cœur très lent.
 Sans vraie carte graphique la mesure ne vaut rien pour la télé : DRAPEAUX="--use-angle=gl-egl --enable-gpu --ignore-gpu-blocklist --enable-gpu-rasterization"
@@ -20,6 +20,7 @@ class Muet(http.server.SimpleHTTPRequestHandler):
 web = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Muet, directory=R))
 threading.Thread(target=web.serve_forever, daemon=True).start()
 frequences = []
+NOMBRE = int(os.environ.get("JOUEURS", 12))
 
 
 def ecouter():
@@ -69,7 +70,8 @@ with sync_playwright() as p:
     phase("salon")
     print(f"salon affiché en {time.time() - d:.1f} s")
     page.evaluate("(() => { window.durees = []; const f = Son.preparer; Son.preparer = async o => { const d = performance.now(); const b = await f(o); durees.push(Math.round(performance.now() - d)); return b; }; })()")
-    for i in range(12): page.evaluate(f"i => {{ partie.demander({JOUEUR}, {{ type: 'entrer', secret: 'secret0', nom: 'Joueur ' + i, avatar: i }}); }}", i)
+    page.evaluate("n => { window.NOMBRE = n; }", NOMBRE)
+    for i in range(NOMBRE): page.evaluate(f"i => {{ partie.demander({JOUEUR}, {{ type: 'entrer', secret: 'secret0', nom: 'Joueur ' + i, avatar: i }}); }}", i)
     page.wait_for_timeout(1500)
     d = time.time()
     faire({"type": "lancer"}); phase("compte")
@@ -77,13 +79,14 @@ with sync_playwright() as p:
     page.wait_for_timeout(2900)
     mesurer("début de la musique", 2200, quand=(900, 2200))
     mesurer("manche", 2500)
-    mesurer("onze joueurs répondent", 1500, f"(() => {{ const b = partie.triche().bonne; for (let i = 0; i < 11; i++) setTimeout(() => partie.demander({JOUEUR}, {{ type: 'choix', s: 'secret0', i: i % 3 ? b : (b + 1) % 4 }}), i * 110); }})()")
-    mesurer("réponse", 2300, "partie.demander('joueurl', { type: 'choix', s: 'secret0', i: 0 })", (0, 2000))
+    mesurer("tous sauf un répondent", 1500, f"(() => {{ const b = partie.triche().bonne; for (let i = 0; i < NOMBRE - 1; i++) setTimeout(() => partie.demander({JOUEUR}, {{ type: 'choix', s: 'secret0', i: i % 3 ? b : (b + 1) % 4 }}), i * 110); }})()")
+    mesurer("réponse", 2300, f"partie.demander('joueur{chr(96 + NOMBRE)}', {{ type: 'choix', s: 'secret0', i: 0 }})", (0, 2000))
     mesurer("morceau suivant", 2600, "partie.commander({ type: 'suivant' })", (0, 500))
     for m in range(2, 6):
         page.wait_for_function("m => v.phase === 'ecoute' && v.manche === m", arg=m, timeout=60000, polling=50)
         page.wait_for_timeout(1600 if m == 3 else 100)
         if m == 3: mesurer("réponse, 2e fois", 1700, "partie.commander({ type: 'suivant' })", (0, 1100))
+        elif m == 5: page.evaluate(f"(() => {{ for (let i = 0; i < NOMBRE; i++) partie.demander({JOUEUR}, {{ type: 'choix', s: 'secret0', i: i % 3 ? partie.triche().bonne : (partie.triche().bonne + 1) % 4 }}); partie.commander({{ type: 'suivant' }}); }})()")
         else: faire({"type": "suivant"})
         phase("revele")
         if m < 5: faire({"type": "suivant"})
