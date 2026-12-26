@@ -10,7 +10,7 @@ Un blind test de soirée pour télé Samsung (Tizen). La télé joue la musique 
 
 1. Ouvre l'appli sur la télé, un QR code et un code à quatre lettres s'affichent.
 2. Chacun scanne, choisit un pseudo et un personnage. Le premier arrivé est l'hôte : il règle la partie depuis son tel, ou avec la télécommande.
-3. La musique part, et la télé dit quoi trouver : Film, Série, Dessin animé, Anime, ou Artiste et titre. Le thème du morceau suivant est déjà écrit dans un coin. Quatre façons de jouer :
+3. La musique part, et la télé dit quoi trouver : Film, Série, Dessin animé, Anime, Jeu vidéo, ou Artiste et titre. Le thème du morceau suivant est déjà écrit dans un coin. Quatre façons de jouer :
    - **4 choix** : plus tu réponds vite, plus tu marques (de 1000 à 300 points). Trois bonnes réponses de suite donnent ×1,5, cinq donnent ×2.
    - **Buzzer** : le premier qui buzze coupe la musique. Il a dix secondes pour parler, puis la réponse s'affiche et l'hôte dit si c'était bon.
    - **Clavier** : chacun écrit sur son tel, les fautes de frappe passent, le premier a un bonus.
@@ -25,7 +25,7 @@ On choisit la durée d'écoute, de 30 secondes à une seule. À 1, 5 ou 10 secon
 
 ## La musique
 
-Environ 1 260 morceaux en sept thèmes (rap FR, rap US, pop, variété et soirée, années 2000-2010, films et séries, animés), le top français du jour, et un thème libre : l'hôte tape un artiste, un genre ou colle un lien de playlist Deezer.
+Plus de 3 300 morceaux en huit thèmes (rap FR, rap US, pop, variété et soirée, années 2000-2010, films et séries, animés, jeux vidéo), le top français du jour, et un thème libre : l'hôte tape un artiste, un genre ou colle un lien de playlist Deezer.
 
 Les extraits de 30 secondes viennent des API publiques de Deezer, et d'iTunes en secours. Rien n'est enregistré, il n'y a ni compte ni clé. Le jeu mesure la force du son de chaque extrait pour ne jamais partir sur un silence, et pour choisir un passage fort quand on n'en écoute que quelques secondes.
 

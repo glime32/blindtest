@@ -39,12 +39,10 @@ function memes(p, q) {
 // Trois mauvaises réponses du même genre (un film parmi des films), de la même époque d'abord ;
 // parfois un autre titre du même artiste.
 function proposer(p, tous) {
-  const autres = melanger(tous.filter(q => (p.o ? q.e === p.e : q.th === p.th) && !memes(p, q)));
-  const proches = autres.filter(q => q.g === p.g), loin = autres.filter(q => q.g !== p.g);
-  let ordre = proches.concat(loin);
+  const autres = melanger(tous.filter(q => q !== p && (p.o ? q.e === p.e : q.th === p.th)));
+  let ordre = autres.filter(q => q.g === p.g).concat(autres.filter(q => q.g !== p.g));
   if (!p.o) {
-    const memeArtiste = ordre.filter(q => normaliser(q.a) === normaliser(p.a));
-    const reste = ordre.filter(q => normaliser(q.a) !== normaliser(p.a));
+    const memeArtiste = ordre.filter(q => q.a === p.a), reste = ordre.filter(q => q.a !== p.a);
     ordre = (Math.random() < 0.5 ? memeArtiste.slice(0, 1) : []).concat(reste, memeArtiste);
   }
   const choix = [p];
@@ -149,7 +147,8 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     if (moi !== passage) return;
     pool = [].concat(...listes);
     const genres = new Set(pool.filter(p => p.o).map(p => p.e));
-    pool = pool.concat(morceaux.pistes.filter(p => genres.has(p.e) && !pool.includes(p)));
+    const deja = new Set(pool);
+    pool = pool.concat(morceaux.pistes.filter(p => genres.has(p.e) && !deja.has(p)));
     file = tirage(listes.filter(l => l.length), vus);
     total = Math.min(total, file.length);
     if (!total) return echouer("Impossible de charger la musique. Vérifie la connexion de la télé.");

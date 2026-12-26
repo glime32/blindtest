@@ -75,6 +75,71 @@ Sophie Ellis-Bextor | Murder On The Dancefloor
 O-Zone | Dragostea Din Tei
 t.A.T.u. | All The Things She Said
 In-Grid | Tu es foutu
+Beyoncé | TEXAS HOLD 'EM @d2658723742
+Beyoncé | Drunk in Love @d73724283
+Destiny's Child | Bills, Bills, Bills @d580889
+Destiny's Child | Lose My Breath @d581077
+Destiny's Child | Bootylicious @d4006939
+Rihanna | Stay @d62376291
+Rihanna | S&M @d13529559
+Rihanna | Only Girl @d13529563
+Rihanna | Disturbia @d925118
+Britney Spears | Everytime @d2168030
+Britney Spears | Piece of Me @d15589894
+Christina Aguilera | Genie In a Bottle @d15627386
+Christina Aguilera | Lady Marmalade @d2438245
+Christina Aguilera | Hurt @d62417695
+Jennifer Lopez | Ain't Your Mama @d122450802
+Jennifer Lopez | Let's Get Loud @d15475937
+Jennifer Lopez | Get Right @d596589
+Usher | U Remind Me @d969347
+Usher | My Boo @d601626
+Usher | OMG @d15597227
+Craig David | Walking Away @d143169114
+Craig David | Rise & Fall @d143170316
+Craig David | Rendezvous @d143169100
+Craig David | Fill Me In @d143169092
+Ne-Yo | Miss Independent @d2124371
+Ne-Yo | Time of Our Lives @d89597767
+Ne-Yo | Because Of You @d1102966
+Ne-Yo | Let Me Love You @d61793545
+Chris Brown | Under The Influence @d764420732
+Chris Brown | Loyal @d648152282
+Sean Paul | No Lie @d136341512
+Sean Paul | Hold My Hand @d6345557
+Sean Paul | Got 2 Luv U @d16090932
+Sean Paul | We Be Burnin' @d4162685
+Black Eyed Peas | Just Can’t Get Enough @d7706014
+Black Eyed Peas | Shut Up @d1697351887
+Justin Timberlake | My Love @d15489385
+Justin Timberlake | Summer Love @d565134
+Justin Timberlake | Say Something @d455564382
+Justin Timberlake | Señorita @d970667
+Robbie Williams | Angels @d3138729
+Nelly Furtado | All Good Things @d1151152
+Ciara | Like a Boy @d69982615
+Ciara | 1, 2 Step @d569213
+Ciara | Level Up @d676098342
+Ciara | Love Sex Magic @d2924891
+Kelly Clarkson | Because of You @d546130
+P!nk | Try @d60200381
+P!nk | What About Us @d392355262
+P!nk | Just Like Fire @d122946174
+P!nk | U + Ur Hand @d547538
+Avril Lavigne | I'm with You @d15587475
+Avril Lavigne | What the Hell @d637113922
+Avril Lavigne | When You're Gone @d13705100
+Avril Lavigne | Nobody's Home @d71464114
+Amy Winehouse | You Know I'm No Good @d2176853
+Amy Winehouse | Love Is A Losing Game @d2176857
+Amy Winehouse | Tears Dry On Their Own @d2176858
+O-Zone | Despre tine @d1539125042
+Akon | Sorry, Blame It On Me @d1167593
+Akon | I'm So Paid @d2606196
+Timbaland | Scream @d1165268
+Dido | Hunter @d967295
+t.A.T.u. | All About Us @d884754
+t.A.T.u. | Not Gonna Get Us @d884758
 # rock
 Linkin Park | In the End
 Linkin Park | Numb
@@ -114,6 +179,52 @@ Kings of Leon | Sex on Fire
 MGMT | Kids
 MGMT | Electric Feel
 Foster The People | Pumped Up Kicks
+Evanescence | My Immortal @d80274516
+Evanescence | Going Under @d80274510
+Linkin Park | Somewhere I Belong @d14628995
+Linkin Park | Shadow of the Day @d676844
+Linkin Park | Faint @d14628999
+Linkin Park | One More Light @d362297911
+Sum 41 | The Hell Song @d1104653
+Sum 41 | Pieces @d4242905
+Sum 41 | Fat Lip @d1125079
+blink-182 | What's My Age Again? @d552496552
+blink-182 | I Miss You @d127673047
+blink-182 | First Date @d125173830
+blink-182 | Adam's Song @d127354209
+Simple Plan | I'm Just a Kid @d477008492
+Simple Plan | Jet Lag @d10542550
+My Chemical Romance | Teenagers @d676590
+My Chemical Romance | Helena @d785938
+My Chemical Romance | I'm Not Okay @d785961
+Fall Out Boy | Centuries @d92872156
+Fall Out Boy | Thnks fr th Mmrs @d911496
+Fall Out Boy | Immortals @d92872170
+Paramore | Hard Times @d351553511
+Paramore | The Only Exception @d4288426
+Paramore | Still into You @d65732147
+Placebo | The Bitter End @d1892440847
+Placebo | Protect Me from What I Want @d1892440907
+Franz Ferdinand | The Dark Of The Matinée @d4315685
+Franz Ferdinand | Do You Want To @d4315297
+The White Stripes | The Hardest Button to Button @d2210446317
+The White Stripes | Fell In Love With a Girl @d1409714902
+Nickelback | Far Away @d2139735
+Nickelback | Someday @d795239
+Nickelback | Rockstar @d71828725
+MGMT | Little Dark Age @d457602422
+MGMT | Time to Pretend @d536481
+Phoenix | If I Ever Feel Better @d3135336
+Phoenix | 1901 @d3026048721
+Phoenix | Too Young @d3135334
+System of a Down | Lonely Day @d546578
+System of a Down | Aerials @d15523799
+System of a Down | B.Y.O.B. @d559789
+System of a Down | Radio/Video @d559728
+Papa Roach | Between Angels And Insects @d620289152
+Papa Roach | Even If It Kills Me @d3151418551
+Papa Roach | See U in Hell @d3995353581
+Papa Roach | Kill The Noise @d1468946472
 # club
 Daft Punk | One More Time
 Daft Punk | Harder, Better, Faster, Stronger
@@ -192,6 +303,35 @@ Lily Allen | Smile
 Lily Allen | Not Fair
 Mika | Relax, Take It Easy
 Mika | Grace Kelly
+Jason Derulo | Want to Want Me @d100598482
+Jason Derulo | Trumpets @d70506864
+Jason Derulo | Swalla @d142750222
+Kesha | Blow @d630085502
+Kesha | Die Young @d60847163
+Kesha | We R Who We R @d630085482
+LMFAO | Sorry For Party Rocking @d12565419
+LMFAO | Shots @d12565433
+Taio Cruz | Break Your Heart @d7063921
+Jessie J | Domino @d14405198
+Jessie J | Flashlight @d98086362
+Carly Rae Jepsen | Run Away With Me @d106958390
+Carly Rae Jepsen | I Really Like You @d106958394
+Swedish House Mafia | Moth To A Flame @d1713175757
+Swedish House Mafia | Save The World @d11234004
+Martin Solveig | Do It Right @d124992576
+Martin Solveig | Everybody @d3782900182
+Eric Prydz | Opus @d118585342
+Benny Benassi | Love is Gonna Save Us @d13839059
+Cassius | I <3 U SO @d592771082
+Cassius | Toop Toop @d120536314
+Basement Jaxx | Do Your Thing @d567656012
+Fatboy Slim | Right Here, Right Now @d3785961272
+INNA | Amazing @d81661460
+Alexandra Stan | Get Back @d1077700882
+Edward Maya | This Is My Life @d1411225752
+MIKA | Elle me dit @d60741780
+MIKA | Love Today @d953605
+MIKA | Happy Ending @d953611
 # français 2000
 Alizée | J'en ai marre !
 Lorie | Près de moi
@@ -225,3 +365,229 @@ Sinsemilia | Tout le bonheur du monde
 Tryo | Désolé pour hier soir
 M. Pokora | Elle me contrôle | Matt Pokora
 Magic System | Un gaou à Oran
+Lorie | Je serai @d2522298451
+Lorie | Sur un air latino @d2522298381
+Lorie | Week-End @d616014
+Alizée | J'ai pas vingt ans ! @d506307322
+Alizée | L'Alizé @d506372142
+Alizée | Gourmandises @d506372202
+Jenifer | Les choses simples @d2109785417
+Jenifer | Au soleil @d880664
+Jenifer | Donne-moi le temps @d880679
+Leslie | Et j'attends @d4470606162
+Leslie | Je suis et je resterai @d4470606122
+Amel Bent | Pourquoi tu restes @d3883130121
+Amel Bent | 1,2,3 @d1121925562
+Amel Bent | Où je vais @d4945420
+Vitaa | Game Over @d72544835
+Vitaa | Viens on essaie @d3423673121
+Vitaa | Avant toi @d1094348762
+Vitaa | Ça les dérange @d545454682
+Willy Denzey | L'Orphelin @d1297914172
+K-Maro | Histoire de luv' @d613098022
+Corneille | Avec classe @d2610444912
+Corneille | Seul au monde @d138782801
+Tragedie | Gentleman @d779737
+Tragedie | Eternellement @d797462622
+Nâdiya | Roc @d539533
+Nâdiya | Parle-moi @d605893
+Nâdiya | Amies ennemies @d549153
+BB Brunes | Coups Et Blessures @d62032072
+BB Brunes | Lalalove You @d4611558
+Christophe Willem | PS : Je t'aime @d1698086727
+Christophe Willem | Jacques a dit @d551679
+# autres
+Shaggy | Hey Sexy Lady @d502768092
+Wayne Wonder | No Letting Go @d86453301
+Kevin Lyttle | Turn Me On @d705531
+Daddy Yankee | Limbo @d58786641
+Daddy Yankee | Con Calma @d619949882
+Daddy Yankee | Rompe @d440252642
+Don Omar | Dile @d15515244
+Don Omar | Dale Don Dale @d15515256
+Fergie | Glamorous @d882293
+Fergie | Big Girls Don't Cry @d882296
+Fergie | London Bridge @d882290
+*NSYNC | Bye Bye Bye @d632447
+*NSYNC | It's Gonna Be Me @d632488
+Backstreet Boys | I'll Never Break Your Heart @d4274198
+Westlife | You Raise Me Up @d1170251942
+Westlife | My Love @d993615
+Blue | One Love @d3155745
+Blue | All Rise @d3152219
+Spice Girls | 2 Become 1 @d3133740
+Spice Girls | Viva Forever @d3134163
+Spice Girls | Who Do You Think You Are @d3133744
+Sugababes | Too Lost In You @d1168283
+Sugababes | About You Now @d911356
+Sugababes | Push The Button @d2509326
+Kelis | Trick Me @d2279321587
+Kelis | Milkshake @d2279314797
+Kelis | Millionaire @d2279314887
+The Offspring | The Kids Aren't Alright @d137233986
+The Offspring | Come Out and Play @d378299591
+The Offspring | Pretty Fly @d137233982
+The Offspring | Self Esteem @d378299601
+Good Charlotte | The Anthem @d7675611
+Good Charlotte | Lifestyles of the Rich & Famous @d7675610
+Panic! At the Disco | House of Memories @d116866566
+Panic! At the Disco | High Hopes @d516351532
+Panic! At the Disco | I Write Sins Not Tragedies @d5094040
+Panic! At the Disco | Emperor's New Clothes @d116866554
+Thirty Seconds to Mars | The Kill @d3090875
+Thirty Seconds to Mars | This Is War @d7564043
+Thirty Seconds to Mars | Kings And Queens @d4672193
+Thirty Seconds to Mars | Closer To The Edge @d7564046
+The Strokes | The Adults Are Talking @d921027292
+Kaiser Chiefs | Ruby @d26608051
+Kaiser Chiefs | I Predict A Riot @d26608061
+Kaiser Chiefs | Everyday I Love You Less And Less @d2281570
+Bloc Party | Banquet @d98316894
+Bloc Party | Helicopter @d98316890
+Jet | Are You Gonna Be My Girl @d62166723
+Jet | Look What You've Done @d1148692192
+The Calling | Wherever You Will Go @d82292818
+Train | Hey, Soul Sister @d563683852
+Train | Drive By @d17880924
+Train | Drops of Jupiter @d68908956
+Maroon 5 | She Will Be Loved @d1165303
+Maroon 5 | Cold @d511053962
+Maroon 5 | What Lovers Do @d511062522
+The Fray | How to Save a Life @d7674865
+The Fray | You Found Me @d2889763
+Snow Patrol | Chasing Cars @d1184425
+Snow Patrol | Run @d1138321
+Snow Patrol | Open Your Eyes @d2277698
+Keane | Everybody's Changing @d71967076
+Keane | This Is The Last Time @d71967080
+Keane | Is It Any Wonder? @d71967082
+Travis | Sing @d657204992
+Travis | Why Does It Always Rain On Me? @d657189912
+Duffy | Mercy @d2606173
+Duffy | Warwick Avenue @d914258
+Jack Johnson | Good People @d2320089
+Jack Johnson | Banana Pancakes @d2320088
+Jack Johnson | Upside Down @d539765022
+Jason Mraz | Lucky @d845910
+Jason Mraz | I Won't Give Up @d17827563
+Colbie Caillat | Bubbly @d1087017
+Leona Lewis | Bleeding Love @d365067
+Leona Lewis | Better in Time @d365070
+Psy | Gentleman @d2124683037
+fun. | We Are Young @d16501728
+fun. | Some Nights @d16501727
+Icona Pop | I Love It @d75243612
+Bob Sinclar | Rock This Party @d2634178712
+Bob Sinclar | Gym Tonic @d2676118132
+Air | Playground Love @d3354289351
+Air | Sexy Boy @d3148104
+Air | Kelly Watch the Stars @d3148106
+Air | La femme d'argent @d3148103
+The Chemical Brothers | Hey Boy Hey Girl @d3135034
+The Chemical Brothers | Galvanize @d3130293
+The Prodigy | Firestarter @d62126191
+The Prodigy | Smack My Bitch Up @d62126184
+The Prodigy | Breathe @d62126185
+The Prodigy | Omen @d3654032962
+Faithless | Insomnia @d15641322
+Faithless | God Is a DJ @d560281
+ATC | Around the World @d140013769
+Cascada | Everytime We Touch @d79976878
+Cascada | Miracle @d5475071
+Crazy Frog | I Like to Move It @d484233792
+Crazy Frog | Tricky @d1572398632
+Stromae | Santé @d1522205252
+Stromae | ave cesaria @d69879252
+Nolwenn Leroy | Cassé @d1095798
+Nolwenn Leroy | La jument de Michao @d7667275
+Nolwenn Leroy | Tri Martolod @d7667274
+Kenza Farah | Lettre du front @d127200387
+Kenza Farah | Coup de coeur @d61490522
+Tina Arena | Aller Plus Haut @d895409
+Tina Arena | Aimer jusqu'à l'impossible @d536176
+Natasha St-Pier | Tu trouveras @d860085
+Natasha St-Pier | Mourir demain @d615453
+Billy Crawford | Trackin' @d2426385555
+Willow | Wait a Minute! @d115711060
+Willow | Whip My Hair @d555042782
+Willow | t r a n s p a r e n t s o u l @d1352253102
+Far East Movement | Like A G6 @d7180013
+Far East Movement | Turn Up The Love @d1708685937
+Far East Movement | Rocketeer @d7764688
+Yelle | Je veux te voir @d3107368
+Yelle | À cause des garçons @d3107362
+Olivia Ruiz | La femme chocolat @d2174845
+Olivia Ruiz | J'traine des pieds @d1148350
+Olivia Ruiz | Elle panique @d4759193
+Julien Doré | Paris-Seychelles @d70785260
+Julien Doré | Nous @d1533370612
+Julien Doré | Le lac @d132479808
+Julien Doré | Coco Câline @d132479804
+Sean Kingston | Beautiful Girls @d13705276
+Sean Kingston | Fire Burning @d3031536
+T-Pain | Buy U a Drank @d552315
+T-Pain | I'm Sprung @d583424
+OneRepublic | If I Lose Myself @d78527813
+OneRepublic | I Lived @d78527800
+Eminem | River @d439484762
+Eminem | Rap God @d72160314
+Eminem | 8 Mile @d1579906
+Enrique Iglesias | El Perdón @d140421809
+Enrique Iglesias | SUBEME LA RADIO @d142748736
+Enrique Iglesias | Tired Of Being Sorry @d1088223
+Enrique Iglesias | DUELE EL CORAZON @d123103236
+Ricky Martin | María @d13704581
+Ricky Martin | Livin' la Vida Loca @d13704591
+Ricky Martin | Vente Pa' Ca @d132634800
+Ricky Martin | La Mordidita @d92983220
+Juanes | La Camisa Negra @d1155001
+Juanes | A Dios Le Pido @d1098747
+Juanes | Me Enamora @d1103172
+Moloko | Sing It Back @d86401605
+Moloko | The Time Is Now @d3808710562
+Room 5 | Make Luv @d57840351
+Texas | Summer Son @d2099312287
+Texas | I Don't Want a Lover @d2099242707
+Texas | Say What You Want @d2099312577
+Texas | I'll See It Through @d2099002597
+Anastacia | I'm Outta Love @d574984
+Anastacia | Left Outside Alone @d575228
+Anastacia | Sick and Tired @d111772878
+Anastacia | Paid My Dues @d574624
+Texas | The Conversation @d65779793
+Texas | Inner Smile @d2099312097
+Texas | Another Way To Cry @d4303568192
+Texas | Everyday Now @d2099242727
+Michelle Branch | Are You Happy Now? @d3614638
+Michelle Branch | Everywhere @d6639082
+Counting Crows | Mr. Jones @d1138006
+Counting Crows | Colorblind @d78934726
+Counting Crows | Hanginaround @d78934714
+Counting Crows | Round Here @d925651
+Hoobastank | The Reason @d634445372
+Hoobastank | Out Of Control @d1017079392
+Hoobastank | Crawling In The Dark @d1017079362
+Hoobastank | Same Direction @d1017079402
+Three Days Grace | Animal I Have Become @d10199904
+Three Days Grace | I Hate Everything About You @d541012
+Three Days Grace | Time of Dying @d10199911
+Three Days Grace | Never Too Late @d10199905
+Limp Bizkit | Behind Blue Eyes @d1143499
+Limp Bizkit | Rollin' @d104011168
+Limp Bizkit | Break Stuff @d94613616
+Limp Bizkit | My Way @d1143496
+Puddle of Mudd | Blurry @d623731972
+Puddle of Mudd | She Hates Me @d7408923
+Puddle of Mudd | Control @d7408920
+Staind | It's Been Awhile @d3611374
+Staind | Outside @d3611381
+Staind | So Far Away @d3592362
+Staind | Ghosts @d4332469442
+Creed | One Last Breath @d80274648
+Creed | Higher @d80274464
+Creed | My Sacrifice @d80274650
+Creed | My Own Prison @d80297284
+3 Doors Down | Kryptonite @d2511224
+3 Doors Down | Here Without You @d2172900
+3 Doors Down | When I'm Gone @d62294829
+3 Doors Down | In The Dark @d120731904

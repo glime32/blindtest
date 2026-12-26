@@ -43,6 +43,29 @@ Fugees | Killing Me Softly With His Song
 DMX | X Gon' Give It To Ya
 DMX | Ruff Ryders' Anthem
 DMX | Party Up
+Dr. Dre | What's The Difference @d128743587
+Dr. Dre | Forgot About Dre @d128743593
+Dr. Dre | I Need A Doctor @d9806802
+Dr. Dre | Xxplosive @d128743585
+Snoop Dogg | Young, Wild & Free @d14954267
+Snoop Dogg | Beautiful @d139103331
+2Pac | Do For Love @d12901222
+2Pac | Dear Mama @d12901264
+2Pac | 2 Of Amerikaz Most Wanted @d910682
+The Notorious B.I.G. | Nasty Girl @d3616627
+The Notorious B.I.G. | Notorious Thugs @d3616658
+Nas | The Message @d1015329
+Nas | I Can @d15487960
+Nas | Nas Is Like @d15177552
+Nas | The World Is Yours @d77096690
+Wu-Tang Clan | Gravel Pit @d2466305
+Mobb Deep | Survival of the Fittest @d1044131
+Fugees | Fu-Gee-La @d15528006
+Cypress Hill | Tequila Sunrise @d85912349
+Run-DMC | It's Like That @d2170703
+Beastie Boys | No Sleep Till Brooklyn @d1085497
+Beastie Boys | Fight For Your Right @d1085495
+N.W.A | Fuck Tha Police @d105364502
 # années 2000
 Eminem | Lose Yourself
 Eminem | Without Me
@@ -96,6 +119,56 @@ Akon | Smack That | Eminem
 Kid Cudi | Pursuit of Happiness
 Kid Cudi | Day 'N' Nite
 M.I.A. | Paper Planes
+Eminem | The Monster @d72160317
+Eminem | Superman @d916427
+Eminem | Godzilla @d854914322
+Eminem | Sing For The Moment @d916426
+Eminem | Houdini @d2825782592
+50 Cent | Many Men @d1141667
+50 Cent | Ayo Technology @d145429556
+50 Cent | Window Shopper @d145429554
+50 Cent | If I Can't @d1141671
+50 Cent | Baby By Me @d145429568
+JAY Z | 03' Bonnie & Clyde @d1098059
+JAY Z | Ni**as in Paris @d589730632
+JAY Z | Run This Town @d90533115
+JAY Z | Hard Knock Life @d377242021
+Busta Rhymes | I Know What You Want @d13202000
+Missy Elliott | One Minute Man @d5094073
+Missy Elliott | Lose Control @d662589
+Outkast | So Fresh, So Clean @d963074
+Outkast | Roses @d628267
+Ludacris | Area Codes @d2534219
+Ludacris | Act A Fool @d94030608
+Nelly | Just A Dream @d7562926
+Nelly | Ride Wit Me @d7292333
+Nelly | My Place @d4678214
+Nelly | Grillz @d610858502
+T.I. | Dead And Gone @d383742181
+Lil Wayne | Love Me @d63565179
+Lil Wayne | Mirror @d1470212482
+Lil Wayne | Sucker for Pain @d127247963
+Kanye West | Runaway @d7667065
+Kanye West | Can't Tell Me Nothing @d630827272
+Kanye West | All Of The Lights @d7667061
+Kanye West | I Wonder @d630827252
+Kanye West | Homecoming @d630827332
+The Game | How We Do @d4586926
+Akon | Ghetto @d1761374997
+Akon | Locked Up @d78869175
+Akon | I Wanna Love You @d979042
+Akon | Don't Matter @d979050
+Akon | Beautiful @d3576677
+Flo Rida | Right Round @d4162078
+Flo Rida | Good Feeling @d65232772
+Flo Rida | Whistle @d38290561
+Flo Rida | Club Can't Handle Me @d7663136
+Flo Rida | My House @d97786984
+Kid Cudi | Mr. Rager @d7521065
+Kid Cudi | Maui Wowie @d83036400
+Soulja Boy | Kiss Me Thru The Phone @d2675175
+Lil Jon | Snap Yo Fingers @d2594366
+M.I.A. | Bad Girls @d549352972
 # années 2010 et après
 Drake | God's Plan
 Drake | Hotline Bling
@@ -178,3 +251,145 @@ Sheck Wes | Mo Bamba
 Ski Mask the Slump God | Faucet Failure
 Denzel Curry | Ricky
 Playboi Carti | Magnolia
+Drake | Don’t Matter To Me @d533609402
+Drake | Passionfruit @d144572210
+J. Cole | Work Out @d567564852
+J. Cole | She Knows @d1048706132
+J. Cole | Wet Dreamz @d1591188092
+J. Cole | G.O.M.D @d1591188142
+Kendrick Lamar | All The Stars @d446082632
+Kendrick Lamar | PRIDE. @d350171301
+Kendrick Lamar | tv off @d3106586681
+Kendrick Lamar | Bitch, Don’t Kill My Vibe @d67929154
+Travis Scott | BUTTERFLY EFFECT @d536421122
+A$AP Rocky | Everyday @d100835996
+A$AP Rocky | Sundress @d587756192
+A$AP Rocky | A$AP Forever @d479968932
+Tyler, The Creator | Like Him @d3064010401
+Tyler, The Creator | She @d12292154
+Childish Gambino | Me and Your Mama @d3025966401
+Childish Gambino | Feels Like Summer @d526591392
+MAC MILLER | Cinderella @d131391760
+MAC MILLER | Congratulations @d131391752
+MAC MILLER | Come Back to Earth @d533801982
+MAC MILLER | My Favorite Part @d131391768
+Future | Life Is Good @d847699482
+Future | WAIT FOR U @d1733245187
+Migos | Walk It Talk It @d453844292
+Migos | T-Shirt @d1693337737
+Migos | MotorSport @d453844402
+Cardi B | Please Me @d633351172
+Cardi B | WAP @d1044791832
+Nicki Minaj | Va Va Voom @d28852851
+Nicki Minaj | Pound The Alarm @d28852761
+Nicki Minaj | Moment 4 Life @d7653922
+Nicki Minaj | Pills N Potions @d91543350
+Nicki Minaj | The Night Is Still Young @d91543348
+Megan Thee Stallion | Sweetest Pie @d1679489667
+Doja Cat | Woman @d1410738042
+Doja Cat | Kiss Me More @d1410738172
+Doja Cat | Streets @d797228502
+Post Malone | Free @d4456741642
+Post Malone | Better Now @d491446972
+Post Malone | Circles @d742744952
+Post Malone | Take What You Want @d747399382
+Post Malone | I Had Some Help @d2780753191
+Juice Wrld | All Girls Are The Same @d601837412
+Juice Wrld | Come & Go @d1016968502
+Juice Wrld | Empty Out Your Pockets @d3115125041
+XXXTentacion | Moonlight @d472992592
+XXXTentacion | Hope @d472992722
+XXXTentacion | Revenge @d398055712
+XXXTentacion | Jocelyn Flores @d398055682
+Lil Uzi Vert | 20 Min @d428537532
+Lil Nas X | STAR WALKIN' @d1924639057
+Lil Nas X | MONTERO @d1283264142
+Lil Nas X | THATS WHAT I WANT @d1493915892
+Lil Nas X | Rodeo @d699056232
+Lil Baby | Pure Cocaine @d593847322
+21 Savage | redrum @d2614584352
+21 Savage | Bank Account @d380536131
+Metro Boomin | Am I Dreaming @d2309928755
+DaBaby | BOP @d760488802
+Jack Harlow | Lovin On Me @d2535000521
+Pop Smoke | For The Night @d3529770231
+Pop Smoke | Mood Swings @d3529770331
+Pop Smoke | Gangstas @d3527921041
+Macklemore & Ryan Lewis | Same Love @d61424047
+Macklemore & Ryan Lewis | White Walls @d61424051
+Macklemore & Ryan Lewis | Downtown @d119060240
+Rae Sremmurd | Swang @d130105310
+Rae Sremmurd | This Could Be Us @d92871284
+Fetty Wap | 679 @d445802912
+Tyga | Taste @d500084792
+Playboi Carti | Sky @d1189531242
+Playboi Carti | Location @d347376711
+Denzel Curry | Dynasties and Dystopia @d2817563382
+# autres
+Ja Rule | Always On Time @d623714342
+Ja Rule | Livin' It Up @d623714322
+Ja Rule | Wonderful @d3007892
+Method Man | Da Rockwilder @d2121038
+Pharrell Williams | Freedom @d103446218
+Pitbull | Hotel Room Service @d3731410
+Pitbull | Hey Baby @d7300948
+Pitbull | International Love @d12270346
+Pitbull | I Know You Want Me @d4216277
+Pitbull | Feel This Moment @d62083052
+Big Sean | I Don't Fuck With You @d95057442
+Gunna | wgft @d3495737481
+Gunna | fukumean @d2329875155
+Young Thug | pick up the phone @d126092539
+Young Thug | Digits @d121275010
+Young Thug | The London @d684538942
+Logic | 1-800-273-8255 @d357859971
+Macklemore | Glorious @d397729422
+Macklemore | Good Old Days @d397729462
+Macklemore | And We Danced @d64014188
+NF | Let You Down @d412536982
+NF | The Search @d716493312
+Gang Starr | Full Clip @d3104092
+De La Soul | Ring Ring Ring @d595646932
+LL Cool J | Loungin @d920894
+Ice Cube | It Was A Good Day @d3099876
+Ice Cube | You Know How We Do It @d3099875
+Fat Joe | What's Luv? @d3905124
+Fat Joe | All The Way Up @d120150030
+French Montana | Unforgettable @d382428781
+YG | My Nigga @d1051746312
+G-Unit | Poppin' Them Thangs @d7279250
+Cam'ron | Oh Boy @d24956281
+Fort Minor | Remember the Name @d715929
+Fort Minor | Where'd You Go @d734267
+B.o.B | Airplanes @d5979887
+B.o.B | Nothin' on You @d72933079
+Dave | Raindance @d3616144112
+Dave | Sprinter @d3553677361
+Dave | Location @d3553155311
+Tinie Tempah | Written in the Stars @d6922865
+Lil Tecca | Ransom @d690610892
+Trippie Redd | Miss The Rage @d2494452491
+Kodak Black | ZEZE @d566492922
+A Boogie Wit da Hoodie | Drowning @d143887244
+A Boogie Wit da Hoodie | Look Back at It @d599047102
+Don Toliver | You @d1512096712
+Doechii | Anxiety @d3262675101
+Doechii | DENIAL IS A RIVER @d2959869831
+Yeat | COMË N GO @d3486842891
+Yeat | Monëy so big @d2174176987
+The Kid Laroi | WITHOUT YOU @d1445417732
+Schoolboy Q | Collard Greens @d75072823
+DJ Khaled | Wild Thoughts @d375689861
+DJ Khaled | I'm the One @d375689871
+DJ Khaled | POPSTAR @d1024107672
+DJ Khaled | All I Do Is Win @d66022789
+MF DOOM | Rapp Snitch Knishes @d980535602
+MF DOOM | One Beer @d980535512
+MF DOOM | Doomsday @d96734402
+MF DOOM | Hoe Cakes @d980535492
+Souls of Mischief | 93 'Til Infinity @d13271729
+Afroman | Because I Got High @d139102115
+Kris Kross | Jump @d1056838
+Gorillaz | On Melancholy Hill @d5490699
+Gorillaz | DARE @d3129413
+Gorillaz | Rhinestone Eyes @d5490693

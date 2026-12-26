@@ -15,7 +15,7 @@ setInterval(garder, 5000).unref();
 const file = ecart => { let quand = 0; return () => { const t = Math.max(Date.now(), quand); quand = t + ecart; return pause(t - Date.now()); }; };
 const tourDeezer = file(108), tourItunes = file(3100);
 const AVEC_ITUNES = !process.argv.includes("--sans-itunes");
-const ORDRE = ["rapfr", "rapus", "pop", "soiree", "annees2000", "films", "animes"];
+const ORDRE = ["rapfr", "rapus", "pop", "soiree", "annees2000", "films", "animes", "jeux"];
 const REFUS = /karaok|tribute|made famous|in the style|originally performed|cover|instrumental|remix|\blive\b|en concert|en public|8[- ]?bit|lullaby|sped up|speed up|slowed|nightcore|acoustic|acoustique|piano version|music box|ringtone|workout|playback|a cappella|acapella|medley|mashup|\bdemo\b|reprise|orchestr.* version|\blofi\b|lo-fi/i;
 
 const forme = x => { const a = comparer(x[0], x[1]), b = comparer(x[1], x[0]); return a === 2 && b === 2 ? 2 : a === 2 || b === 2 ? 1 : 0 };
@@ -107,7 +107,9 @@ for (const { id, groupe, genre, ligne, a, t, o, alias, net, p } of demandes) {
   pistes.push({ th: id, g: groupe, s: p.s, i: p.id, a, t: net, ...(o && { o, e: genre }), ...(alias.length && { al: alias }) });
 }
 for (const { id } of themes) console.log(id, pistes.filter(p => p.th === id).length, "gardés");
-writeFileSync(ici + "jeu/morceaux.js", "// Fait par tools/verifier-morceaux.mjs, à partir de morceaux/*.txt.\nconst MORCEAUX = " + JSON.stringify({ themes, pistes }).replace(/\},\{/g, "},\n{") + ";\nif (typeof module === \"object\") module.exports = MORCEAUX;\n");
+// Une longue liste se lit deux fois plus vite en JSON qu'écrite comme un objet.
+const texte = JSON.stringify({ themes, pistes }).replace(/\},\{/g, "},\n{").replace(/[\\`$]/g, "\\$&");
+writeFileSync(ici + "jeu/morceaux.js", "// Fait par tools/verifier-morceaux.mjs, à partir de morceaux/*.txt.\nconst MORCEAUX = JSON.parse(`" + texte + "`);\nif (typeof module === \"object\") module.exports = MORCEAUX;\n");
 console.log(`\n${pistes.length} morceaux, dont ${pistes.filter(p => p.s === "i").length} iTunes`);
 console.log(`\nDOUTEUX (${douteux.length})\n` + douteux.join("\n"));
 console.log(`\nABSENTS (${absents.length})\n` + absents.join("\n"));

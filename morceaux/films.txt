@@ -78,6 +78,83 @@ The Blues Brothers | The Blues Brothers | Everybody Needs Somebody to Love | Blu
 The Blues Brothers | Aretha Franklin | Think | Blues Brothers
 Kung Fury | David Hasselhoff | True Survivor
 Mission : Impossible | Limp Bizkit | Take a Look Around | Mission impossible
+Dune | Hans Zimmer | Paul's Dream
+Dune | Hans Zimmer | A Time of Quiet Between the Storms
+Oppenheimer | Ludwig Göransson | Can You Hear The Music
+Black Panther | Ludwig Göransson | Wakanda
+Tenet | Ludwig Göransson | RAINY NIGHT IN TALLINN
+Joker | Hildur Guðnadóttir | Bathroom Dance
+Le Dernier Samouraï | Hans Zimmer | A Way of Life | The Last Samurai
+Da Vinci Code | Hans Zimmer | Chevaliers de Sangreal
+Sherlock Holmes | Hans Zimmer | Discombobulate
+Man of Steel | Hans Zimmer | Flight | Superman
+Pearl Harbor | Hans Zimmer | Tennessee
+Avatar | Leona Lewis | I See You
+Braveheart | James Horner | For the Love of a Princess
+Edward aux mains d'argent | Danny Elfman | Ice Dance | Edward Scissorhands
+L'Étrange Noël de monsieur Jack | Danny Elfman | This Is Halloween | Nightmare Before Christmas
+Spider-Man | Danny Elfman | Main Title
+Le Monde de Narnia | Harry Gregson-Williams | A Narnia Lullaby | Narnia
+Le Labyrinthe de Pan | Javier Navarrete | Long, Long Time Ago
+La Vie est belle | Nicola Piovani | La vita è bella
+Cinema Paradiso | Ennio Morricone | Cinema Paradiso
+Mission | Ennio Morricone | Gabriel's Oboe | The Mission
+Et pour quelques dollars de plus | Ennio Morricone | For a Few Dollars More
+Pour une poignée de dollars | Ennio Morricone | A Fistful of Dollars
+Mon nom est Personne | Ennio Morricone | My Name Is Nobody
+Out of Africa | John Barry | I Had a Farm in Africa
+Danse avec les loups | John Barry | The John Dunbar Theme
+Les Sept Mercenaires | Elmer Bernstein | The Magnificent Seven
+Les Chariots de feu | Vangelis | Chariots of Fire
+Blade Runner | Vangelis | Blade Runner
+1492 | Vangelis | Conquest of Paradise | 1492 Christophe Colomb
+Le Flic de Beverly Hills | Harold Faltermeyer | Axel F | Beverly Hills Cop
+Scarface | Paul Engemann | Push It To The Limit
+Scarface | Giorgio Moroder | Tony's Theme
+Midnight Express | Giorgio Moroder | Chase
+L'Histoire sans fin | Limahl | The NeverEnding Story
+Terminator 2 | Brad Fiedel | Main Title | Terminator
+Ghost | The Righteous Brothers | Unchained Melody
+Le Dernier des Mohicans | Trevor Jones | Promentory
+Le Silence des agneaux | Q Lazzarus | Goodbye Horses
+Donnie Darko | Gary Jules | Mad World
+Juno | The Moldy Peaches | Anyone Else But You
+Slumdog Millionaire | A.R. Rahman | Jai Ho
+Bad Boys | Inner Circle | Bad Boys
+Space Jam | Quad City DJ's | Space Jam
+Karaté Kid | Joe Esposito | You're the Best
+Le Cinquième Élément | Éric Serra | The Diva Dance
+Léon | Sting | Shape Of My Heart
+Philadelphia | Bruce Springsteen | Streets of Philadelphia
+Robin des Bois, prince des voleurs | Bryan Adams | (Everything I Do) I Do It For You | Robin des Bois
+Cinquante nuances de Grey | Ellie Goulding | Love Me Like You Do | Fifty Shades of Grey ; 50 nuances de Grey
+Whiplash | Justin Hurwitz | Whiplash
+Babylon | Justin Hurwitz | Voodoo Mama
+Baby Driver | The Jon Spencer Blues Explosion | Bellbottoms
+Tron : L'Héritage | Daft Punk | Derezzed | Tron
+Bagdad Café | Jevetta Steele | Calling You
+Mamma Mia ! | Meryl Streep | Mamma Mia
+Mamma Mia ! | Amanda Seyfried | Lay All Your Love On Me
+High School Musical | High School Musical Cast | We're All In This Together
+High School Musical | Troy | Breaking Free
+High School Musical 2 | High School Musical Cast | What Time Is It | High School Musical
+Camp Rock | Demi Lovato | This Is Me
+Les Misérables | Anne Hathaway | I Dreamed A Dream
+Chicago | Catherine Zeta-Jones | All That Jazz
+Moulin Rouge | Nicole Kidman | Come What May
+Mary Poppins | Dick Van Dyke | Chim Chim Cher-ee
+Mary Poppins | Julie Andrews | Supercalifragilisticexpialidocious
+La Mélodie du bonheur | Julie Andrews | My Favorite Things
+Le Magicien d'Oz | Judy Garland | Over the Rainbow
+Chantons sous la pluie | Gene Kelly | Singin' In The Rain
+Wicked | Cynthia Erivo | Defying Gravity
+Wicked | Ariana Grande | Popular
+Sister Act | Deloris & The Sisters | I Will Follow Him
+Le Diable s'habille en Prada | KT Tunstall | Suddenly I See
+Shaft | Isaac Hayes | Theme From Shaft
+Butch Cassidy et le Kid | B.J. Thomas | Raindrops Keep Fallin' on My Head
+Jeux interdits | Narciso Yepes | Jeux interdits
+A Star Is Born | Lady Gaga | I'll Never Love Again
 # films français : film
 Amélie Poulain | Yann Tiersen | Comptine d'un autre été | Le Fabuleux Destin d'Amélie Poulain
 Amélie Poulain | Yann Tiersen | La valse d'Amélie | Le Fabuleux Destin d'Amélie Poulain
@@ -98,6 +175,19 @@ Le Professionnel | Ennio Morricone | Chi mai
 Un homme et une femme | Francis Lai | Un homme et une femme
 Les Demoiselles de Rochefort | Anne Germain | Chanson des jumelles @d429906392
 La Cité de la peur | Philippe Chany | La Carioca @d684971692
+Le Mépris | Georges Delerue | Camille
+Diabolo menthe | Yves Simon | Diabolo menthe
+La Soupe aux choux | Raymond Lefèvre | La soupe aux choux
+Les Bronzés | Serge Gainsbourg | Sea, Sex and Sun
+37°2 le matin | Gabriel Yared | C'est le vent, Betty | 37,2 le matin
+La Famille Bélier | Louane | Je vole
+Un indien dans la ville | Tonton David | Chacun sa route
+Emmanuelle | Pierre Bachelet | Emmanuelle
+Love Story | Francis Lai | Love Story
+Brice de Nice | Jean Dujardin | Le casse de Brice
+Les Parapluies de Cherbourg | Danielle Licari | Je ne pourrai jamais vivre sans toi
+Peau d'âne | Michel Legrand | Recette pour un cake d'amour
+La Folie des grandeurs | Michel Polnareff | La folie des grandeurs
 # séries : serie
 Game of Thrones | Ramin Djawadi | Main Title | GOT ; Le Trône de fer
 Stranger Things | Kyle Dixon | Stranger Things
@@ -139,6 +229,39 @@ Sherlock | David Arnold | The Game Is On
 Black Mirror | Irma Thomas | Anyone Who Knows What Love Is
 Euphoria | Labrinth | Still Don't Know My Name
 Hélène et les Garçons | Hélène | Pour l'amour d'un garçon @d16558913
+Les Soprano | Alabama 3 | Woke Up This Morning | The Sopranos
+True Detective | The Handsome Family | Far From Any Road
+How I Met Your Mother | The Solids | Hey Beautiful | HIMYM
+The Big Bang Theory | Barenaked Ladies | Big Bang Theory Theme | Big Bang Theory
+Scrubs | Lazlo Bane | Superman
+Smallville | Remy Zero | Save Me
+Les Frères Scott | Gavin DeGraw | I Don't Want to Be | One Tree Hill
+Newport Beach | Phantom Planet | California | The O.C.
+Dawson | Paula Cole | I Don't Want to Wait
+Buffy contre les vampires | Nerf Herder | Buffy the Vampire Slayer | Buffy
+Charmed | Love Spit Love | How Soon Is Now?
+Grey's Anatomy | Psapp | Cosy in the Rocket
+Weeds | Malvina Reynolds | Little Boxes
+Orange Is the New Black | Regina Spektor | You've Got Time
+Suits | Ima Robot | Greenback Boogie
+Sons of Anarchy | Curtis Stigers | This Life
+Prison Break | Faf La Rage | Pas le temps
+House of Cards | Jeff Beal | House of Cards Main Title Theme
+Twin Peaks | Angelo Badalamenti | Twin Peaks Theme
+Mad Men | RJD2 | A Beautiful Mine
+Downton Abbey | John Lunn | Downton Abbey - The Suite
+The Mandalorian | Ludwig Göransson | The Mandalorian
+The Witcher | Joey Batey | Toss A Coin To Your Witcher
+Dark | Apparat | Goodbye
+Glee | Glee Cast | Don't Stop Believin'
+Hannah Montana | Hannah Montana | The Best of Both Worlds
+Violetta | Martina Stoessel | En Mi Mundo
+Les Années coup de cœur | Joe Cocker | With a Little Help from My Friends | The Wonder Years
+Deux flics à Miami | Jan Hammer | Crockett's Theme | Miami Vice
+Hawaï police d'État | The Ventures | Hawaii Five-O | Hawaii 5-0
+Severance | Theodore Shapiro | Main Titles
+The Office | The Scrantones | The Office
+Bref | Kyan Khojandi | Bref
 # dessins animés : dessin
 Le Roi lion | Carmen Twillie | Circle of Life | The Lion King
 Le Roi lion | Elton John | Can You Feel the Love Tonight | The Lion King
@@ -184,3 +307,25 @@ Totally Spies! | Générique | Totally Spies! | Totally Spies @d2466631185
 Code Lyoko | Justine Sainte | Un monde sans danger @d617551662
 La Panthère rose | Henry Mancini | The Pink Panther Theme | The Pink Panther
 Arcane | Imagine Dragons | Enemy
+Anastasia | Liz Callaway | Once Upon A December
+Anastasia | Aaliyah | Journey to the Past
+Le Prince d'Égypte | Ofra Haza | Deliver Us
+Madagascar | Sacha Baron Cohen | I Like To Move It
+Cars | Rascal Flatts | Life Is a Highway
+Pinocchio | Cliff Edwards | When You Wish Upon a Star
+Robin des Bois | Roger Miller | Whistle-Stop
+Oliver et Compagnie | Billy Joel | Why Should I Worry?
+La Princesse et la Grenouille | Keith David | Friends on the Other Side
+Frère des ours | Phil Collins | On My Way
+Lilo et Stitch | Mark Keali'i Ho'omalu | Hawaiian Roller Coaster Ride
+Ratatouille | Camille | Le Festin
+Zootopie | Shakira | Try Everything | Zootopia
+Les Trolls | Justin Timberlake | CAN'T STOP THE FEELING! | Trolls
+Kirikou et la Sorcière | Youssou N'Dour | Kirikou | Kirikou
+Les Triplettes de Belleville | -M- | Belleville rendez-vous
+South Park | Primus | South Park Theme
+Rick et Morty | Ryan Elder | Rick and Morty Theme Song | Rick and Morty
+Dragons | John Powell | Romantic Flight | How to Train Your Dragon
+Dragons | John Powell | Test Drive | How to Train Your Dragon
+Cendrillon | Ilene Woods | A Dream Is a Wish Your Heart Makes
+Spider-Man : New Generation | Post Malone | Sunflower | Spider-Verse

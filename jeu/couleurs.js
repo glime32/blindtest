@@ -28,11 +28,10 @@ const ecrire = c => "#" + c.map(x => x.toString(16).padStart(2, "0")).join("");
 
 function choisir(px) {
   const T = 24, bacs = Array.from({ length: T }, () => ({ poids: 0, n: 0, lab: [0, 0, 0] }));
-  let n = 0, clair = 0;
+  let n = 0;
   for (let i = 0; i < px.length; i += 4) {
     const lab = versLab(px[i], px[i + 1], px[i + 2]), c = Math.hypot(lab[1], lab[2]);
     n++;
-    clair += lab[0];
     if (c < 0.05 || lab[0] < 0.2) continue;
     const b = bacs[Math.floor((Math.atan2(lab[2], lab[1]) / Math.PI / 2 + 1) * T) % T], peau = lab[2] > 0 && lab[1] > 0 && c < 0.13 && lab[2] < lab[1] * 4, p = (0.2 + c * 5) * (peau ? 0.45 : 1);
     b.n++;
@@ -47,7 +46,8 @@ function choisir(px) {
   const un = ordre[0];
 
   let fond;
-  if (un === undefined || part(un) < 0.05) fond = [clair / n > 0.35 ? 0.9 : 0.82, 0, 0.004]; // pochette en noir et blanc
+  const vive = un === undefined ? 0 : Math.hypot(...teinte(un).slice(1));
+  if (un === undefined || part(un) < (vive > 0.1 ? 0.012 : 0.05)) fond = [0.92, 0, 0.004]; // pochette en noir et blanc
   else {
     fond = teinte(un);
     const c = Math.hypot(fond[1], fond[2]), vif = Math.min(0.2, Math.max(0.125, c * 1.3)) / c;
