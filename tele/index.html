@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Blind Test</title>
+<link rel="stylesheet" href="tele.css">
+<body data-ecran="ouverture">
+
+<div id="inonde"></div>
+
+<section id="ouverture"><h1>Blind Test</h1><p id="ouverture-texte">Ouverture de la salle</p></section>
+
+<section id="salon">
+  <aside>
+    <div id="qr"></div>
+    <p class="code" id="code"></p>
+    <p class="adresse">Scanne avec ton tel, en Wi-Fi ou en 4G.<br>Sans appareil photo : <b id="adresse"></b></p>
+  </aside>
+  <div class="droite">
+    <header><h1>Blind Test</h1><p id="combien"></p></header>
+    <ul id="places"></ul>
+    <h2>Thèmes</h2>
+    <div id="themes" class="choix"></div>
+    <div class="reglages">
+      <div><h2>Jeu</h2><div id="modes" class="choix"></div></div>
+      <div><h2>Morceaux</h2><div id="manches" class="choix"></div></div>
+      <div><h2>Secondes</h2><div id="durees" class="choix"></div></div>
+    </div>
+    <footer>
+      <button id="lancer" class="grand" data-f>Lancer la partie</button>
+      <p id="salon-aide"></p>
+      <button id="wifi" class="discret" data-f>QR Wi-Fi</button>
+    </footer>
+  </div>
+</section>
+
+<section id="jeu">
+  <header>
+    <p id="numero"></p><p id="theme"></p>
+    <div class="temps"><i id="barre"></i></div>
+  </header>
+  <div class="platine">
+    <canvas id="ondes" width="900" height="900"></canvas>
+    <div class="disque" id="disque">
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#ff4f2e"/><g fill="none" stroke="#000" stroke-opacity=".17" stroke-width="1.6"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="58"/></g><path d="M100 6a94 94 0 0 1 66 27.5L141 59a58 58 0 0 0-41-17zM100 194a94 94 0 0 1-66-27.5L59 141a58 58 0 0 0 41 17z" fill="#fff" fill-opacity=".16"/><circle cx="100" cy="100" r="46" fill="#000"/></svg>
+    </div>
+    <p id="secondes"></p>
+  </div>
+  <div class="cote">
+    <h2 id="question"></h2>
+    <div id="propositions"></div>
+  </div>
+  <ul id="joueurs"></ul>
+</section>
+
+<section id="compte"><p id="chiffre"></p></section>
+
+<section id="buzz">
+  <div id="buzz-qui"></div>
+  <div><h2 id="buzz-nom"></h2><p id="buzz-texte"></p>
+    <div class="choix" id="verdict"><button data-f data-juge="tout">Bonne réponse</button><button data-f data-juge="non">Raté</button></div></div>
+</section>
+
+<section id="revele">
+  <div class="pochette"><div class="disque-sorti"></div><img id="pochette" alt=""></div>
+  <div class="cote">
+    <p id="rv-sur"></p><h1 id="rv-titre"></h1><p id="rv-artiste"></p>
+    <ul id="trouves"></ul>
+  </div>
+  <p id="rv-suite"></p>
+</section>
+
+<section id="classement"><h1>Le classement</h1><ol id="rangs"></ol></section>
+
+<section id="podium">
+  <canvas id="confettis" width="1920" height="1080"></canvas>
+  <div id="marches"></div>
+  <div class="cote">
+    <ol id="suite"></ol>
+    <ul id="stats"></ul>
+    <div class="choix"><button class="grand" id="rejouer" data-f>Rejouer</button><button id="changer" data-f>Changer les réglages</button></div>
+  </div>
+</section>
+
+<p id="pause">Pause</p>
+<p id="reseau">La salle ne répond plus, reconnexion en cours</p>
+
+<div id="fenetre" hidden><div>
+  <div id="fenetre-corps"></div>
+  <div class="choix" id="fenetre-boutons"></div>
+</div></div>
+
+<script src="$WEBAPIS/webapis/webapis.js"></script>
+<script src="../wifi.local.js"></script>
+<script src="../lib/mqtt.min.js"></script>
+<script src="qrcode.js"></script>
+<script src="../lib/salle.js"></script>
+<script src="../lib/avatars.js"></script>
+<script src="../jeu/texte.js"></script>
+<script src="../jeu/morceaux.js"></script>
+<script src="../jeu/musique.js"></script>
+<script src="../jeu/partie.js"></script>
+<script src="son.js"></script>
+<script src="tele.js"></script>

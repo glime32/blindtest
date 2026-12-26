@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns:tizen="http://tizen.org/ns/widgets" xmlns="http://www.w3.org/ns/widgets" id="https://glime32.github.io/blindtest" version="1.0.0" viewmodes="maximized">
+    <access origin="*" subdomains="true"/>
+    <tizen:application id="BlindTest1.BlindTest" package="BlindTest1" required_version="6.0"/>
+    <author href="https://github.com/glime32">glime32</author>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <feature name="http://tizen.org/feature/web.service"/>
+    <icon src="icon_16b9.png" width="1920" height="1080"/>
+    <icon src="icon.png" width="512" height="512"/>
+    <name>Blind Test</name>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:service id="BlindTest1.BlindTestService" auto-restart="false" on-boot="false">
+        <tizen:content src="service/index.js"/>
+        <tizen:name>BlindTestService</tizen:name>
+        <tizen:description>Va chercher la musique du blind test pendant la partie.</tizen:description>
+    </tizen:service>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>

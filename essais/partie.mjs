@@ -1,0 +1,172 @@
+// Des parties entières sans écran ni réseau, 40 fois plus vite que la vraie : points, buzz, hôte, fuites de réponse.
+import { createRequire } from "node:module";
+import assert from "node:assert/strict";
+const require = createRequire(import.meta.url);
+const creerPartie = require("../jeu/partie.js");
+const morceaux = require("../jeu/morceaux.js");
+const V = 40;
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const attendre = async (f, quoi) => {
+  for (let i = 0; i < 800; i++) { if (f()) return; await pause(5); }
+  throw new Error("jamais arrivé : " + quoi);
+};
+
+function table(charger = async () => ({ son: "son", pochette: "image" })) {
+  const faux = Array.from({ length: 30 }, (_, i) => ({ th: "x", g: "", s: "d", i: 9e9 + i, a: "Artiste " + i, t: "Titre " + i }));
+  const musique = { charger, liste: async () => faux, chercher: async () => [] };
+  let dernier = null;
+  const p = creerPartie({ musique, morceaux, vitesse: V, diffuser: () => { dernier = p.vue(); fuite(dernier); } });
+  const t = { p, get v() { return dernier; } };
+  t.faire = (id, a) => p.demander(id, { s: "secret" + id, ...a });
+  t.entrer = (id, nom) => p.demander(id, { type: "entrer", secret: "secret" + id, nom, avatar: 0 });
+  t.phase = f => attendre(() => dernier.phase === f, f);
+  return t;
+}
+
+// Tant que ce n'est pas révélé, rien dans l'état ne doit distinguer la bonne réponse.
+function fuite(v) {
+  if (!["compte", "ecoute", "buzz", "chargement"].includes(v.phase)) return;
+  assert.equal(v.solution, undefined);
+  assert.equal(v.bonne, undefined);
+  for (const j of v.joueurs) assert.equal(j.choix, undefined);
+}
+const bonne = t => t.p.triche().bonne;
+
+async function qcm() {
+  const t = table();
+  assert.deepEqual(t.entrer("lea111", "  Léa  "), { ok: true, avatar: 0 });
+  assert.equal(t.entrer("tom111", "lea").avatar, 1);
+  t.entrer("ines11", "Inès");
+  assert.deepEqual(t.v.joueurs.map(j => j.nom), ["Léa", "lea 2", "Inès"]);
+  assert.ok(t.p.demander("tom111", { type: "choix", s: "faux", i: 0 }).inconnu);
+  t.faire("tom111", { type: "regler", cle: "manches", v: 30 });
+  assert.equal(t.v.reglages.manches, 15, "un joueur ordinaire ne règle rien");
+  t.faire("lea111", { type: "regler", cle: "manches", v: 10 });
+  t.faire("lea111", { type: "lancer" });
+  const vus = new Set();
+  for (let n = 1; n <= 10; n++) {
+    await attendre(() => t.v.phase === "ecoute" && t.v.manche === n, "manche " + n);
+    assert.equal(t.v.options.length, 4);
+    assert.equal(new Set(t.v.options.map(o => o.join())).size, 4);
+    const b = bonne(t);
+    t.faire("lea111", { type: "choix", i: b });
+    t.faire("lea111", { type: "choix", i: (b + 1) % 4 });
+    await pause(60);
+    if (n % 2) t.faire("tom111", { type: "choix", i: b }); else t.faire("tom111", { type: "choix", i: (b + 1) % 4 });
+    if (n === 3) t.p.signe("ines11", false);
+    if (n !== 3) t.faire("ines11", { type: "choix", i: (b + 2) % 4 });
+    assert.equal(t.v.phase, "revele", "tout le monde a répondu");
+    const [lea, tom, ines] = t.v.joueurs;
+    assert.ok(lea.juste && lea.gain > (tom.gain || 0) && !ines.juste);
+    assert.equal(lea.fois, n >= 5 ? 2 : n >= 3 ? 1.5 : 1);
+    assert.equal(lea.rang, 1);
+    assert.ok(!vus.has(t.v.solution.cle));
+    vus.add(t.v.solution.cle);
+    if (n === 3) t.p.signe("ines11", true);
+    t.faire("lea111", { type: "suivant" });
+    if (n === 5) { assert.equal(t.v.phase, "classement"); t.faire("lea111", { type: "suivant" }); }
+  }
+  await t.phase("podium");
+  assert.equal(t.v.podium.morceaux.length, 10);
+  assert.equal(t.v.podium.stats.length, 3);
+  t.faire("lea111", { type: "lancer" });
+  assert.ok(t.v.joueurs.every(j => j.score === 0) && t.v.joueurs.length === 3);
+  await t.phase("ecoute");
+  t.p.fermer();
+}
+
+async function ecriture() {
+  const t = table();
+  t.entrer("lea111", "Léa"); t.entrer("tom111", "Tom");
+  for (const x of ["pop", "soiree"]) t.faire("lea111", { type: "regler", cle: "theme", v: x });
+  t.faire("lea111", { type: "regler", cle: "mode", v: "texte" });
+  t.faire("lea111", { type: "regler", cle: "duree", v: 30 });
+  t.faire("lea111", { type: "lancer" });
+  await t.phase("ecoute");
+  const { piste } = t.p.triche();
+  assert.deepEqual(t.v.cibles, ["artiste", "titre"]);
+  assert.deepEqual(t.faire("lea111", { type: "texte", v: "n'importe quoi de faux" }).trouve, []);
+  await pause(160);
+  assert.deepEqual(t.faire("lea111", { type: "texte", v: piste.a }).trouve, ["artiste"]);
+  await pause(160);
+  assert.equal(t.v.phase, "ecoute");
+  assert.deepEqual([...t.faire("tom111", { type: "texte", v: piste.a + " " + piste.t }).trouve].sort(), ["artiste", "titre"]);
+  t.faire("lea111", { type: "passer" });
+  assert.equal(t.v.phase, "revele");
+  assert.ok(t.v.joueurs[1].gain > t.v.joueurs[0].gain && t.v.joueurs[0].gain > 100);
+  t.p.fermer();
+}
+
+async function buzzer() {
+  const t = table();
+  t.entrer("lea111", "Léa"); t.entrer("tom111", "Tom"); t.entrer("ines11", "Inès");
+  t.faire("lea111", { type: "regler", cle: "mode", v: "buzzer" });
+  t.faire("lea111", { type: "lancer" });
+  await t.phase("ecoute");
+  await pause(100);
+  const h = Date.now();
+  t.faire("tom111", { type: "buzz", quand: h - 10 });
+  assert.equal(t.v.phase, "buzz");
+  const gele = t.v.reste;
+  await pause(80);
+  t.faire("ines11", { type: "buzz", quand: h - 60 });
+  await attendre(() => t.v.buzz && t.v.buzz.id, "gagnant du buzz");
+  assert.equal(t.v.buzz.id, "ines11", "le premier appui gagne, pas le premier reçu");
+  assert.equal(t.v.reste, gele, "le temps est arrêté");
+  assert.ok(!t.faire("tom111", { type: "solution" }));
+  assert.ok(t.faire("lea111", { type: "solution" }).solution.titre);
+  t.faire("lea111", { type: "juger", v: "non" });
+  assert.equal(t.v.phase, "ecoute");
+  t.faire("lea111", { type: "buzz" });
+  assert.equal(t.v.phase, "ecoute", "l'hôte a vu la réponse, il ne buzze plus");
+  t.faire("tom111", { type: "buzz" });
+  await attendre(() => t.v.buzz && t.v.buzz.id === "tom111", "Tom");
+  t.faire("lea111", { type: "pause" });
+  t.p.commander({ type: "juger", v: "artiste" });
+  assert.equal(t.v.phase, "revele");
+  assert.equal(t.v.joueurs[1].gain, 500);
+  t.p.fermer();
+}
+
+async function pannes() {
+  let n = 0;
+  const t = table(async () => { if (n++ % 2 === 0) throw new Error("panne"); return { son: "s", pochette: "" }; });
+  t.entrer("lea111", "Léa"); t.entrer("tom111", "Tom");
+  t.faire("lea111", { type: "lancer" });
+  await t.phase("ecoute");
+  t.faire("lea111", { type: "pause" });
+  const r = t.v.reste;
+  await pause(120);
+  assert.ok(t.v.pause && t.v.reste === r && t.v.phase === "ecoute");
+  t.faire("lea111", { type: "pause" });
+  await t.phase("revele");
+  t.faire("lea111", { type: "sortir" });
+  assert.equal(t.v.hote, "tom111");
+  t.faire("tom111", { type: "finir" });
+  await t.phase("podium");
+  t.p.fermer();
+  const u = table(async () => { throw new Error("pas de réseau"); });
+  u.entrer("lea111", "Léa");
+  u.faire("lea111", { type: "lancer" });
+  await attendre(() => u.v.phase === "salon" && u.v.erreur, "message d'erreur au salon");
+}
+
+// Tous les morceaux avec TOUT=1, un sur six sinon (long sur un petit processeur).
+function choix() {
+  const pas = process.env.TOUT ? 1 : 6;
+  const t = table();
+  const parTheme = {};
+  for (const p of morceaux.pistes) (parTheme[p.th] ||= []).push(p);
+  for (const l of Object.values(parTheme)) for (let i = Math.floor(Math.random() * pas); i < l.length; i += pas) {
+    const p = l[i];
+    const { options, bonne } = t.p.triche().proposer(p, l);
+    assert.equal(options.length, 4);
+    assert.equal(options[bonne][0], p.o || p.t);
+    if (p.o) assert.equal(options.filter(o => o[0].includes(p.o) || p.o.includes(o[0])).length, 1, p.o + " : " + options.map(o => o[0]).join(", "));
+  }
+}
+
+const essais = { qcm, ecriture, buzzer, pannes, choix };
+const res = await Promise.allSettled(Object.values(essais).map(f => f()));
+res.forEach((r, i) => console.log(Object.keys(essais)[i].padEnd(9), r.status === "fulfilled" ? "ok" : "RATÉ " + r.reason.stack.split("\n").slice(0, 4).join("\n   ")));
+process.exit(res.every(r => r.status === "fulfilled") ? 0 : 1);

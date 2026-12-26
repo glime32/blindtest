@@ -1,0 +1,72 @@
+# Blind Test
+
+Un blind test de soirée pour télé Samsung (Tizen). La télé joue la musique et affiche le jeu, chacun répond depuis son téléphone, en Wi-Fi ou en 4G, sans rien installer.
+
+[English version](README.en.md)
+
+![Le salon : QR code, joueurs, thèmes](docs/salon.webp)
+
+## Comment on joue
+
+1. Ouvre l'appli sur la télé, un QR code et un code à quatre lettres s'affichent.
+2. Chacun scanne, choisit un pseudo et un personnage. Le premier arrivé est l'hôte : il règle la partie depuis son tel, ou avec la télécommande.
+3. La musique part. Trois façons de jouer :
+   - **Quatre choix** : plus tu réponds vite, plus tu marques (de 1000 à 300 points). Trois bonnes réponses de suite donnent ×1,5, cinq donnent ×2.
+   - **Au clavier** : écris l'artiste et le titre, les fautes de frappe passent, le premier a un bonus.
+   - **Buzzer** : le premier qui buzze coupe la musique et répond à voix haute, l'hôte valide.
+
+![Une manche](docs/manche.webp)
+![Un buzz](docs/buzz.webp)
+![Le podium](docs/podium.webp)
+![Les téléphones](docs/tels.webp)
+
+## La musique
+
+Environ 1 260 morceaux en sept thèmes (rap FR, rap US, pop, variété et soirée, années 2000-2010, films et séries, animés), le top français du jour, et un thème libre : l'hôte tape un artiste, un genre ou colle un lien de playlist Deezer.
+
+Les extraits de 30 secondes viennent des API publiques de Deezer, et d'iTunes en secours. Rien n'est enregistré, il n'y a ni compte ni clé.
+
+## Comment ça marche
+
+| Dossier | Rôle |
+| --- | --- |
+| `tele/` | l'écran de la télé et le son (Web Audio) |
+| `index.html`, `tel.js` | la page des téléphones, servie par GitHub Pages |
+| `lib/salle.js` | relie la télé et les téléphones par deux relais MQTT publics |
+| `jeu/` | les règles, la comparaison des réponses, la recherche des extraits |
+| `service/` | un petit serveur Node sur la télé, qui va chercher la musique pendant la partie |
+| `morceaux/` | la liste des morceaux, une ligne chacun |
+
+La télé tient la partie et compte les points. Elle n'envoie jamais la réponse aux téléphones avant la révélation. L'heure des buzz est corrigée du retard de chaque téléphone, pour que la 4G ne soit pas désavantagée.
+
+Le service ne démarre pas avec la télé et s'arrête avec l'appli.
+
+Les relais sont publics : quelqu'un qui devinerait le code de la salle pourrait voir les pseudos et les scores.
+
+## Installer
+
+```bash
+python3 tools/construire.py                      # fait construit/BlindTest.wgt
+aerotizen --tv ADRESSE install construit/BlindTest.wgt
+aerotizen --tv ADRESSE uninstall BlindTest1.BlindTest    # pour l'enlever
+```
+
+Il faut une télé en mode développeur et un outil qui signe et installe le paquet, par exemple AeroTizen ou Tizen Studio.
+
+Le bouton « QR Wi-Fi » montre un QR code de connexion pour les invités. Le nom et le mot de passe se tapent sur la télé et y restent.
+
+## Essais
+
+```bash
+node essais/texte.mjs                 # comparaison des réponses
+node essais/partie.mjs                # parties entières, en accéléré
+python essais/navigateur.py qcm       # une vraie partie dans des navigateurs cachés (Playwright)
+node tools/verifier-morceaux.mjs      # recherche les morceaux après un ajout dans morceaux/
+node tools/verifier-extraits.mjs      # vérifie que chaque extrait répond
+```
+
+Pour une autre adresse que `glime32.github.io/blindtest`, change `PAGE` dans `tele/tele.js`.
+
+## Licence
+
+MIT. Polices Bricolage Grotesque et Figtree (SIL OFL 1.1), [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT), QR Code Generator de Kazuhiko Arase (MIT). La musique et les pochettes appartiennent à leurs auteurs.
