@@ -21,6 +21,8 @@ web = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Mue
 threading.Thread(target=web.serve_forever, daemon=True).start()
 # SANS_SERVICE=1 : le petit service ne répond pas, la page va chercher la musique elle-même (la télé le permet, un navigateur non).
 SEUL = bool(os.environ.get("SANS_SERVICE"))
+# PAGE_TELS=https://glime32.github.io/blindtest/ : les téléphones ouvrent la page en ligne.
+TELS = os.environ.get("PAGE_TELS") or f"http://127.0.0.1:{PORT}/index.html"
 THEMES = [t for t in os.environ.get("THEMES", "").split(",") if t]
 service = subprocess.Popen(["sleep", "300"] if SEUL else ["node", str(RACINE / "service/index.js")], stderr=subprocess.DEVNULL, env={**os.environ, "PORT": str(PORT + 10)})
 soucis = []
@@ -58,7 +60,7 @@ with sync_playwright() as p:
     for i, nom in enumerate(NOMS):
         t = nav.new_context(viewport={"width": 390, "height": 780}, device_scale_factor=2, has_touch=True, is_mobile=True).new_page()
         suivre(t, nom)
-        t.goto(f"http://127.0.0.1:{PORT}/index.html#{code}")
+        t.goto(f"{TELS}#{code}")
         t.fill("#nom", nom)
         t.click(f".tetes button:nth-child({i % 12 + 1})")
         if i == 0: t.wait_for_timeout(200); photo(t, "tel-accueil")

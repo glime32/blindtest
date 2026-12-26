@@ -1,0 +1,96 @@
+// L'essai sur la vraie télé : l'appli y est lancée avec son inspecteur, des téléphones simulés jouent par les vrais relais.
+//   aerotizen --tv ADRESSE inspect BlindTest1.BlindTest --port 9222     (dans un autre terminal)
+//   node essais/tele.mjs [ADRESSE] [PORT]
+// Affiche l'appli et joue du son pendant une minute environ.
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const R = new URL("..", import.meta.url).pathname;
+const [adresse = "", port = 9222] = process.argv.slice(2);
+const pause = ms => new Promise(r => setTimeout(r, ms));
+let rates = 0;
+const dire = (quoi, bon, plus = "") => { if (!bon) rates++; console.log(bon ? "ok  " : "RATÉ", quoi, plus); };
+
+globalThis.mqtt = createRequire(import.meta.url)(R + "lib/mqtt.min.js");
+globalThis.document = { visibilityState: "visible", addEventListener() {}, removeEventListener() {} };
+const Salle = new Function(readFileSync(R + "lib/salle.js", "utf8") + ";return Salle")();
+
+const pages = await fetch(`http://127.0.0.1:${port}/json`).then(r => r.json());
+const ws = new WebSocket(pages.find(p => p.type === "page").webSocketDebuggerUrl);
+await new Promise((ok, non) => { ws.onopen = ok; ws.onerror = non; });
+let n = 0;
+const attentes = new Map(), erreurs = [];
+ws.onmessage = m => {
+  const d = JSON.parse(m.data);
+  if (d.method === "Runtime.exceptionThrown") erreurs.push(d.params.exceptionDetails.exception?.description?.split("\n")[0] || d.params.exceptionDetails.text);
+  if (attentes.has(d.id)) { attentes.get(d.id)(d); attentes.delete(d.id); }
+};
+const appel = (method, params = {}) => new Promise(ok => { attentes.set(++n, ok); ws.send(JSON.stringify({ id: n, method, params })); });
+const lire = async js => { const d = await appel("Runtime.evaluate", { expression: js, awaitPromise: true, returnByValue: true }); if (d.result?.exceptionDetails) throw new Error(js + " : " + d.result.exceptionDetails.exception?.description); return d.result.result.value; };
+const jusqua = async (js, s = 30) => { for (const fin = Date.now() + s * 1000; Date.now() < fin; await pause(80)) if (await lire(js)) return true; throw new Error("jamais arrivé : " + js); };
+await appel("Runtime.enable");
+
+await jusqua("document.body.dataset.ecran === 'salon'");
+console.log("    ", await lire("navigator.userAgent"));
+dire("petit service joignable", await lire("enService"), "(sinon la page va chercher la musique elle-même)");
+const code = await lire("salle.code");
+const tels = await Promise.all(["Essai 1", "Essai 2", "Essai 3", "Essai 4"].map(async (nom, i) => {
+  const t = { id: Salle.uid(), s: Salle.uid(), etat: null };
+  t.lien = Salle.rejoindre({ base: "blindtest-x7k2/", code, id: t.id, surEtat: e => { t.etat = e; } });
+  t.faire = a => t.lien.demander({ ...a, s: t.s, quand: t.lien.heure() });
+  await t.faire({ type: "entrer", secret: t.s, nom, avatar: i });
+  return t;
+}));
+dire("quatre téléphones entrés", (await lire("v.joueurs.length")) === 4, "salle " + code);
+const d = performance.now(); await tels[3].faire({ type: "heure" });
+console.log("     aller-retour par le relais :", Math.round(performance.now() - d), "ms");
+
+const chef = tels[0];
+for (const mode of ["qcm", "texte", "buzzer"]) {
+  await chef.faire({ type: "regler", cle: "mode", v: mode });
+  await chef.faire({ type: "regler", cle: "duree", v: 15 });
+  await chef.faire({ type: "regler", cle: "manches", v: 10 });
+  await chef.faire({ type: "lancer" });
+  await jusqua("v.phase === 'ecoute'", 40);
+  await pause(1500);
+  const son = await lire("({ etat: Son.ctx.state, joue: Son.joue(), force: Math.max(...Son.spectre()), hz: Son.ctx.sampleRate })");
+  dire(mode + " : la musique sort", son.etat === "running" && son.joue && son.force > 40, JSON.stringify(son));
+  if (mode === "qcm") {
+    const ips = await lire("new Promise(ok => { let k = 0; const d = performance.now(); (function f() { k++; performance.now() - d < 2000 ? requestAnimationFrame(f) : ok(Math.round(k / 2)); })(); })");
+    dire("images par seconde", ips >= 50, ips);
+  }
+  const b = await lire("({ i: partie.triche().bonne, p: partie.triche().piste })");
+  if (mode === "qcm") await Promise.all(tels.map((t, i) => t.faire({ type: "choix", i: i < 2 ? b.i : (b.i + 1) % 4 })));
+  if (mode === "texte") for (const t of tels) await t.faire({ type: "texte", v: b.p.o || b.p.a + " " + b.p.t });
+  if (mode === "buzzer") {
+    await tels[2].faire({ type: "buzz" });
+    await jusqua("v.phase === 'buzz' && v.buzz.id", 5);
+    dire("le buzz coupe la musique", !(await lire("Son.joue()")));
+    await chef.faire({ type: "juger", v: "non" });
+    dire("raté : elle repart", await lire("Son.joue()"));
+    await tels[1].faire({ type: "buzz" });
+    await jusqua("v.phase === 'buzz' && v.buzz.id", 5);
+    await chef.faire({ type: "juger", v: "tout" });
+  }
+  await jusqua("v.phase === 'revele'", 20);
+  const g = await lire("v.joueurs.map(j => j.gain)");
+  dire(mode + " : points", mode === "qcm" ? g[0] > 300 && g[1] > 300 && !g[2] && !g[3] : mode === "texte" ? g.every(x => x > 300) : g[1] === 1000 && !g[2], g.join(" "));
+  await pause(2000);
+  const avant = await lire("performance.now()");
+  await chef.faire({ type: "suivant" });
+  await jusqua("v.phase === 'ecoute' && v.manche === 2", 20);
+  console.log("     morceau suivant prêt sans attente :", Math.round(await lire("performance.now()") - avant), "ms, dont 1900 d'annonce");
+  await chef.faire({ type: "finir" });
+  await jusqua("v.phase === 'podium'");
+  await pause(1500);
+}
+dire("aucune erreur dans la page", !erreurs.length, erreurs.join(" ; "));
+if (erreurs.length || rates) console.log("     vérifie avant de quitter");
+await lire("quitter()");
+await pause(2500);
+dire("les téléphones savent que la salle est fermée", tels.every(t => t.etat === null));
+if (adresse) for (const a of ["BlindTest1.BlindTest", "BlindTest1.BlindTestService"]) {
+  const r = await fetch(`http://${adresse}:8001/api/v2/applications/${a}`).then(x => x.json(), () => ({}));
+  dire(a + " arrêté", r.running === false || r.code === 404, JSON.stringify(r).slice(0, 120));
+}
+console.log(rates ? rates + " raté(s)" : "tout passe");
+process.exit(rates ? 1 : 0);
