@@ -6,7 +6,7 @@ const { normaliser, comparer, meilleur } = Texte;
 const MODES = ["qcm", "buzzer", "texte", "voix"];
 const MANCHES = [10, 15, 20, 30];
 const DUREES = [1, 5, 10, 15, 20, 30];
-const APRES = 10000; // après 1, 5 ou 10 secondes de musique, le temps qui reste pour répondre
+const APRES = 10000; // après 1, 5 ou 10 secondes de musique, le temps qui reste pour répondre ; pas au buzzer, l'hôte a la pause
 const AVATARS = 12;
 const REPONDRE = 10000; // le temps de parler après un buzz
 const REPONSE = 18000; // la réponse à l'écran ; la moitié une fois que l'hôte a tranché un buzz
@@ -97,7 +97,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   const themes = morceaux.themes.concat(TOP);
   const themeDe = id => themes.find(t => t.id === id) || reglages.libres.find(t => t.id === id);
   const manche = () => manches[n];
-  const apres = () => reglages.duree < 15 ? APRES : 0;
+  const apres = () => reglages.duree < 15 && reglages.mode !== "buzzer" ? APRES : 0;
   const duree = () => reglages.duree * 1000 + apres();
   const enJeu = () => [...joueurs.values()];
   const actifs = () => enJeu().filter(j => j.ici);

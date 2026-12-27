@@ -116,7 +116,7 @@ with sync_playwright() as p:
                 if n == 1:
                     tele.wait_for_timeout(1500); photo(tele, "ecoute")
                     for i in (0, 1): photo(tels[i], f"tel-ecoute-{i}")
-                    if DUREE < 10:
+                    if DUREE < 10 and MODE != "buzzer":
                         tele.wait_for_function("document.querySelector('.silence')", timeout=9000)
                         dire("musique finie :", not tele.evaluate("Son.joue()"), "reste", tele.inner_text("#secondes")); tele.wait_for_timeout(400); photo(tele, "silence")
                     else: dire("son joué, énergie :", tele.evaluate("Math.max(...Son.spectre())"))

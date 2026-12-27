@@ -242,6 +242,22 @@ async function court() {
   await t.phase("revele");
   assert.ok(Math.abs(Date.now() - d - 917) < 80, "onze secondes en tout : " + (Date.now() - d));
   t.p.fermer();
+  const b = table(undefined, 12);
+  b.entrer("lea111", "Léa");
+  b.faire("lea111", { type: "regler", cle: "duree", v: 5 });
+  b.faire("lea111", { type: "regler", cle: "mode", v: "buzzer" });
+  b.faire("lea111", { type: "lancer" });
+  await b.phase("ecoute");
+  assert.deepEqual([b.v.duree, b.v.apres], [5000, 0], "au buzzer, rien après la musique");
+  await pause(100);
+  b.faire("lea111", { type: "pause" });
+  await pause(500);
+  assert.equal(b.v.phase, "ecoute", "la pause laisse le temps de réfléchir");
+  b.faire("lea111", { type: "pause" });
+  const e = Date.now();
+  await b.phase("revele");
+  assert.ok(Date.now() - e < 400, "la réponse tombe à la fin de la musique : " + (Date.now() - e));
+  b.p.fermer();
 }
 
 // Tous les morceaux avec TOUT=1, un sur six sinon (long sur un petit processeur).
