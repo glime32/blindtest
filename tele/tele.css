@@ -133,12 +133,7 @@ section { position: absolute; inset: 0; contain: strict; opacity: 0; visibility:
 
 #compte { transition: none; }
 [data-ecran=compte] #compte { transition: opacity .15s .3s; }
-/* de l'annonce à l'écoute : le panneau remonte dans les cintres, le décor avance et prend sa place */
-.arrive #compte { opacity: 1; visibility: visible; animation: remonter .55s cubic-bezier(.6, 0, .8, .4) both; }
-.arrive #jeu, .arrive #scene { transform-origin: 50% 100%; animation: avancer .55s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes remonter { to { transform: translateY(-1080px); } }
-@keyframes avancer { from { transform: scale(.86); opacity: 0; } }
-#compte { display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 72px; will-change: transform; }
+#compte { display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 72px; }
 #compte-theme { font: 800 150px/1 Titre, sans-serif; letter-spacing: -.03em; margin-bottom: 20px; }
 #compte-theme.long { font-size: 100px; }
 #compte-dire { font: 700 64px/1 Titre, sans-serif; margin-bottom: 30px; }
@@ -150,7 +145,9 @@ section { position: absolute; inset: 0; contain: strict; opacity: 0; visibility:
 #pancarte p { position: absolute; left: 0; right: 0; bottom: 0; height: 340px; border-radius: 40px; background: var(--v); color: #000; font: 800 180px/340px Titre, sans-serif; letter-spacing: -.03em; text-align: center; }
 #pancarte-theme { position: absolute; left: -440px; right: -440px; top: 600px; font: 800 120px/1.05 Titre, sans-serif; letter-spacing: -.03em; text-align: center; white-space: nowrap; }
 #pancarte.long p { font-size: 112px; }
-[data-ecran=compte] #pancarte { animation: balancer 1.8s both; }
+/* le panneau remonte dans les cintres avant la musique : au départ du son, la télé a trop à faire */
+[data-ecran=compte] #pancarte { animation: balancer 1.45s both, remonter .4s 1.5s cubic-bezier(.6, 0, .8, .4) forwards; }
+@keyframes remonter { to { transform: translateY(-800px); } }
 @keyframes balancer { 0% { transform: translateY(-600px); } 24% { transform: translateY(20px) rotate(5deg); } 42% { transform: rotate(-4deg); } 60% { transform: rotate(2.4deg); } 78% { transform: rotate(-1.2deg); } 100% { transform: none; } }
 #chiffre.bat { animation: bat .9s cubic-bezier(.2, 1.3, .4, 1); }
 @keyframes bat { from { transform: scale(.5); opacity: 0; } 30% { opacity: 1; } }

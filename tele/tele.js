@@ -45,7 +45,12 @@ const prete = lire("https://api.deezer.com/infos", 5000).then(() => true, () => 
 async function tirer(url) {
   await prete;
   if (enService) return parService(url);
-  try { const b = await lire(url); rates = 0; return b; } catch (e) {
+  try {
+    const d = performance.now(), b = await lire(url);
+    if (!url.startsWith("https://api.")) noter(`extrait tiré en ${Math.round(performance.now() - d)} ms, ${b.byteLength >> 10} Ko`);
+    rates = 0;
+    return b;
+  } catch (e) {
     if (++rates < 3 || !(await ouvrirService())) throw e;
     return parService(url);
   }
@@ -72,7 +77,8 @@ const musique = creerMusique({
   async preparer(octets, pochette) {
     // Décoder prend une seconde sur un petit processeur : jamais pendant un passage d'écran.
     while (v && v.phase !== "chargement" && performance.now() - passe < 900) await new Promise(ok => setTimeout(ok, 150));
-    const [son, i] = await Promise.all([Son.preparer(octets), image(pochette)]);
+    const d = performance.now(), [son, i] = await Promise.all([Son.preparer(octets), image(pochette)]);
+    noter(`extrait décodé en ${Math.round(performance.now() - d)} ms`);
     son.pochette = i;
     son.couleurs = couleurs(i);
     return son;
@@ -81,8 +87,24 @@ const musique = creerMusique({
 
 // Le journal de la partie : en mémoire pendant le jeu, écrit dans la télé une fois la réponse affichée.
 const journal = garde.lire("bt-journal") || [];
-const noter = texte => { journal.push(new Date().toISOString().slice(5, 23) + " " + texte); };
-const ranger = () => { journal.splice(0, Math.max(0, journal.length - 1500)); garde.ecrire("bt-journal", journal); };
+let noter = texte => { journal.push(new Date().toISOString().slice(5, 23) + " " + texte); };
+let ranger = () => { journal.splice(0, Math.max(0, journal.length - 1500)); garde.ecrire("bt-journal", journal); };
+// Un blocage ne coûte rien à relever ; les images, elles, ne sont comptées qu'à l'arrivée de chaque écran.
+try {
+  new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.duration > 100) noter(`BLOCAGE ${Math.round(e.duration)} ms, ${v ? v.phase : "ouverture"} + ${Math.round(e.startTime - passe)} ms`); }).observe({ entryTypes: ["longtask"] });
+} catch {}
+function chronometrer(phase) {
+  const d = passe;
+  let n = 0, pire = 0, hier = d;
+  requestAnimationFrame(function image(t) {
+    pire = Math.max(pire, t - hier);
+    hier = t;
+    n++;
+    if (t - d < 1500 && passe === d) return requestAnimationFrame(image);
+    noter(`perf ${phase} ${Math.round(n * 1000 / (t - d))} images/s, pire ${Math.round(pire)} ms${performance.memory ? ", " + (performance.memory.usedJSHeapSize / 1e6).toFixed(1) + " Mo" : ""}`);
+  });
+}
+noter("version " + document.querySelector("meta[name=version]").content + " " + navigator.userAgent);
 addEventListener("error", e => noter("ERREUR " + e.message + " " + e.lineno));
 addEventListener("unhandledrejection", e => noter("ERREUR " + (e.reason && e.reason.message)));
 
@@ -110,7 +132,7 @@ const salle = Salle.ouvrir({
   code: vieux && Date.now() - vieux.t < 6 * 3600e3 ? vieux.code : "",
   surDemande: (id, a) => partie.demander(id, a),
   surSigne: (id, la) => partie.signe(id, la),
-  surLien: ok => { document.body.classList.toggle("sans-reseau", !ok && !!v); if (ok && !v) chaude.then(diffuser); },
+  surLien: ok => { noter(ok ? "liaison ouverte" : "LIAISON COUPÉE"); document.body.classList.toggle("sans-reseau", !ok && !!v); if (ok && !v) chaude.then(diffuser); },
 });
 garde.ecrire("bt-code", { code: salle.code, t: Date.now() });
 partie.dejaVus(garde.lire("bt-vus") || []);
@@ -527,10 +549,10 @@ function afficher(e) {
   if (change) {
     passe = performance.now();
     noter(`${v.phase} ${v.manche}/${v.total}${v.solution ? " " + v.solution.artiste + " / " + v.solution.titre : ""}`);
+    chronometrer(v.phase);
     for (const m of minuteurs) clearTimeout(m);
     minuteurs.clear();
     document.body.dataset.ecran = v.phase;
-    document.body.classList.toggle("arrive", !!avant && avant.phase === "compte" && v.phase === "ecoute");
     navigue = false;
   }
   document.body.classList.toggle("en-pause", v.pause);
@@ -551,7 +573,7 @@ function afficher(e) {
   }
   if (v.phase === "buzz") { buzz(); if (change) rebours(); }
   if (change) {
-    if (["revele", "podium", "salon"].includes(v.phase)) plusTard(1500, ranger);
+    if (["revele", "podium", "salon"].includes(v.phase)) plusTard(4000, ranger);
     if (v.phase === "chargement") $("ouverture-texte").textContent = v.manche > 1 ? "Le prochain morceau arrive" : "On choisit les morceaux";
     if (v.phase === "compte") { compte(); plusTard(450, () => { manche(); personnages(); preparerDanse(); }); }
     if (v.phase === "revele") {
@@ -622,6 +644,7 @@ let parti = false;
 function quitter() {
   if (parti) return;
   parti = true;
+  ranger();
   Son.couper(0.05);
   partie.fermer();
   salle.fermer();

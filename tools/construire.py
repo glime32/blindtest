@@ -3,7 +3,7 @@
 
 Le QR Wi-Fi vient de ~/.config/tele-soiree/wifi.json ({"nom": …, "mdp": …}) s'il existe, jamais du dépôt.
 """
-import json, re, zipfile
+import json, re, subprocess, zipfile
 from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent
@@ -11,6 +11,8 @@ sortie = R / "construit"
 sortie.mkdir(exist_ok=True)
 page = (R / "tele/index.html").read_text("utf8")
 page = re.sub(r'(src|href)="(?!\.\./|\$)([\w.]+\.(?:js|css))"', r'\1="tele/\2"', page).replace('="../', '="')
+version = subprocess.run(["git", "-C", R, "describe", "--always", "--dirty"], capture_output=True, text=True).stdout.strip() or "sans dépôt"
+page = page.replace('content="essai"', f'content="{version}"')
 fichiers = ["config.xml", "icon.png", "icon_16b9.png", "service/index.js", "lib/salle.js", "lib/avatars.js",
             *(str(f.relative_to(R)) for d in ("tele", "jeu", "polices") for f in sorted((R / d).iterdir()) if f.name != "index.html")]
 f = Path.home() / ".config/tele-soiree/wifi.json"

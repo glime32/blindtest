@@ -71,6 +71,7 @@ with sync_playwright() as p:
     print(f"salon affiché en {time.time() - d:.1f} s")
     page.evaluate("(() => { window.durees = []; const f = Son.preparer; Son.preparer = async o => { const d = performance.now(); const b = await f(o); durees.push(Math.round(performance.now() - d)); return b; }; })()")
     page.evaluate("n => { window.NOMBRE = n; }", NOMBRE)
+    if os.environ.get("SANS_JOURNAL"): page.evaluate("chronometrer = noter = ranger = () => {}")
     for i in range(NOMBRE): page.evaluate(f"i => {{ partie.demander({JOUEUR}, {{ type: 'entrer', secret: 'secret0', nom: 'Joueur ' + i, avatar: i }}); }}", i)
     page.wait_for_timeout(1500)
     d = time.time()
@@ -89,7 +90,9 @@ with sync_playwright() as p:
         elif m == 5: page.evaluate(f"(() => {{ for (let i = 0; i < NOMBRE; i++) partie.demander({JOUEUR}, {{ type: 'choix', s: 'secret0', i: i % 3 ? partie.triche().bonne : (partie.triche().bonne + 1) % 4 }}); partie.commander({{ type: 'suivant' }}); }})()")
         else: faire({"type": "suivant"})
         phase("revele")
-        if m < 5: faire({"type": "suivant"})
+        # du panneau de la manche à l'écoute : le panneau dure 1,9 s
+        if m == 4: mesurer("panneau vers la manche", 2800, "partie.commander({ type: 'suivant' })", (1850, 2600))
+        elif m < 5: faire({"type": "suivant"})
     mesurer("classement", 3200, "partie.commander({ type: 'suivant' })", (600, 2900))
     mesurer("podium et confettis", 4500, "partie.commander({ type: 'finir' })", (150, 4200))
     faire({"type": "salon"}); faire({"type": "regler", "cle": "mode", "v": "buzzer"}); faire({"type": "lancer"}); phase("ecoute"); page.wait_for_timeout(1800)
