@@ -45,6 +45,8 @@ section { position: absolute; inset: 0; contain: strict; opacity: 0; visibility:
 .droite header p { font-size: 36px; color: var(--gris); }
 #places { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 20px; margin: 28px 0 22px; }
 #places li { height: 142px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#places li { border-radius: 16px; outline: 5px solid transparent; }
+#places li:focus { outline-color: #fff; }
 #places .tete { width: 98px; height: 98px; }
 #places .libre { width: 86px; height: 86px; margin: 6px; border-radius: 50%; border: 4px dashed #333; }
 #places .nom { font-size: 28px; font-weight: 700; max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -525,6 +525,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
       case "juger": return juger(a.v);
       case "finir": return jouees.length && !["salon", "podium"].includes(phase) ? terminer() : salon();
       case "salon": return salon();
+      case "hote": if (joueurs.has(a.id)) { hote = a.id; diffuser(); } return;
       case "exclure": return a.id !== hote ? sortir(a.id) : undefined;
       case "retirer": return retirer(a.id);
       case "ajouter": return ajouterLibre(a);

@@ -77,6 +77,14 @@ with sync_playwright() as p:
     try:
         if MODE == "salon":
             h = tels[0]
+            tele.evaluate("viser()")
+            for _ in range(9):
+                if tele.evaluate("!!document.activeElement.closest('#places li')"): break
+                tele.keyboard.press("ArrowUp")
+            tele.keyboard.press("ArrowRight"); tele.wait_for_timeout(200); photo(tele, "hote-vise")
+            dire("télécommande :", tele.inner_text("#salon-aide")); vise = tele.evaluate("document.activeElement.dataset.id")
+            tele.keyboard.press("Enter"); attends(tels[1], "id => v.hote === id", vise); dire("hôte changé :", tele.inner_text("#salon-aide"))
+            tele.evaluate("partie.commander({ type: 'hote', id: v.joueurs[0].id })"); attends(h, "() => v.hote === moi.id")
             photo(h, "tel-perso-replie"); assert not h.is_visible("#q"); h.click("summary")
             h.fill("#q", "Orelsan"); h.click("[data-a=chercher]")
             h.wait_for_selector(".resultats button", timeout=15000)

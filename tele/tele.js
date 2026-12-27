@@ -179,11 +179,20 @@ const AIDES = {
 };
 
 let deroule = false;
+// À la télécommande, OK sur un joueur en fait l'hôte.
+function nouveau(id) {
+  const li = elem("li", '<div class="tete"></div><span class="nom"></span>', "neuf");
+  li.dataset.f = "";
+  li.tabIndex = -1;
+  li.onclick = () => { Son.effet.choix(); partie.commander({ type: "hote", id }); };
+  li.onfocus = li.onblur = () => setTimeout(() => { if (v.phase === "salon") salon(); });
+  return li;
+}
 function salon() {
   const r = v.reglages, ici = v.joueurs;
   $("combien").textContent = ici.length ? `${ici.length} joueur${ici.length > 1 ? "s" : ""}` : "On attend les joueurs";
   const places = ici.concat(Array.from({ length: 12 - ici.length }, (_, i) => ({ id: "libre" + i, libre: true })));
-  liste($("places"), places, x => x.libre ? elem("li", '<div class="libre"></div>') : elem("li", '<div class="tete"></div><span class="nom"></span>', "neuf"), (li, x) => {
+  liste($("places"), places, x => x.libre ? elem("li", '<div class="libre"></div>') : nouveau(x.id), (li, x) => {
     if (x.libre) return;
     if (li.avatar !== x.avatar) { li.avatar = x.avatar; li.firstChild.innerHTML = tetes[x.avatar] || Avatars.dessin(x.avatar); }
     li.lastChild.textContent = x.nom;
@@ -202,7 +211,8 @@ function salon() {
   $("lancer").disabled = (!ici.length && r.mode !== "voix") || !r.themes.length;
   if (eteint && !$("lancer").disabled && !navigue && !fenetre.ouverte) viser();
   $("salon-aide").classList.toggle("erreur", !!v.erreur);
-  $("salon-aide").textContent = v.erreur || (!r.themes.length ? "Choisis un thème." : AIDES[r.mode] + (v.apres ? ` ${r.duree} s de musique, puis ${v.apres / 1000} s pour répondre.` : ""));
+  const vise = joueur((document.activeElement.closest("#places li") || { dataset: {} }).dataset.id);
+  $("salon-aide").textContent = v.erreur || (vise ? vise.id === v.hote ? `${vise.nom} est l'hôte.` : `OK : ${vise.nom} devient l'hôte.` : !r.themes.length ? "Choisis un thème." : AIDES[r.mode] + (v.apres ? ` ${r.duree} s de musique, puis ${v.apres / 1000} s pour répondre.` : ""));
 }
 
 const DIRE = { chanson: "Artiste et titre", titre: "Titre", film: "Film", serie: "Série", dessin: "Dessin animé", anime: "Anime", jeu: "Jeu vidéo" };
@@ -647,6 +657,7 @@ document.addEventListener("keydown", e => {
     if (enCours) return k === 39 ? partie.commander({ type: "suivant" }) : undefined;
     return bouger(...FLECHES[k]);
   }
+  if (k === 13 && document.activeElement.closest("#places li")) return document.activeElement.click();
   if (k === 13 && enCours || k === 10252 || k === 415 || k === 19) {
     if (v && ["salon", "podium"].includes(v.phase) && !fenetre.ouverte) return partie.commander({ type: "lancer" });
     if (enCours) partie.commander({ type: "pause" });

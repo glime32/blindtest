@@ -42,6 +42,13 @@ async function qcm() {
   assert.ok(t.p.demander("tom111", { type: "choix", s: "faux", i: 0 }).inconnu);
   t.faire("tom111", { type: "regler", cle: "manches", v: 30 });
   assert.equal(t.v.reglages.manches, 15, "un joueur ordinaire ne règle rien");
+  t.faire("tom111", { type: "hote", id: "tom111" });
+  assert.equal(t.v.hote, "lea111", "un joueur ordinaire ne se nomme pas hôte");
+  t.p.commander({ type: "hote", id: "personne" });
+  assert.equal(t.v.hote, "lea111");
+  t.p.commander({ type: "hote", id: "ines11" });
+  assert.equal(t.v.hote, "ines11", "la télécommande choisit l'hôte");
+  t.p.commander({ type: "hote", id: "lea111" });
   t.faire("lea111", { type: "regler", cle: "manches", v: 10 });
   t.faire("lea111", { type: "lancer" });
   const vus = new Set();
