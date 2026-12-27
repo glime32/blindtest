@@ -57,6 +57,7 @@ document.addEventListener("visibilitychange", rester);
 let presente = 0;
 function surEtat(e) {
   v = e;
+  recu = performance.now();
   if (!entre) return;
   // La télé a été relancée : elle ne nous connaît plus, on se présente de nouveau.
   if (v && !mien() && Date.now() - presente > 4000) { presente = Date.now(); presenter(); }
@@ -109,13 +110,20 @@ function salon() {
 
 const haut = j => `<div class="haut">${tete(j.avatar)}<b>${esc(j.nom)}</b><span>${v.reglages.mode === "voix" ? "" : nombre(j.score)}</span></div>`;
 const commandes = () => !hote() ? "" : `<div class="commandes"><button data-a="pause">${v.pause ? "Reprendre" : "Pause"}</button><button data-a="suivant">Suivant</button><button data-a="finir">${ui.finir ? "Sûr ?" : "Arrêter"}</button></div>`;
-const ensuite = () => v.dernier || v.suite ? `<p class="ensuite">${v.dernier ? "Dernier morceau" : "Ensuite : " + esc(v.suite)}</p>` : "";
+const ensuite = () => v.dernier || v.suite ? `<p class="ensuite">${v.dernier ? "Dernier morceau" : "Prochain : " + esc(v.suite)}</p>` : "";
 const NOMS = { artiste: "Artiste", titre: "Titre", oeuvre: "Réponse" };
 const DIRE = { chanson: "Artiste et titre", titre: "Titre", film: "Film", serie: "Série", dessin: "Dessin animé", anime: "Anime", jeu: "Jeu vidéo" };
+// Les secondes qui restent, réglées sur la télé, mises à jour sans rien redessiner d'autre.
+let recu = 0;
+const restant = () => v.gele ? v.reste : Math.max(0, v.reste - (v.h - v.date) - (performance.now() - recu));
+const chrono = () => { const e = app.querySelector(".chrono"); if (e && v) { const s = String(Math.ceil(restant() / 1000)); if (e.textContent !== s) e.textContent = s; } };
+setInterval(chrono, 200);
+const bientot = () => v.attend ? "" : `<p class="bientot">${v.dernier ? "Podium dans" : "Prochain son dans"} <b class="chrono"></b> s</p>`;
 const REDIT = ["anime", "jeu"];
+const OEUVRES = ["film", "serie", "dessin", "anime", "jeu"];
 
 function ecoute() {
-  const j = mien(), mode = v.reglages.mode, debut = `${ensuite()}${haut(j)}<div class="temps"><i></i></div><h2 class="dire">${DIRE[v.genre] || ""}</h2>`;
+  const j = mien(), mode = v.reglages.mode, oeuvre = OEUVRES.includes(v.genre), debut = `${ensuite()}${haut(j)}<div class="temps"><i></i></div><div class="titre"><h2 class="theme">${esc(oeuvre ? DIRE[v.genre] : v.theme)}</h2><b class="chrono"></b></div>${oeuvre || mode === "qcm" ? "" : `<p class="dire">${DIRE[v.genre] || ""}</p>`}`;
   if (mode === "voix") return `${debut}<div class="centre"><p class="aide">Dis-le à voix haute.</p></div>${commandes()}`;
   if (mode === "qcm") {
     const pris = j.fini || ui.choix !== null;
@@ -132,14 +140,14 @@ const verdict = () => !hote() ? "" : `<div class="arbitre"><div class="duo"><but
 function buzz() {
   const b = v.buzz.id && v.joueurs.find(x => x.id === v.buzz.id);
   if (!b) return `${haut(mien())}<div class="centre"><h1>Buzz</h1></div>`;
-  return `${haut(mien())}<div class="temps"><i></i></div><div class="centre">${tete(b.avatar, "grandetete")}<h1>${b.id === moi.id ? "À toi, parle !" : esc(b.nom)}</h1></div>${hote() ? '<div class="arbitre"><button class="gros" data-a="voir">Voir la réponse</button></div>' : ""}`;
+  return `${haut(mien())}<div class="temps"><i></i></div><div class="centre">${tete(b.avatar, "grandetete")}<h1>${b.id === moi.id ? "À toi, parle !" : esc(b.nom)}</h1><b class="chrono geant"></b></div>${hote() ? '<div class="arbitre"><button class="gros" data-a="voir">Voir la réponse</button></div>' : ""}`;
 }
 
 function revele() {
   const j = mien(), s = v.solution;
   const sol = `<p class="solution"><b>${esc(s.oeuvre || s.titre)}</b>${esc(s.detail)}</p>`;
   const rang = `${j.rang}${j.rang === 1 ? "er" : "e"} avec ${nombre(j.score)} points`;
-  const suite = ensuite();
+  const suite = ensuite() + bientot();
   const parle = v.attend && v.joueurs.find(x => x.id === v.attend);
   if (parle) return `${suite}<div class="centre">${sol}${tete(parle.avatar, "grandetete")}<h1>${esc(parle.nom)}</h1></div>${verdict()}`;
   if (v.reglages.mode === "voix") return `${suite}<div class="centre">${sol}</div>${commandes()}`;
@@ -168,7 +176,7 @@ function page() {
     case "ecoute": return ecoute();
     case "buzz": return buzz();
     case "revele": return revele();
-    case "classement": return `${ensuite()}<h1>Classement</h1>${scores()}${commandes()}`;
+    case "classement": return `${ensuite()}${bientot()}<h1>Classement</h1>${scores()}${commandes()}`;
     case "podium": return podium();
   }
 }
@@ -191,6 +199,7 @@ function afficher() {
     if (texte && document.getElementById("saisie")) document.getElementById("saisie").value = texte;
     scrollTo(0, nouveau ? 0 : haut);
   }
+  chrono();
   if (v && v.phase === "ecoute" && mien()) {
     const j = mien();
     for (const c of app.querySelectorAll(".cible")) { const ok = j.trouve.includes(c.dataset.c); c.classList.toggle("oui", ok); c.lastChild.textContent = ok ? "trouvé" : ""; }
@@ -200,7 +209,7 @@ function afficher() {
   const b = app.querySelector(".temps i");
   if (b) {
     const total = v.phase === "buzz" ? 10000 : v.duree || v.reglages.duree * 1000;
-    const reste = v.gele ? v.reste : Math.max(0, v.reste - (v.h - v.date));
+    const reste = restant();
     for (const a of b.getAnimations()) a.cancel();
     b.style.transform = `scaleX(${reste / total})`;
     if (!v.gele) b.animate([{ transform: `scaleX(${reste / total})` }, { transform: "scaleX(0)" }], { duration: reste, fill: "forwards" });

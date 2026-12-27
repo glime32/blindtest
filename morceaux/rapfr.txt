@@ -1,374 +1,232 @@
-= rapfr | Rap FR | chanson
-# classiques
-IAM | Je danse le mia
-IAM | Petit frère
-IAM | Demain, c'est loin
-IAM | L'empire du côté obscur
-IAM | Nés sous la même étoile
-Suprême NTM | Ma Benz | NTM
-Suprême NTM | Laisse pas traîner ton fils | NTM
-Suprême NTM | Seine Saint-Denis Style | NTM
-Suprême NTM | La fièvre | NTM
-MC Solaar | Caroline
-MC Solaar | Bouge de là
-MC Solaar | Nouveau Western
-MC Solaar | Solaar pleure
-MC Solaar | Hasta la vista
-Fonky Family | Art de rue
-Fonky Family | Sans rémission
-113 | Tonton du bled | 113 Clan
-113 | Au summum | 113 Clan
-Lunatic | Le crime paie
-Oxmo Puccino | L'enfant seul
-Doc Gyneco | Né ici
-Doc Gyneco | Dans ma rue
-Doc Gyneco | Nirvana
-Ménélik | Bye Bye
-Alliance Ethnik | Simple et funky
-Manau | La tribu de Dana
-Passi | Je zappe et je mate
-Bisso Na Bisso | Bisso na bisso
-Stomy Bugsy | Mon papa à moi est un gangster
-Ärsenik | Boxe avec les mots | Arsenik
-Disiz | J'pète les plombs | Disiz la Peste
-Rohff | Qui est l'exemple ?
-Rohff | La puissance
-Rohff | Paris
-Booba | Boulbi
-Booba | Garde la pêche
-Booba | Numéro 10
-Diam's | La boulette
-Diam's | DJ
-Diam's | Jeune demoiselle
-Diam's | Confessions nocturnes
-Sinik | Une époque formidable
-Kery James | Banlieusards
-Sniper | Gravé dans la roche
-Tandem | 93 Hardcore
-Psy 4 de la Rime | Le son des bandits | Psy 4
-Keny Arkana | La rage
-La Fouine | Du ferme
-La Fouine | Ça fait mal
-Soprano | Halla Halla
-Sefyu | Molotov 4
-Mafia K'1 Fry | Pour ceux
-Saïan Supa Crew | Angela | Saian Supa Crew
-Kamini | Marly-Gomont
-TTC | Dans le club
-IAM | La fin de leur monde @d16003078
-IAM | L'école du micro d'argent @d73956348
-IAM | La saga @d73956351
-Suprême NTM | That's My People @d2189056
-Suprême NTM | Pose ton Gun @d870862
-MC Solaar | Sonotone @d423576662
-MC Solaar | Da Vinci Claude @d209377
-MC Solaar | Les temps changent @d1548546002
-Doc Gynéco | Vanessa @d3134134
-Doc Gynéco | Les Filles du moove @d3134136
-Oxmo Puccino | J'ai mal au mic @d483173622
-Oxmo Puccino | 365 jours @d1212824772
-113 | Partir loin @d555305
-113 | 113 fout la merde @d1260660072
-Fonky Family | Mystère et suspense @d75212314
-Fonky Family | Cherche pas à comprendre @d1036267
-Passi | Les flammes du mal @d2554556
-Passi | Le monde est à moi @d2106873097
-Rohff | Hysteric love @d3129182
-Rohff | Charisme @d3093956
-Booba | Dolce Camara @d2654111972
-Booba | Kalash @d62508659
-Booba | Destinée @d558787882
-Booba | Validée @d106733772
-Diam's | Peter Pan @d4673403
-Diam's | Ma France à Moi @d14597831
-Diam's | Si C'était le Dernier @d93557192
-Sniper | Pris pour cible @d15044230
-Sniper | Trait pour trait @d15555017
-Sniper | Du rire aux larmes @d15555073
-Sinik | Si j'pouvais @d4453711841
-Sinik | Autodestruction @d15015520
-Kery James | Lettre à la République @d16691977
-Kery James | Racailles @d128521461
-La Fouine | Tombé pour elle @d554882
-La Fouine | Ma meilleure @d64346863
-Sefyu | Senegalo Ruskov @d515851342
-Sefyu | Mon Public @d10285080
-Lunatic | Le silence n'est pas un oubli @d347945221
-disiz | melodrama @d3558373981
-disiz | RENCONTRE @d4305092072
-Soprano | En feu @d576857882
-Soprano | Roule @d576857922
-Soprano | Le coach @d581222452
-Soprano | Hiro @d354537121
-Soprano | Clown @d576822222
-Psy 4 de la Rime | Enfants de la Lune @d15557221
-Psy 4 de la Rime | Le monde est… @d15557208
-Keny Arkana | La mère des enfants perdus @d615784782
+= rapfr | Rap FR | chanson | connus
+# années 60 à 90
+IAM | Je danse le Mia @d91045659
+Suprême NTM | Ma Benz @d870857
+Menelik | Bye Bye @d955752
+Suprême NTM | Laisse pas traîner ton fils @d870853
+IAM | Petit frère @d73956352
+113 | Tonton du bled @d3217059461
+Stomy Bugsy | Mon papa à moi est un gangster @d1041554
+MC Solaar | Caroline @d1421656882
+Alliance Ethnik | Simple et funky @d3088069
+MC Solaar | Bouge de là @d1410517042
 Alliance Ethnik | Respect @d881064042
-Ménélik | Tout baigne @d2323295
-Manau | Mais qui est la belette @d907865
-Manau | Panique celtique @d2150230
-Saïan Supa Crew | Raz de marée @d3135171
-Saïan Supa Crew | À demi-nue @d3285881
-# années 2010
-Sexion d'Assaut | Désolé
-Sexion d'Assaut | Wati by Night
-Sexion d'Assaut | Avant qu'elle parte
-Sexion d'Assaut | Balader
-Sexion d'Assaut | Ma direction
-Maître Gims | J'me tire | Gims
-Black M | Sur ma route
-Orelsan | La terre est ronde
-Orelsan | Basique
-Orelsan | Tout va bien
-Casseurs Flowters | Si facile
-Orelsan | Raelsan
-Youssoupha | On se connaît
-Youssoupha | Dreamin'
-Bigflo & Oli | Dommage
-Bigflo & Oli | Papa
-Bigflo & Oli | Plus tard
-Nekfeu | On verra
-Nekfeu | Reuf
-Nekfeu | Ma dope
-Nekfeu | Égérie
-1995 | La source
-S-Crew | Démarre
-Kaaris | Zoo
-Kaaris | Tchoin
-Kaaris | Or noir
-Booba | DKR
-Booba | 92i Veyron
-Booba | Scarface
-Jul | Tchikita
-Jul | Dans ma paranoïa
-Jul | Wesh alors
-Jul | My World
-Jul | On m'appelle l'ovni
-Jul | Sort le cross volé
-PNL | Au DD
-PNL | Da
-PNL | Le monde ou rien
-PNL | À l'ammoniaque
-PNL | Naha
-PNL | Onizuka
-SCH | A7
-SCH | Champs-Élysées
-Damso | Macarena
-Damso | Feu de bois
-Damso | Smog
-Lacrim | A.W.A
-Gradur | Rosa
-MHD | Afro Trap Part. 3 (Champions League)
-MHD | Afro Trap, Pt. 7 (La puissance)
-Niska | Réseaux
-Niska | Matuidi Charo (PSG)
-Naps | Pochon bleu
-Vald | Désaccordé
-Vald | Eurotrap
-Vald | Bonjour
-Lomepal | Trop beau
-Georgio | Héra
-Alonzo | Suis-moi
-Lartiste | Chocolat
-Lartiste | Mafiosa
-Kalash Criminel | Sale sonorité
-Sofiane | Mon p'tit loup | Fianso
-Sadek | Andale
-Ninho | Mamacita
-Ninho | Un poco
-Hornet La Frappe | Gramme de peuf
-Sexion d'Assaut | Wati House @d62119133
-Sexion d'Assaut | Qui t'a dit @d10308119
-Sexion d'Assaut | Casquette à l'envers @d5639242
-Black M | Je ne dirai rien @d76395834
-Black M | Mme Pavoshko @d76395825
-Black M | French Kiss @d134951466
-Orelsan | Encore une fois @d3637839332
-Orelsan | Boss @d3637839302
-Orelsan | Ailleurs @d3637839292
-Orelsan | Notes pour trop tard @d414838232
-Casseurs Flowters | À l’heure où je me couche @d112342300
-Casseurs Flowters | Inachevés @d112342328
-Bigflo & Oli | On s'en remettra @d4432992111
-Bigflo & Oli | Picasso @d3884482901
-Bigflo & Oli | Coup de vieux @d1794017797
-Bigflo & Oli | le Vrai Oli @d4470751622
-Bigflo & Oli | Karma @d3884482861
-Nekfeu | Galatée @d137260126
-Nekfeu | Elle pleut @d698747292
-Nekfeu | Dans l'univers @d698747302
-Nekfeu | Princesse @d101764833
-1995 | La flemme @d13133672
-S-Crew | J’aurais pas dû @d126902923
-S-Crew | Les Parisiennes @d75562248
-PNL | Menace @d783257042
-PNL | La misère est si belle @d783257072
-PNL | J’comprends pas @d95466596
-PNL | Bené @d132123626
-Jul | Parfum quartier @d410780162
-Jul | Ma préférée @d4395896411
-Jul | J'oublie tout @d75867418
-SCH | Je la connais @d125600956
-SCH | Bénéfice @d569246072
-Alonzo | TOUT VA BIEN @d1738308487
-Alonzo | Binta @d125089724
-Kaaris | Diarabi @d423222622
-Kaaris | Chargé @d75523756
-Kalash Criminel | Arrêt du cœur @d135010100
-Kalash Criminel | Sauvagerie 2 @d135010094
-Gradur | Congolaise @d3461991861
-Gradur | Comme un Sheguey @d3934851341
-Lacrim | La rue @d84310981
-Niska | Allo Doudou @d4077879881
-Niska | Chasse à l'homme @d408868942
-MHD | Afro Trap Pt. 3 @d122927588
-MHD | A Kele Nta @d122927594
-MHD | Bella @d528587951
-MHD | Bébé @d555913082
-Damso | Ε. Signaler @d354918011
-Damso | Impardonnable @d3381260801
-Damso | Alpha @d3091791111
-Vald | Selfie @d4335378622
-Ninho | Zipette @d898651532
-Ninho | Dis-moi que tu m'aimes @d132929042
-Ninho | Elle m'a eu @d1623327532
-Lartiste | Vai et viens @d450365142
-Lartiste | Catchu Catchu @d450365112
-Lartiste | Clandestina @d135203384
-# récents
-Ninho | Goutte d'eau
-Ninho | La vie qu'on mène
-Ninho | Lettre à une femme
-Ninho | Jefe
-Soolking | Guérilla
-Soolking | Dalida
-Koba LaD | RR 9.1
-Koba LaD | Quotidien
-Aya Nakamura | Djadja
-Aya Nakamura | Pookie
-13 Organisé | Bande organisée | Jul ; SCH ; Naps ; Kofs
-Heuss L'enfoiré | Khapta
-Heuss L'enfoiré | Moulaga
-Gradur | Ne reviens pas | Heuss L'enfoiré ; Heuss
-Gambi | Popopop
-Gambi | Hé oh
-Moha La Squale | Ma belle
-Maes | Madrina
-Maes | Distant
-Naza | Joli bébé
-Leto | Double bang
-Naps | La kiffance
-Soso Maness | Petrouchka | PLK
-PLK | Pas les mêmes
-PLK | Un peu de haine
-Gazo | DIE
-Gazo | Haine&Sex
-Gazo | Rappel
-Tiakola | Meuda
-Tiakola | Gasolina
-Tiakola | Soza
-Gazo | Notre dame
-Gazo | Mami wata
-Werenoi | Laboratoire
-Werenoi | Solitaire
-SDM | Bolide allemand
-Hamza | Free YSL
-Josman | J'aime bien !
-Laylow | Megatron
-Laylow | Special
-Freeze Corleone | Freeze Raël
-Ziak | Akimbo
-Dinos | Placebo
-Zola | Ouais ouais
-Zola | Amber
-Djadja & Dinaz | J'fais mes affaires
-SCH | Otto
-SCH | Marché noir
-SCH | R.A.C.
-Orelsan | L'odeur de l'essence
-Orelsan | Jour meilleur
-Orelsan | La quête
-Orelsan | Du propre
-Lorenzo | Nique la BAC
-Lorenzo | Coco
-Lorenzo | Bizness
-Luther | Garçon
-Ronisia | Atterrissage
-Favé | Urus
-Guy2Bezbar | Monaco
-La Mano 1.9 | Canon
-Vacra | Tiki Taka
-GIMS | Spider
-Triangle des Bermudes | Charger
-Hamza | God Bless @d835640572
-Laylow | MEGASTAR @d4453499361
-Dinos | Helsinki @d597230672
-Koba LaD | Coffre plein @d1114793212
-Koba LaD | Doudou @d1578183982
-PLK | Pocahontas @d3862146511
-PLK | Faut pas @d2635800852
-PLK | Tu dors ? @d3862146611
-PLK | Nouvelles @d2222984667
-Soolking | Tour du monde @d3469521671
-Soolking | Casanova @d2352206125
-Soolking | Suavemente @d1662709912
-Heuss L'enfoiré | Saiyan @d2298100035
-Gazo | NANANI NANANA @d3102004051
-Gazo | KAT @d3433971181
-Tiakola | Mélo Décalé @d4059400101
-Werenoi | Jalouse @d3313220951
-Werenoi | Triple V @d3313222131
-SDM | ÇA CHAUFFE @d4401854031
-Zola | Papers @d651543162
-Zola | Astroboy @d651543192
-Leto | Pineapple @d3940103361
-Leto | Macaroni @d1060920512
-Aya Nakamura | Tchiki @d4048535471
-Aya Nakamura | Réponds @d397141352
-Maes | Blanche @d853219452
-Maes | Dybala @d853219522
-Favé | Flashback @d2441974865
-Ziak | Fixette @d1547202722
-Ziak | Raspoutine @d908709092
-GIMS | CIEL @d3045169941
-GIMS | SPA @d3758716202
-Lorenzo | Fume à fond @d463936682
-# autres
-Roméo Elvis | Soleil @d662678392
-Roméo Elvis | Malade @d634405112
-Rim'K | Air Max @d2937703911
-Dadju | Compliqué @d700948842
-Dadju | Reine @d429974992
-Dadju | Jaloux @d562148732
-Dadju | Oublie-le @d429974972
-Shay | Sans Coeur @d2521997581
-Shay | Notif @d635396812
-Grand Corps Malade | Mais je t'aime @d991348192
-Grand Corps Malade | Derrière le brouillard @d1073804642
-Grand Corps Malade | Nos plus belles années @d1483940212
-Big Ali | WatiBigali @d61018213
-Tunisiano | Equivoque @d1349307102
-Mister you | Les P'tits De Chez Moi @d2188959837
-L'Algérino | Va Bene @d481510342
-L'Algérino | Sur la tête de ma mère @d7509647
-L'Algérino | Les menottes @d650388602
-Dosseh | Habitué @d522622402
-Hugo TSR | Fenêtre Sur Rue @d140603121
-Luidji | Foufoune Palace @d1706737417
-Theodora | ZOU BISOU @d3380338381
-Theodora | FASHION DESIGNA @d3060824431
-Theodora | KONGOLESE SOUS BBL @d3005445881
-Jok'air | Las vegas @d654839512
-Bosh | Djomb @d943928002
-UZI | À la fête @d4305112092
-Eva | On Fleek @d613087512
-Wejdene | Coco @d1050979852
-Columbine | Pierre, feuille, papier, ciseaux @d389062831
-Columbine | C'est pas grave @d649690092
-Ministère A.M.E.R. | Sacrifice de poulets @d84860359
-STUPEFLIP | Stupeflip vite !!! @d2586791202
+Doc Gynéco | Viens voir le docteur @d3134129
+Suprême NTM | La fièvre @d1037928
+Akhenaton | Bad Boys de Marseille, Pt. 2 @d3118942
+Suprême NTM | That's My People @d2189056
+Shurik'N | Samuraï @d3276708
+IAM | L'empire du côté obscur @d73956354
+Ärsenik | Boxe avec les mots @d3134411
+Suprême NTM | Seine Saint-Denis Style @d870855
+Passi | Les flammes du mal @d2554556
+Oxmo Puccino | L'enfant seul @d491549412
+IAM | Demain, c'est loin @d73956365
+Fonky Family | Sans rémission @d1036269
+# années 2000
+Manau | La tribu de Dana @d2150228
+Diam's | La Boulette @d3437034
+Sexion d'Assaut | Wati by Night @d5639255
+Diam's | Confessions Nocturnes @d3113145
 Fatal Bazooka | Fous ta cagoule @d3498720101
-Fatal Bazooka | Mauvaise foi nocturne @d870821262
-Fatal Bazooka | J'aime trop ton boule @d3498720111
-Le classico organisé | Le classico organisé @d1540996412
+Sniper | Gravé dans la roche @d15044236
+Saïan Supa Crew | Angela @d3135183
+La Fouine | Du ferme @d2905439
+Disiz | J'Pète Les Plombs | Theodora @d2423948
+Rohff | Qui est l'exemple ? @d3097549
+Kamini | Marly-Gomont @d105966812
+Diam's | DJ @d3437460
+113 | Au summum @d2166598
+Bouga | Belsunce Breakdown @d15642227
+Rohff | Le son qui tue @d3289350
+Booba | Pitbull @d369711491
+Fonky Family | Art de rue @d75212311
+MC Solaar | Solaar pleure @d15003613
+Fatal Bazooka | Parle à ma main @d3497371931
+Diam's | Jeune Demoiselle @d3437122
+Fatal Bazooka | Ce matin va être une pure soirée @d3496798801
+Fonky Family | Mystère et suspense @d75212314
+Booba | Boulbi @d369711451
+Kery James | Banlieusards @d365936531
+Don Choa | Dr. Hannibal @d898760
+Mafia K'1 Fry | Pour ceux @d614058
+Psy 4 De La Rime | Le son des bandits @d15904504
+Sinik | Une époque formidable @d15015536
+Rohff | Charisme @d3093956
+Rohff | La Puissance @d3288307
+Sefyu | Molotov 4 @d10285069
+Keny Arkana | La rage @d615784812
+Sexion d'Assaut | Avant qu'elle parte @d16186932
+La Fouine | Tombé pour elle @d554882
+# années 2010
+Gims | Sapés comme jamais | Maître Gims @d106095102
+Black M | Sur ma route @d76395840
+Soprano | En feu @d576857882
+Aya Nakamura | Djadja @d576851222
+Gims | Bella | Maître Gims @d72717420
+Bigflo & Oli | Dommage @d422283402
+Lartiste | Chocolat @d135203382
+Sexion d'Assaut | Ma direction @d62119120
+Soprano | Cosmo @d576822202
+Aya Nakamura | Pookie @d576851252
+Niska | Réseaux @d408868832
+Orelsan | Basique @d414838122
+Orelsan | La terre est ronde @d13789085
+Gims | Est-ce que tu m'aimes ? | Maître Gims @d106095086
+Nekfeu | On verra @d101764813
+Sexion d'Assaut | Désolé @d5639256
+Gims | La même | Maître Gims @d469896122
+Damso | Θ. Macarena @d354918041
+Aya Nakamura | Copines @d576851242
+Gims | J'me tire | Maître Gims @d72717406
+Lartiste | Mafiosa @d450365092
+Youssoupha | On se connaît @d62766452
+Ninho | La vie qu'on mène @d652380172
+Soprano | Le coach @d581222452
+Jul | Tchikita @d132434634
+Heuss L'enfoiré | Moulaga @d828076942
+Gradur | Ne reviens pas @d811117432
+Niska | Matuidi Charo @d108624716
+Dadju | Reine @d429974992
+Kalash | Mwaka Moon @d416053412
+PNL | Au DD @d653159322
+Heuss L'enfoiré | Khapta @d621314462
+Booba | Validée @d106733772
+Booba | DKR @d133165774
+Lomepal | Trop beau @d583177742
+Jul | J'oublie tout @d75867418
+MHD | Afro Trap Pt. 7 @d138791745
+Gambi | POPOPOP @d767332792
+Sexion d'Assaut | Wati House @d62119133
+Bigflo & Oli | Demain @d518482302
+Gradur | Rosa @d4053341121
+Kaaris | Tchoin @d135949706
+Vald | Désaccordé @d4336138922
+Dadju | Jaloux @d562148732
+Ninho | Elle a mal @d132929046
+L'Algerino | Va Bene @d481510342
+Koba LaD | RR 9.1 @d667799802
+Black M | Mme Pavoshko @d76395825
+Soprano | Clown @d576822222
+Soprano | Roule @d576857922
+Orelsan | La pluie @d414838212
+Lartiste | Catchu Catchu @d450365112
+Zola | L1 L2 @d651543232
+Kaaris | Zoo @d71678124
+47ter | Côte Ouest @d700155152
+Naps | 6.3 @d881053122
+Jul | Parfum quartier @d410780162
+Booba | 92i veyron @d114438276
+SCH | Champs-Élysées @d112736694
+Orelsan | Tout va bien @d414838132
+Niska | Chasse à l'homme @d408868942
+Orelsan | Christophe @d414838182
+Doc Gynéco | Dans ma rue @d122213326
+Eva | On Fleek @d613087512
+MHD | A Kele Nta @d122927594
+Nekfeu | Tricheur @d691125172
+Jul | Asalto @d600108042
+Aya Nakamura | Comportement @d357548311
+Lacrim | A.W.A @d84310989
+Gims | Zombie | Maître Gims @d72717423
+Niska | Médicament @d658757872
+Maes | Madrina @d572770982
+Soprano | Le Diable ne s'habille plus en Prada @d576857892
+La Fouine | Ma meilleure @d64346863
+Soprano | Ninja @d581222372
+Orelsan | Défaite de famille @d414838142
+PLK | Problèmes @d709488522
+Ninho | Mamacita @d377447721
+Orelsan | Rêves bizarres @d585387322
+PNL | Le monde ou rien @d110805984
+SCH | A7 @d112736674
+Naza | MMM @d383552261
+Lacrim | Ce soir ne sors pas @d428974522
+Koba LaD | Train de vie @d519003792
+Koba LaD | La C @d602436492
+Kaaris | Or Noir @d71678137
+Columbine | Adieu bientôt @d547833052
+Soso Maness | TP @d640582802
+La Fouine | Quand je partirai @d64346873
+Ministère A.M.E.R. | Sacrifice de poulets @d84860359
+# aujourd'hui
+13 Organisé | Bande organisée | Kofs;Jul;SCH @d1049999812
+Naps | La kiffance @d1253711502
+Disiz | melodrama | Theodora @d3558373981
+Gims | CIEL | Maître Gims @d3045169941
+Gims | SPIDER | Maître Gims @d2781673612
+Gims | PARISIENNE | Maître Gims @d3484365861
+Orelsan | La Quête @d1544258312
+Bosh | Djomb @d943928002
+Wejdene | Anissa @d926691372
+Soolking | Suavemente @d1662709912
+Naps | Best life @d1503613682
+Soolking | Casanova @d2352206125
+Aya Nakamura | Sexy Nana @d3995047821
+TRIANGLE DES BERMUDES | Charger @d3230517051
+Gazo | DIE @d1798370057
+Guy2bezbar | Monaco @d2872998762
+Tiakola | Meuda @d1759430967
+Gims | NINAO | Maître Gims @d3242688291
+Theodora | ZOU BISOU @d3380338381
+PLK | Pocahontas @d3862146511
+Gims | SOIS PAS TIMIDE | Maître Gims @d2892756462
+Soso Maness | Petrouchka @d1374440512
+Heuss L'enfoiré | Saiyan @d2298100035
+SDM | Bolide allemand @d2081099277
+Tiakola | Mélo Décalé @d4059400101
+Gims | APPELLE TA COPINE | Maître Gims @d3379324251
+Theodora | KONGOLESE SOUS BBL @d3005445881
+Dadju | I love you @d2570360062
+Gazo | MAMI WATA @d2561982012
+Booba | Dolce Camara @d2654111972
+Dadju | Mon soleil @d1390738122
+Leto | Pineapple @d3940103361
+Koba LaD | Daddy chocolat @d1404533132
+Theodora | FASHION DESIGNA @d3060824431
+Gims | AIR FORCE BLANCHE | Maître Gims @d3413706011
+Werenoi | Piano @d3340153351
+Alonzo | TOUT VA BIEN @d1738308487
+Soolking | Tour du monde @d3469521671
+Gims | Soleil | Maître Gims @d3935276381
+Vacra | Fille à Papa @d4273247042
+Jul | Phénoménal @d3314018771
+Gims | SPA | Maître Gims @d3758716202
+Damso | Alpha @d3091791111
+Bigflo & Oli | Coup de vieux @d1794017797
+Favé | Flashback @d2441974865
+Ninho | Jefe @d1572268722
+Naps | C'est carré le S @d2252173537
+Grand Corps Malade | Mais je t'aime @d991348192
+Theodora | Miss Kitoko @d3884172321
+Jul | Alors la zone @d1393203982
+Aya Nakamura | Dégaine @d1674442347
+Wejdene | Coco @d1050979852
+Aya Nakamura | Baby @d2104287777
+Aya Nakamura | No Stress @d3661342552
+Soolking | Meleğim @d869941882
+Hamza | KYKY2BONDY @d3330178491
+Gazo | NANANI NANANA @d3102004051
+Werenoi | Pétunias @d3023385241
+Disiz | RENCONTRE | Theodora @d4305097342
+Aya Nakamura | Baddies @d3356310051
+Hamza | Nocif @d2150767297
+Gazo | KASSAV @d1230140152
+Grand Corps Malade | Nos plus belles années @d1483940212
+Orelsan | Du propre @d1544258322
+Werenoi | Pyramide @d2659306652
+Orelsan | L'odeur de l'essence @d1544258372
+Zola | AMBER @d2005008037
+Damso | 911 @d2527058551
+Ronisia | Cuenta @d4285685232
+Gambi | PETETE @d1832912477
+Niska | Allo Doudou @d4077879881
+Jul | Mimi @d3330198511
+Zola | COEUR DE ICE @d2192929457
+Booba | Mona Lisa @d1263170812
+PLK | Sex Model @d3842413311
+Niska | Adriano @d4207650652
+TRIANGLE DES BERMUDES | Balek @d3899366131
+TRIANGLE DES BERMUDES | Lunettes @d2765894261
+TRIANGLE DES BERMUDES | Mopao aye @d3899366241
+Gambi | RENÉ CAOVILLA @d3921078891

@@ -18,7 +18,7 @@ A party music quiz for Samsung TVs (Tizen). The TV plays the music and shows the
 
 Every player is a character that dances to the music, jumps when it answers, falls over when it is wrong and climbs the ranking.
 
-You choose how long the music plays, from 30 seconds down to one. At 1, 5 or 10 seconds the music stops and everyone has 10 more seconds to answer, except in Buzzer: the answer shows right away, and the host can pause if people need to think.
+You choose how long the music plays, from 30 seconds down to one. At 1, 5 or 10 seconds the music stops and everyone has 10 more seconds to answer, except in Buzzer: 5 seconds after a single second of music, otherwise the answer shows right away and the host can pause if people need to think.
 
 ![A round](docs/manche.webp)
 ![Phones](docs/tels.webp)

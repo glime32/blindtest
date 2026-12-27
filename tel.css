@@ -9,7 +9,7 @@ h1, h2, .geant, .code { font-family: Titre, system-ui, sans-serif; font-weight: 
 h1 { font-size: 46px; }
 h2 { font-size: 21px; font-weight: 700; letter-spacing: 0; line-height: 1.2; }
 .aide { color: var(--gris); }
-.ensuite { text-align: right; font-weight: 700; }
+.ensuite { text-align: right; font-size: 15px; font-weight: 600; color: var(--gris); }
 .centre { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
 .avatar { display: block; width: 100%; height: 100%; overflow: visible; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
@@ -40,7 +40,12 @@ input.code { font: 800 46px/1 Titre, sans-serif; letter-spacing: .12em; text-ali
 .choix button[aria-pressed=true] { background: var(--v); color: #000; font-weight: 700; }
 .deux { display: grid; grid-template-columns: 1fr 1fr; }
 .deux button { text-align: center; }
-.dire { font-size: 30px; font-weight: 800; }
+.titre { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.titre .chrono { font: 800 42px/1 Titre, sans-serif; font-variant-numeric: tabular-nums; color: var(--v); }
+.bientot { text-align: right; font-size: 18px; font-weight: 700; }
+.bientot b { font: 800 26px/1 Titre, sans-serif; font-variant-numeric: tabular-nums; color: var(--v); }
+.theme { font-size: 42px; font-weight: 800; line-height: 1.05; overflow-wrap: anywhere; }
+.dire { font-size: 22px; font-weight: 700; color: var(--gris); }
 .egal { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .egal button { text-align: center; padding: 8px 4px; }
 .groupe { display: grid; gap: 10px; }

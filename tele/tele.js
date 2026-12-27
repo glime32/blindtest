@@ -224,14 +224,19 @@ function salon() {
 
 const DIRE = { chanson: "Artiste et titre", titre: "Titre", film: "Film", serie: "Série", dessin: "Dessin animé", anime: "Anime", jeu: "Jeu vidéo" };
 const REDIT = ["anime", "jeu"]; // le nom du thème le dit déjà
+// Un film, un anime, un jeu : un seul mot suffit. Une chanson : le nom du thème, et dessous ce qu'il faut trouver.
+const OEUVRES = ["film", "serie", "dessin", "anime", "jeu"];
+const themeDit = () => OEUVRES.includes(v.genre) ? DIRE[v.genre] : v.theme;
 const CIBLES = { artiste: "Artiste", titre: "Titre", oeuvre: "Trouvé" };
-const CONSIGNES = { buzzer: "Buzze dès que tu sais.", texte: "Écris sur ton tel.", voix: "Dis-le à voix haute." };
+const CONSIGNES = { buzzer: "", texte: "Écris sur ton tel.", voix: "Dis-le à voix haute." };
 
 function manche() {
   const mode = v.reglages.mode;
   ecrire($("numero"), `${v.manche} / ${v.total}`);
-  ecrire($("theme"), v.theme);
-  ecrire($("question"), DIRE[v.genre]);
+  const theme = themeDit();
+  ecrire($("theme"), theme);
+  $("theme").className = theme.length > 18 ? "long" : "";
+  ecrire($("question"), OEUVRES.includes(v.genre) ? "" : DIRE[v.genre]);
   $("jeu").dataset.mode = mode;
   ecrire($("reponds"), v.apres ? v.apres / 1000 + " secondes pour répondre" : "");
   $("butee").hidden = !v.apres;
@@ -297,6 +302,7 @@ function compte() {
   $("pancarte").hidden = premier;
   $("pancarte").className = v.dernier ? "long" : "";
   $("pancarte").firstChild.textContent = v.dernier ? "Dernière manche" : "Manche " + v.manche;
+  $("pancarte-theme").textContent = premier ? "" : themeDit();
   c.textContent = "";
   if (!premier) return plusTard(1000, () => Son.effet.compte());
   [3, 2, 1].forEach((n, i) => plusTard(200 + i * 1100, () => { montrer(n); Son.effet.compte(); }));
@@ -524,6 +530,7 @@ function afficher(e) {
     for (const m of minuteurs) clearTimeout(m);
     minuteurs.clear();
     document.body.dataset.ecran = v.phase;
+    document.body.classList.toggle("arrive", !!avant && avant.phase === "compte" && v.phase === "ecoute");
     navigue = false;
   }
   document.body.classList.toggle("en-pause", v.pause);
@@ -531,7 +538,7 @@ function afficher(e) {
   sons(change);
   for (const a of danses) if (v.phase === "ecoute" && !v.pause) a.playState === "paused" && a.play(); else if (v.phase === "ecoute" || v.phase === "buzz") a.pause(); else if (change) a.cancel();
   if (v.phase === "salon") salon();
-  ecrire($("ensuite"), v.dernier ? "Dernier morceau" : v.suite ? "Ensuite : " + v.suite : "");
+  ecrire($("ensuite"), v.dernier ? "Dernier morceau" : v.suite ? "Prochain : " + v.suite : "");
   if (["ecoute", "revele"].includes(v.phase)) personnages();
   if (v.phase === "ecoute") {
     manche();
@@ -688,7 +695,7 @@ async function chauffer() {
   $("marches").innerHTML = `<div class="marche" style="--h:300px;--t:220px;--c:#fff">${tete(2)}1</div>`;
   $("scene").innerHTML = `<div class="perso" style="--n:210px">${tete(4)}</div>`;
   $("buzz-qui").innerHTML = Avatars.dessin(3);
-  for (const [ou, texte] of [["buzz-nom", "Abc"], ["buzz-reste", "10"], ["rv-titre", "Abcdefg"], ["rv-artiste", "Hij"], ["chiffre", "3"], ["compte-theme", "Abc"], ["reponds", "10 secondes"], ["question", "Film"], ["secondes", "20"]]) $(ou).textContent = texte;
+  for (const [ou, texte] of [["buzz-nom", "Abc"], ["buzz-reste", "10"], ["rv-titre", "Abcdefg"], ["rv-artiste", "Hij"], ["chiffre", "3"], ["compte-theme", "Abc"], ["reponds", "10 secondes"], ["theme", "Film"], ["secondes", "20"]]) $(ou).textContent = texte;
   for (const p of ["salon", "compte", "ecoute", "revele", "buzz", "classement", "podium"]) {
     document.body.dataset.ecran = p;
     await new Promise(ok => setTimeout(ok, 90));

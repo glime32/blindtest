@@ -9,7 +9,8 @@ const { normaliser, nettoyer } = createRequire(import.meta.url)("../jeu/texte.js
 const PAR = Number(process.argv[2]) || 9;
 const RECHERCHES = {
   soiree: ["soirée étudiante", "soirée entre potes", "soirée française", "soirée 2024", "soirée 2025", "soirée 2026", "boîte de nuit", "before soirée", "anniversaire 18 ans", "anniversaire 20 ans", "musique soirée", "ambiance soirée", "soirée nouvel an", "mariage ambiance", "soirée dansante", "soirée karaoké"],
-  blind: ["blind test", "blindtest", "blind test soirée", "blind test français", "blind test pop", "blind test années 2000", "blind test facile"],
+  blind: ["blind test", "blindtest", "blind test soirée", "blind test français", "blind test pop", "blind test années 2000", "blind test facile", "blind test musique", "blind test chansons", "blind test variété", "blind test anniversaire", "blind test noël", "blind test mariage", "blind test amis", "blind test années 80", "blind test années 90", "blind test années 2010", "blind test rock", "blind test rap", "blind test rap français", "blind test rnb", "blind test international", "blind test tubes", "blindtest 2025", "blindtest 2024", "blindtest années 80", "blindtest années 2000", "blindtest rap", "blindtest soirée", "blind test 60 70 80", "quiz musical"],
+  oeuvres: ["blind test films", "blind test séries", "blind test cinéma", "blind test disney", "blind test dessins animés", "blind test génériques", "blind test anime", "blind test manga", "blind test jeux vidéo", "blindtest films", "blindtest disney", "blindtest jeux vidéo", "blindtest anime", "génériques dessins animés", "musiques de films cultes"],
   francais: ["karaoké français", "chansons françaises connues", "variété française", "tubes français", "classiques français", "chanson française 2010", "pop française"],
   famille: ["fête de famille", "repas de famille", "soirée en famille", "mariage", "mariage dj", "soirée mariage", "anniversaire 30 ans", "anniversaire 40 ans", "anniversaire 50 ans", "anniversaire 60 ans", "blind test famille", "blind test toutes générations", "tubes de toujours", "tubes incontournables", "chansons cultes", "soirée camping", "fête de village", "réveillon"],
   a2000: ["années 2000", "tubes 2000", "hits 2000", "boum 2000", "années 2000 2010", "enfance 2000", "tubes 2008", "hits 2009", "soirée années 2000", "nostalgie 2000"],
@@ -18,7 +19,7 @@ const RECHERCHES = {
   a80: ["années 80", "tubes années 80", "années 90", "tubes années 90", "dance années 90", "disco"],
   snep: ["snep diamant", "single de diamant", "disque de diamant"],
 };
-const EPOQUE = ["a2000", "a2010", "a80", "snep"];
+const EPOQUE = ["a2000", "a2010", "a80", "snep", "oeuvres"];
 const REFUS = /karaok|tribute|made famous|originally performed|cover|instrumental|\blive\b|en concert|en public|8[- ]?bit|lullaby|sped up|speed up|slowed|nightcore|acoustic|acoustique|piano version|ringtone|workout|a cappella|acapella|medley|mashup|\bdemo\b|lo-?fi|\bmixed\b|hardstyle|techno version/i;
 
 // « Maître Gims », « GIMS » et « Gims », « Téléphone » et « Telephone » : la même chanson.
@@ -49,7 +50,7 @@ await Promise.all(mots.map(async ([g, q]) => {
     if (n < 18 || n > 300 || auteurs.has(qui)) continue;
     auteurs.add(qui);
     if (!listes.has(id)) listes.set(id, { id, qui, g });
-    if (auteurs.size === PAR) break;
+    if (auteurs.size === (g === "blind" || g === "oeuvres" ? 2 * PAR : PAR)) break;
   }
 }));
 const chansons = new Map();

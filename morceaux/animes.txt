@@ -26,7 +26,6 @@ Dragon Ball | Hiroki Takahashi | Makafushigi Adventure! @d3023051121
 Dragon Ball Z | Hironobu Kageyama | CHA-LA HEAD-CHA-LA | Dragon Ball @d1576033002
 Dragon Ball Super | Kazuya Yoshii | Chōzetsu☆Dynamic! | Dragon Ball
 Dragon Ball Super | Kiyoshi Hikawa | Limit-Break x Survivor | Dragon Ball
-Dragon Ball GT | FIELD OF VIEW | DAN DAN Kokoro Hikareteku | Dragon Ball
 Naruto | ASIAN KUNG-FU GENERATION | Haruka Kanata
 Naruto | FLOW | GO!!!
 Naruto | Little by Little | Kanashimi wo Yasashisa ni
@@ -37,7 +36,6 @@ Naruto Shippuden | FLOW | Sign | Naruto
 Naruto Shippuden | nobodyknows+ | Hero's Come Back!! | Naruto
 Naruto Shippuden | Ikimonogakari | Hotaru no Hikari | Naruto
 Naruto | Toshio Masuda | Sadness and Sorrow | Naruto Shippuden
-Boruto | KANA-BOON | Baton Road
 One Piece | Hiroshi Kitadani | We Are!
 One Piece | The Babystars | Hikari e
 One Piece | BON-BON BLANCO | BON VOYAGE!
@@ -70,25 +68,16 @@ My Hero Academia | Kenshi Yonezu | Peace Sign | MHA ; Boku no Hero Academia
 My Hero Academia | UVERworld | ODD FUTURE | MHA ; Boku no Hero Academia
 My Hero Academia | Yuki Hayashi | You Say Run | MHA ; Boku no Hero Academia
 Chainsaw Man | Kenshi Yonezu | KICK BACK
-Black Clover | Vickeblanka | Black Catcher @d2355735915
-Black Clover | Vickeblanka | Black Rover @d2354674545
 Haikyu!! | SPYAIR | Imagination | Haikyuu
 Haikyu!! | BURNOUT SYNDROMES | FLY HIGH!! | Haikyuu
 Haikyu!! | BURNOUT SYNDROMES | Hikariare | Haikyuu
 Blue Lock | UNISON SQUARE GARDEN | Chaos ga Kiwamaru
-Kuroko's Basket | GRANRODEO | Can Do | Kuroko no Basket
-Slam Dunk | BAAD | Kimi ga Suki da to Sakebitai
-Slam Dunk | 10-FEET | Dai Zero Kan | The First Slam Dunk
 Fire Force | Mrs. GREEN APPLE | Inferno
 Dr. Stone | BURNOUT SYNDROMES | Good Morning World! | Dr Stone
-Soul Eater | T.M.Revolution | resonance
-Gintama | SPYAIR | Sakura Mitsutsuki
 Solo Leveling | SawanoHiroyuki[nZk] | LEveL
 Solo Leveling | LiSA | ReawakeR
 Dandadan | Creepy Nuts | Otonoke
 Mashle | Creepy Nuts | Bling-Bang-Bang-Born
-Hell's Paradise | millennium parade | W●RK
-Kaiju No. 8 | YUNGBLUD | Abyss
 Frieren | YOASOBI | The Brave | Sousou no Frieren
 Frieren | Yorushika | Sunny | Sousou no Frieren
 Naruto | ASIAN KUNG-FU GENERATION | Haruka Kanata
@@ -103,20 +92,10 @@ Bleach | Aqua Timez | Alones
 Bleach | Tatsuya Kitani | Scar
 One Piece | THE BABYSTARS | Hikari E
 One Piece | BON-BON BLANCO | BON VOYAGE!
-Seven Deadly Sins | Ikimonogakari | Netsujou no Spectrum | Nanatsu no Taizai
-Blue Exorcist | UVERworld | CORE PRIDE | Ao no Exorcist
-Blue Exorcist | ROOKiEZ is PUNK'D | IN MY WORLD | Ao no Exorcist
-D.Gray-man | abingdon boys school | INNOCENT SORROW
-Food Wars! | ULTRA TOWER | Kibou no Uta | Shokugeki no Soma
 Fairy Tail | FUNKIST | Snow fairy
-Black Clover | Snow Man | Grandeur
 Haikyu!! | BURNOUT SYNDROMES | FLY HIGH!!
 Haikyu!! | BURNOUT SYNDROMES | Hikari Are
 Haikyu!! | SPYAIR | Orange
-Undead Unluck | Queen Bee | 01
-Sakamoto Days | Vaundy | Hashire SAKAMOTO
-Wind Breaker | natori | Zettai Reido
-Gurren Lagann | Shoko Nakagawa | Sorairo Days
 Fire Force | Aimer | SPARK-AGAIN
 Dr. Stone | BURNOUT SYNDROMES | Good Morning World!
 Demon Slayer | LiSA | Gurenge
@@ -126,7 +105,6 @@ Jujutsu Kaisen | King Gnu | SPECIALZ
 Jujutsu Kaisen | Tatsuya Kitani | Where Our Blue Is
 L'Attaque des Titans | Linked Horizon | Shinzou wo Sasageyo! | Attack on Titan ; Shingeki no Kyojin
 L'Attaque des Titans | Shinsei Kamattechan | My War | Attack on Titan ; Shingeki no Kyojin
-Record of Ragnarok | Maximum The Hormone | KAMIGAMI
 # autres : anime
 Death Note | Nightmare | the WORLD
 Death Note | Maximum The Hormone | What's up, people?!
@@ -145,112 +123,31 @@ JoJo's Bizarre Adventure | Coda | BLOODY STREAM | Jojo
 JoJo's Bizarre Adventure | Hiroaki TOMMY Tominaga | JoJo ~Sono Chi no Sadame~ | Jojo
 JoJo's Bizarre Adventure | Yes | Roundabout | Jojo
 One Punch Man | JAM Project | THE HERO !!
-Mob Psycho 100 | MOB CHOIR | 99
-Oshi no Ko | YOASOBI | Idol
 Spy x Family | Official HIGE DANdism | Mixed Nuts
 Spy x Family | Gen Hoshino | Comedy
-Beastars | YOASOBI | Kaibutsu @d1171495792
-Beastars | ALI | Wild Side
-Parasite | Fear, and Loathing in Las Vegas | Let Me Hear | Kiseijuu ; Parasyte
-Cyberpunk: Edgerunners | Rosa Walton | I Really Want to Stay at Your House | Cyberpunk Edgerunners
-Cyberpunk: Edgerunners | Franz Ferdinand | This Fffire | Cyberpunk Edgerunners
-Vinland Saga | Survive Said The Prophet | MUKANJYO
 Tokyo Revengers | Official HIGE DANdism | Cry Baby
-Noragami | THE ORAL CIGARETTES | Kyouran Hey Kids!!
 Your Lie in April | Goose house | Hikaru Nara | Shigatsu wa Kimi no Uso
-Angel Beats! | Lia | My Soul, Your Beats!
 Fruits Basket | Beverly | Again
-Steins;Gate | Kanako Ito | Hacking to the Gate | Steins Gate @d3584685331
-Re:Zero | Konomi Suzuki | Redo | Re Zero
 No Game No Life | Konomi Suzuki | This Game
-Bungo Stray Dogs | GRANRODEO | TRASH CANDY
 The Promised Neverland | UVERworld | Touch off | Yakusoku no Neverland
 Great Teacher Onizuka | L'Arc-en-Ciel | DRIVER'S HIGH | GTO
-Inuyasha | V6 | Change the World
-Inuyasha | Kaoru Wada | Affections Touching Across Time
-Samurai Champloo | Nujabes | battlecry
-Initial D | Dave Rodgers | Deja Vu
-Initial D | Manuel | Gas Gas Gas @d2355617545
 The Apothecary Diaries | Ryokuoushoku Shakai | Be a flower | Les Carnets de l'apothicaire @d2493747201
-City Hunter | TM NETWORK | Get Wild | Nicky Larson
 Sailor Moon | DALI | Moonlight Densetsu
-Lucky Star | Aya Hirano | Motteke! Sailor Fuku
-Elfen Lied | Kumiko Noma | Lilium
-Berserk | Susumu Hirasawa | Forces
-Overlord | OxT | Clattanoia
-KonoSuba | Machico | fantastic dreamer
-Violet Evergarden | TRUE | Sincerely
-Made in Abyss | Riko | Deep in Abyss
-Erased | ASIAN KUNG-FU GENERATION | Re:Re: | Boku dake ga Inai Machi
-Psycho-Pass | Ling tosite sigure | abnormalize
-Psycho-Pass | Ling tosite sigure | Enigmatic Feeling
-Black Lagoon | MELL | Red fraction
-FLCL | the pillows | Ride on shooting star
 Nana | ANNA TSUCHIYA inspi' NANA(BLACK STONES) | rose
-K-On! | Ho-kago Tea Time | Don't say "lazy"
-Charlotte | Lia | Bravely You
-Guilty Crown | supercell | My Dearest
-Guilty Crown | EGOIST | Euterpe
-Kill la Kill | Eir Aoi | Sirius
-Fate/Zero | LiSA | oath sign | Fate
-Fate/Zero | Kalafina | to the beginning | Fate
-Fate/stay night: Unlimited Blade Works | Aimer | Brave Shine | Fate stay night ; Fate
-Puella Magi Madoka Magica | ClariS | Connect | Madoka Magica
-Puella Magi Madoka Magica | Kalafina | Magia | Madoka Magica
-Kaguya-sama: Love Is War | Masayuki Suzuki | Love Dramatic | Kaguya-sama ; Love Is War
-Horimiya | Yoh Kamiyama | Iro Kousui
-Rascal Does Not Dream of Bunny Girl Senpai | the peggies | Kimi no Sei | Bunny Girl Senpai
-Darling in the FranXX | Mika Nakashima | KISS OF DEATH
-Dororo | Queen Bee | Kaen
-Devilman Crybaby | Denki Groove | MAN HUMAN | Devilman
-Beck | BEAT CRUSADERS | HIT IN THE USA
-Death Parade | BRADIO | Flyers
-Anohana | Galileo Galilei | Aoi Shiori
-Eureka Seven | FLOW | DAYS
-Ranking of Kings | King Gnu | BOY | Ousama Ranking
-Ouran High School Host Club | Chieko Kawabe | Sakura Kiss | Host Club ; Ouran
-Zom 100 | KANA-BOON | Song of the Dead
-Delicious in Dungeon | BUMP OF CHICKEN | Sleep Walking Orchestra | Gloutons et Dragons ; Dungeon Meshi
-Bocchi the Rock! | kessoku band | Seishun Complex | Bocchi
-Lycoris Recoil | ClariS | ALIVE
-Ya Boy Kongming! | QUEENDOM | Chitty Chitty Bang Bang
-My Dress-Up Darling | Spira Spica | Sansan Days | Sono Bisque Doll
-Call of the Night | Creepy Nuts | Yofukashi no Uta
-Mushoku Tensei | Yuiko Ohara | Tabibito no Uta
-Oshi no Ko | YOASOBI | IDOL
-Oshi no Ko | GEMN | Fatal
 Frieren | YOASOBI | The Brave
 Frieren | milet | Anytime Anywhere
 Spy x Family | Official HIGE DANdism | Mixed Nuts
 Spy x Family | Gen Hoshino | Comedy
 Tokyo Ghoul | TK from Ling tosite sigure | unravel
 Tokyo Ghoul | TK from Ling tosite sigure | katharsis
-Cyberpunk: Edgerunners | Dawid Podsiadło | Let You Down | Cyberpunk Edgerunners
-Cyberpunk: Edgerunners | Rosa Walton | I Really Want to Stay at Your House | Cyberpunk Edgerunners
 # films : anime
 Your Name | RADWIMPS | Zenzenzense | Kimi no na wa
 Your Name | RADWIMPS | Nandemonaiya | Kimi no na wa
-Suzume | RADWIMPS | Suzume
-Les Enfants du temps | RADWIMPS | Grand Escape | Weathering with You ; Tenki no Ko
-Mon voisin Totoro | Azumi Inoue | Tonari no Totoro | Totoro ; My Neighbor Totoro
 Le Voyage de Chihiro | Joe Hisaishi | One Summer's Day | Chihiro ; Spirited Away
 Le Voyage de Chihiro | Yumi Kimura | Itsumo Nando Demo | Chihiro ; Spirited Away
 Le Château ambulant | Joe Hisaishi | Merry-Go-Round of Life | Howl's Moving Castle ; Le château ambulant de Hauru
 Princesse Mononoké | Joe Hisaishi | The Legend of Ashitaka | Princess Mononoke
-Kiki la petite sorcière | Joe Hisaishi | A Town with an Ocean View | Kiki's Delivery Service
-Ponyo sur la falaise | Fujioka Fujimaki | Gake no Ue no Ponyo | Ponyo
-Arrietty | Cécile Corbel | Arrietty's Song | Arrietty le petit monde des chapardeurs
-Akira | Geinoh Yamashirogumi | Kaneda
-Ghost in the Shell | Kenji Kawai | Making of Cyborg
-Le Garçon et le Héron | Kenshi Yonezu | Spinning Globe | The Boy and the Heron
-Nausicaä de la vallée du vent | Joe Hisaishi | Nausicaä of the Valley of the Wind | Nausicaä
-Le Château dans le ciel | Joe Hisaishi | Carrying You | Laputa
-Le vent se lève | Yumi Arai | Hikouki Gumo | The Wind Rises
-Porco Rosso | Joe Hisaishi | Porco e Bella
-A Silent Voice | aiko | Koi wo Shita no wa | Silent Voice
-5 centimètres par seconde | Masayoshi Yamazaki | One more time, One more chance | 5 cm par seconde
 Belle | millennium parade | U
-Paprika | Susumu Hirasawa | Parade
 # dessins animés : dessin
 Les Mystérieuses Cités d'or | Jacques Cardona | Les Mystérieuses Cités d'or | Cités d'or @d81670594
 Ulysse 31 | Lionel Leroy | Ulysse 31 @d81670602

@@ -18,7 +18,7 @@ Un blind test de soirée pour télé Samsung (Tizen). La télé joue la musique 
 
 Chaque joueur est un personnage : il danse sur la musique, saute quand il répond, tombe quand il se trompe et grimpe au classement.
 
-On choisit la durée d'écoute, de 30 secondes à une seule. À 1, 5 ou 10 secondes, la musique s'arrête et il reste 10 secondes pour répondre, sauf au Buzzer : la réponse tombe tout de suite, l'hôte met en pause s'il faut réfléchir.
+On choisit la durée d'écoute, de 30 secondes à une seule. À 1, 5 ou 10 secondes, la musique s'arrête et il reste 10 secondes pour répondre, sauf au Buzzer : 5 secondes après une seule seconde de musique, sinon la réponse tombe tout de suite et l'hôte met en pause s'il faut réfléchir.
 
 ![Une manche](docs/manche.webp)
 ![Un buzz](docs/buzz.webp)

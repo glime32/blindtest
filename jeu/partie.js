@@ -6,7 +6,8 @@ const { normaliser, comparer, meilleur } = Texte;
 const MODES = ["qcm", "buzzer", "texte", "voix"];
 const MANCHES = [10, 15, 20, 30];
 const DUREES = [1, 5, 10, 15, 20, 30];
-const APRES = 10000; // après 1, 5 ou 10 secondes de musique, le temps qui reste pour répondre ; pas au buzzer, l'hôte a la pause
+const APRES = 10000; // après 1, 5 ou 10 secondes de musique, le temps qui reste pour répondre 
+const APRES_BUZZER = 5000; // au buzzer, seulement après une seconde ; sinon la réponse tombe, l'hôte a la pause
 const AVATARS = 12;
 const REPONDRE = 10000; // le temps de parler après un buzz
 const REPONSE = 18000; // la réponse à l'écran ; la moitié une fois que l'hôte a tranché un buzz
@@ -70,6 +71,13 @@ function parEpoques(l) {
   return l.map((_, i) => files.map(f => f[i])).flat().filter(Boolean);
 }
 
+// Une seconde de musique : seulement le haut de chaque époque.
+function faciles(l) {
+  const epoques = new Map();
+  l.forEach(p => epoques.set(p.g, (epoques.get(p.g) || []).concat(p)));
+  return [...epoques.values()].flatMap(e => e.slice(0, Math.max(15, Math.ceil(e.length * 0.4))));
+}
+
 function tirage(listes, vus) {
   const files = melanger(listes).map(m => {
     return m.filter(p => !vus.has(cleDe(p))).concat(m.filter(p => vus.has(cleDe(p))));
@@ -104,7 +112,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1, noter = 
   const { themes } = morceaux;
   const themeDe = id => themes.find(t => t.id === id) || reglages.libres.find(t => t.id === id);
   const manche = () => manches[n];
-  const apres = () => reglages.duree < 15 && reglages.mode !== "buzzer" ? APRES : 0;
+  const apres = () => reglages.mode === "buzzer" ? (reglages.duree === 1 ? APRES_BUZZER : 0) : reglages.duree < 15 ? APRES : 0;
   const duree = () => reglages.duree * 1000 + apres();
   const enJeu = () => [...joueurs.values()];
   const actifs = () => enJeu().filter(j => j.ici);
@@ -157,7 +165,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1, noter = 
     const genres = new Set(pool.filter(p => p.o).map(p => p.e));
     const deja = new Set(pool);
     pool = pool.concat(morceaux.pistes.filter(p => genres.has(p.e) && !deja.has(p)));
-    file = tirage(listes.filter(l => l.length).map(l => (themeDe(l[0].th) || {}).connus ? parEpoques(l) : melanger(l)), vus);
+    file = tirage(listes.filter(l => l.length).map(l => (themeDe(l[0].th) || {}).connus ? parEpoques(reglages.duree === 1 ? faciles(l) : l) : melanger(l)), vus);
     total = Math.min(total, file.length);
     if (!total) return echouer("Impossible de charger la musique. Vérifie la connexion de la télé.");
     preparer(0, moi);
@@ -310,6 +318,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1, noter = 
 
   function juger(verdict) {
     if (!["tout", "moitie", "non"].includes(verdict) || phase !== "revele" || !manche().attend) return;
+    if (verdict === "moitie" && manche().cibles.length < 2) return;
     // Un double appui sur « Voir la réponse » ne doit pas tomber sur « Tout bon ».
     if (Date.now() - manche().montree < 600 / vitesse) return;
     const j = joueurs.get(manche().attend);
@@ -489,7 +498,9 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1, noter = 
     if (!reglages.libres.some(t => t.id === cle)) {
       const pistes = await musique.liste(genre, id, cle).catch(() => []);
       if (pistes.length < 8) return { erreur: "Pas assez de morceaux avec extrait dans ce choix." };
-      reglages.libres.push({ id: cle, nom: String(nom || "Thème libre").slice(0, 40), type: genre === "artiste" ? "artiste" : "chanson", pistes });
+      // Une playlist d'un seul artiste compte comme un artiste : on ne cherche que le titre, donc jamais de « moitié ».
+      const seul = genre === "artiste" || pistes.filter(p => normaliser(p.a) === normaliser(pistes[0].a)).length > pistes.length * 0.7;
+      reglages.libres.push({ id: cle, nom: String(nom || "Thème libre").slice(0, 40), type: seul ? "artiste" : "chanson", connus: genre === "artiste", pistes });
       while (reglages.libres.length > 4) retirer(reglages.libres[0].id);
     }
     if (!reglages.themes.includes(cle)) reglages.themes.push(cle);

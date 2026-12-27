@@ -13,7 +13,7 @@ const attendre = async (f, quoi) => {
 
 function table(charger = async () => ({ son: "son", pochette: "image" }), vitesse = V) {
   const faux = Array.from({ length: 30 }, (_, i) => ({ th: "x", g: "", s: "d", i: 9e9 + i, a: "Artiste " + i, t: "Titre " + i }));
-  const musique = { charger, liste: async () => faux, chercher: async () => [] };
+  const musique = { charger, liste: async (genre, id, th) => faux.map(p => ({ ...p, th })), chercher: async () => [] };
   let dernier = null;
   const p = creerPartie({ musique, morceaux, vitesse, diffuser: () => { dernier = p.vue(); fuite(dernier); } });
   const t = { p, get v() { return dernier; } };
@@ -267,6 +267,37 @@ async function court() {
   await b.phase("revele");
   assert.ok(Date.now() - e < 400, "la réponse tombe à la fin de la musique : " + (Date.now() - e));
   b.p.fermer();
+  const s = table(undefined, 12);
+  s.entrer("lea111", "Léa");
+  for (const [cle, v] of [["duree", 1], ["mode", "buzzer"], ["theme", "rapfr"], ["theme", "soiree"]]) s.faire("lea111", { type: "regler", cle, v });
+  assert.deepEqual(s.v.reglages.themes, ["pop"]);
+  s.faire("lea111", { type: "lancer" });
+  await s.phase("ecoute");
+  assert.deepEqual([s.v.duree, s.v.apres], [6000, 5000], "une seconde, puis cinq pour buzzer");
+  await pause(250);
+  s.faire("lea111", { type: "buzz", n: 1 });
+  assert.equal(s.v.phase, "buzz", "on buzze encore après la musique");
+  const pop = {};
+  for (const p of morceaux.pistes) if (p.th === "pop") (pop[p.g] ||= []).push(p);
+  const p = s.p.triche().piste;
+  assert.ok(pop[p.g].indexOf(p) < Math.max(15, pop[p.g].length * 0.4 + 1), "à une seconde, un des plus connus");
+  s.p.fermer();
+  const a = table(undefined, 12);
+  a.entrer("lea111", "Léa");
+  await a.faire("lea111", { type: "ajouter", genre: "artiste", id: 1, nom: "Queen" });
+  for (const [cle, v] of [["mode", "buzzer"], ["theme", "rapfr"], ["theme", "soiree"], ["theme", "pop"]]) a.faire("lea111", { type: "regler", cle, v });
+  a.faire("lea111", { type: "lancer" });
+  await a.phase("ecoute");
+  assert.deepEqual(a.v.cibles, ["titre"]);
+  a.faire("lea111", { type: "buzz", n: 1 });
+  await pause(80);
+  a.faire("lea111", { type: "suivant" });
+  await pause(60);
+  a.faire("lea111", { type: "juger", v: "moitie" });
+  assert.equal(a.v.attend, "lea111", "un thème d'artiste : bon ou raté, pas de moitié");
+  a.faire("lea111", { type: "juger", v: "tout" });
+  assert.equal(a.v.joueurs[0].score, 1000);
+  a.p.fermer();
 }
 
 // Tous les morceaux avec TOUT=1, un sur six sinon (long sur un petit processeur).

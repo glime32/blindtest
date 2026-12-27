@@ -1,209 +1,416 @@
 = pop | Pop | chanson | connus
 # années 60 à 90
 Michael Jackson | Billie Jean @d4603408
-ABBA | Gimme! Gimme! Gimme! @d884041
-Earth, Wind & Fire | September @d487484142
-Eurythmics | Sweet Dreams @d1022285
 Spice Girls | Wannabe @d3133738
-Cyndi Lauper | Girls Just Want to Have Fun @d72194071
+Eurythmics | Sweet Dreams @d561836
 a-ha | Take on Me @d664107
-Wham! | Wake Me Up Before You Go-Go @d15194531
-Earth, Wind & Fire | Boogie Wonderland @d27533081
-AC/DC | Highway to Hell @d92719900
-ABBA | Dancing Queen @d884025
-Europe | The Final Countdown @d858371
-Michael Jackson | Beat It @d4763165
-Britney Spears | ...Baby One More Time @d540175
-Bee Gees | Stayin Alive @d139138743
-Oasis | Wonderwall @d985745702
-Michael Jackson | Thriller @d555639
-Michael Sembello | Maniac @d540168502
-The Clash | Should I Stay or Should I Go @d69962764
-Queen | Bohemian Rhapsody @d4091937401
-John Travolta et Olivia Newton-John | You're The One That I Want | John Travolta;Olivia Newton-John;Grease @d781563062
+Cyndi Lauper | Girls Just Want to Have Fun @d72194071
 Nirvana | Smells Like Teen Spirit @d13791930
-Queen | Another One Bites The Dust @d4092324041
-Scorpions | Still Loving You @d14299463
-Toto | Africa @d1079668
-Queen | Don't Stop Me Now @d4092329741
-Michael Jackson | Don't Stop 'Til You Get Enough @d15586296
-Soft Cell | Tainted Love @d1173622
+Oasis | Wonderwall @d985745702
+Britney Spears | ...Baby One More Time @d540175
+AC/DC | Highway to Hell @d92719900
+ABBA | Gimme! Gimme! Gimme! @d884041
 Survivor | Eye of the Tiger @d576431
-Earth, Wind & Fire | Let's Groove @d27533911
 The Cranberries | Zombie @d952788
-Aqua | Barbie Girl @d1115044
-Madonna | La Isla Bonita @d678372
-KISS | I Was Made For Lovin' You @d2267042
-The Police | Every Breath You Take @d2525864
-Kenny Loggins | Footloose @d134012978
+Queen | Bohemian Rhapsody @d4091937401
+Michael Jackson | Beat It @d4763165
+Europe | The Final Countdown @d858371
+Scorpions | Still Loving You @d14299463
+Michael Jackson | Thriller @d555639
+ABBA | Dancing Queen @d884025
+Wham! | Wake Me Up Before You Go-Go @d15194531
+Toto | Africa @d1079668
+The Clash | Should I Stay or Should I Go @d69962764
 Depeche Mode | Enjoy the Silence @d68515055
-Elton John | I'm Still Standing @d1171163
-Whitney Houston | I Wanna Dance with Somebody @d4945407
-Queen | I Want to Break Free @d4092335521
-Nena | 99 Luftballons @d572661982
-Prince | Kiss @d664178
-Coolio | Gangsta's Paradise @d1584416372
-Ricky Martin | María @d13704581
-ABBA | Mamma Mia @d884030
-Daft Punk | Around the World @d3129775
-Blondie | Heart Of Glass @d418231512
-Joan Jett | I Love Rock 'N Roll @d3795205892
-4 Non Blondes | What's Up? @d2184743
-Bronski Beat | Smalltown Boy @d428735732
-Whitney Houston | I Will Always Love You @d7675403
-Queen | We Will Rock You @d4092312801
-Bob Marley | Could You Be Loved | Bob Marley & The Wailers @d2542703
-ABBA | Voulez-Vous @d884040
-Diana Ross | Upside Down @d4677572
+Whitney Houston | I Wanna Dance with Somebody @d75981528
 Radiohead | Creep @d138547415
+Bee Gees | Stayin Alive @d139138743
+Queen | I Want to Break Free @d4092335521
+Queen | Another One Bites The Dust @d4092324041
+Joan Jett | I Love Rock 'N Roll @d3795205892
+Madonna | La Isla Bonita @d678372
+The Police | Every Breath You Take @d2525864
+Nena | 99 Luftballons @d572661982
+Queen | Don't Stop Me Now @d4092329741
+Bill Medley | The Time Of My Life @d13128250
+Kenny Loggins | Footloose @d134012978
+Mariah Carey | All I Want for Christmas Is You @d62710442
+Blondie | Call Me @d3104486
 The Cure | Boys Don't Cry @d1143625
-Marvin Gaye | Sexual Healing @d536979
-Imagination | Just an Illusion @d13394789
-Natalie Imbruglia | Torn @d992131
-Irene Cara | What a Feeling @d62419007
+Elton John | I'm Still Standing @d1171163
+Queen | We Will Rock You @d4092312801
+Whitney Houston | I Will Always Love You @d7675403
 The Police | Roxanne @d2525877
+Bonnie Tyler | Total Eclipse of the Heart @d532349
+Scorpions | Wind Of Change @d927900
+Pink Floyd | Another Brick In The Wall, Pt. 2 @d116914284
+Bruce Springsteen | Born in the U.S.A. @d15586213
+KISS | I Was Made For Lovin' You @d2267042
+Soft Cell | Tainted Love @d1173622
+Marvin Gaye | Sexual Healing @d536979
+Michael Sembello | Maniac @d540168502
+Nirvana | Come As You Are @d13791932
+AC/DC | Back In Black @d92720046
+U2 | With Or Without You @d912486
+Red Hot Chili Peppers | Californication @d725274
+Bruce Springsteen | Streets of Philadelphia @d552942362
+No Doubt | Don't Speak @d24246391
+Ricky Martin | María @d13704581
+Dire Straits | Sultans Of Swing @d2263033
+Natalie Imbruglia | Torn @d992131
+Ace of Base | All That She Wants @d94676692
+4 Non Blondes | What's Up? @d2184743
+Bob Marley | Could You Be Loved | Bob Marley & The Wailers @d2542703
+George Michael | Careless Whisper @d10392072
+John Travolta et Olivia Newton-John | You're The One That I Want | John Travolta;Olivia Newton-John;Grease @d781563062
+Blur | Song 2 @d3102130
+ABBA | Mamma Mia @d884030
+David Bowie | Let's Dance @d565656032
+Daft Punk | Around the World @d3129775
+Lenny Kravitz | Are You Gonna Go My Way @d3107395
+Supertramp | The Logical Song @d2503274
+The Offspring | The Kids Aren't Alright @d137233986
+Prince | Kiss @d664178
+Bronski Beat | Smalltown Boy @d428735732
+Shania Twain | Man! I Feel Like A Woman! @d537991732
+Pixies | Where Is My Mind? @d936899
+Irene Cara | Flashdance what a feeling @d62419007
+Jeff Buckley | Hallelujah @d108733464
+Madonna | Like a Virgin @d678336
+Michael Jackson | Don't Stop 'Til You Get Enough @d15586296
+Midnight Oil | Beds Are Burning @d13158212
+Van Halen | Jump @d97098410
+AC/DC | Thunderstruck @d92720102
+Redbone | Come and Get Your Love @d392284592
+Simple Minds | Don't You @d3158150
+INXS | Need You Tonight @d11282931
+Billy Joel | Uptown Girl @d1025659
+Ricky Martin | Livin' la Vida Loca @d13704591
+The Rolling Stones | Satisfaction @d7677778
+Blondie | Heart Of Glass @d3121608
+Bon Jovi | Livin' On A Prayer @d538660022
+The Bangles | Walk Like An Egyptian @d610231
+Queen | We Are The Champions @d4092339021
+Queen | The Show Must Go On @d4092326741
+Led Zeppelin | Stairway to Heaven @d88003859
+Christina Aguilera | Genie In a Bottle @d15627386
+Cher | Believe @d786717
+Kate Bush | Running Up That Hill @d2173954687
+Guns N' Roses | Knockin' On Heaven's Door @d505510232
+Tears for Fears | Everybody Wants To Rule The World @d2234314
+Supertramp | Breakfast In America @d2503276
+Journey | Don't Stop Believin' @d625643
+Lynyrd Skynyrd | Sweet Home Alabama @d24949681
+Dire Straits | Walk Of Life @d2514683
+Wham! | Last Christmas @d1036586
+Imagination | Just an Illusion @d13394789
+Bryan Adams | I Do It For You @d1182159
+Toto | Hold the Line @d1078779
+Jackson 5 | I Want You Back @d4188287
+Red Hot Chili Peppers | Under the Bridge @d785176
+Lionel Richie | All Night Long @d920062
+The Animals | House of the Rising Sun @d3155135
+Orchestral Manoeuvres In The Dark | Enola Gay @d3153778
+Simon & Garfunkel | Mrs. Robinson @d16148946
+Simon & Garfunkel | The Sound Of Silence @d2468570
+Youssou N'Dour | 7 Seconds @d1015065
+Dire Straits | Money For Nothing @d2514681
+Frankie Goes to Hollywood | Relax @d479307582
+Madonna | Vogue @d723903
+Jimmy Cliff | Reggae Night @d831295
+John Travolta et Olivia Newton-John | Summer Nights | John Travolta;Olivia Newton-John;Grease @d781563042
+Michael Jackson | Black or White @d15593566
+The Cardigans | Lovefool @d910474
+Nina Simone | Feeling Good @d62375102
+ABBA | Money, Money, Money @d884036
+The Police | Message In A Bottle @d2525861
+Spin Doctors | Two Princes @d831294
+Smash Mouth | All Star @d1565010
+Brandy | The Boy Is Mine @d662355
+Kim Carnes | Bette Davis Eyes @d3153065
+Bob Dylan | Knockin' On Heaven's Door @d71154320
+Cyndi Lauper | Time After Time @d72194073
+Des'ree | Life @d866829
+Berlin | Take My Breath Away @d7675055
+Queen | Under Pressure @d4091932171
+Jennifer Lopez | Let's Get Loud @d15475937
+Backstreet Boys | Everybody @d15608663
+Tom Jones | Sexbomb @d2459527
+Dead or Alive | You Spin Me Round @d2580769662
+Aerosmith | I Don't Want To Miss A Thing @d624823
+Lou Reed | Walk on the Wild Side @d97081744
+Pink Floyd | Money @d116914026
+Guns N' Roses | Sweet Child O' Mine @d518458172
+Louis Armstrong | What A Wonderful World @d906625
+The Clash | London Calling @d69924599
+Soundgarden | Black Hole Sun @d78631539
+UB40 | Kingston Town @d3167612
+Roy Orbison | Oh, Pretty Woman @d78033230
+Oasis | Don't Look Back In Anger @d985722002
+Tracy Chapman | Talkin' Bout a Revolution @d2271562
+Kim Wilde | Kids In America @d2891799832
+Tina Turner | The Best @d3142379
+Eagle-Eye Cherry | Save Tonight @d2252935
+Chris Isaak | Wicked Game @d788457
+Culture Club | Karma Chameleon @d3152791
+Yazoo | Don't Go @d12650195
+Michael Jackson | Wanna Be Startin' Somethin' @d831216
+Tears for Fears | Shout @d88845907
+The Offspring | Come Out and Play @d378299591
+Portishead | Glory Box @d982678
+The Offspring | Pretty Fly @d137233982
+Stevie Wonder | Part-Time Lover @d24967291
+The Buggles | Video Killed The Radio Star @d2509817
+Radiohead | Karma Police @d138539981
+ABBA | Voulez-Vous @d884040
+Sting | Englishman In New York @d2525863
+Bob Dylan | Like a Rolling Stone @d14477354
+Green Day | Basket Case @d678044
+Kajagoogoo | Too Shy @d3357587
+Creedence Clearwater Revival | Fortunate Son @d883648
+Nancy Sinatra | These Boots Are Made for Walkin' @d4210321
+Craig David | 7 Days @d143169102
+The Who | Baba O'Riley @d2121805
+Miami Sound Machine | Dr. Beat @d15742367
+The Doors | Riders on the Storm @d65445466
+Led Zeppelin | Whole Lotta Love @d78671026
+Guns N' Roses | Welcome To The Jungle @d518458092
 # années 2000
 Black Eyed Peas | I Gotta Feeling @d4619466
-Beyoncé | Crazy In Love
-Rihanna | Don't Stop The Music @d925108
-Sean Paul | Temperature @d4162693
-Outkast | Hey Ya! @d628266
-Britney Spears | Toxic @d15391618
-Black Eyed Peas | Pump It @d7375556
+Beyoncé | Crazy In Love @d609244
 Lady Gaga | Poker Face @d2603558
-Shakira | Hips Don't Lie @d12000456
-Jennifer Lopez | On The Floor @d10496671
-Beyoncé | Single Ladies @d2485118
-Rihanna | Umbrella @d925106
-David Guetta | Sexy Bitch @d673165762
-Rick Astley | Never Gonna Give You Up @d14408104
-Usher | Yeah! @d13783449
-Daft Punk | One More Time @d3157685
-Lady Gaga | Bad Romance @d4601933
 The White Stripes | Seven Nation Army @d1153182282
-David Guetta | Love Don't Let Me Go @d3087828
-Kesha | TiK ToK @d15595929
-Katy Perry | I Kissed A Girl @d3169161
-Madonna | Hung Up @d679217
-Justin Timberlake | SexyBack @d15489383
-Sophie Ellis-Bextor | Murder On The Dancefloor @d4181750
-Eminem | Without Me @d916424
-Estelle | American Boy @d1855507607
-Amy Winehouse | Back To Black @d2176856
-Madcon | Beggin @d16284181
-Shakira | Whenever, Wherever @d15211178
-U2 | With Or Without You @d347363311
+Britney Spears | Toxic @d15391618
 Coldplay | Viva La Vida @d3157972
+Sean Paul | Temperature @d4162693
+Shakira | Whenever, Wherever @d15211178
+Shakira | Hips Don't Lie @d12000456
+Amy Winehouse | Back To Black @d2176856
+Katy Perry | I Kissed A Girl @d3169161
+Usher | Yeah! @d13783449
+Kesha | TiK ToK @d4764905
 Destiny's Child | Say My Name @d580936
-Flo Rida | Right Round @d4162078
-Mary J. Blige | Family Affair @d1161679
-Daddy Yankee | Gasolina @d3165861441
-Gossip | Heavy Cross @d3056960
+Beyoncé | Single Ladies @d2485118
+Daft Punk | One More Time @d3135553
 U2 | Sunday Bloody Sunday @d1579265
-Elvis Presley | Jailhouse Rock @d6596867
-Gnarls Barkley | Crazy @d2794160
-Beyoncé | Halo @d2553265
-Lady Gaga | Just Dance @d4709947
-Britney Spears | Womanizer @d82199332
-Depeche Mode | Just Can't Get Enough @d68513610
-Jay-Z | Empire State Of Mind @d90533119
+Rick Astley | Never Gonna Give You Up @d14408104
 Anastacia | I'm Outta Love @d574984
-Dr. Dre | Still D.R.E. @d128743581
-Eminem | Lose Yourself @d1109731
+TLC | No Scrubs @d1075781
+Black Eyed Peas | Pump It @d7375556
+Sophie Ellis-Bextor | Murder On The Dancefloor @d4181750
+Estelle | American Boy @d1855507607
+Lady Gaga | Bad Romance @d4601933
+Elvis Presley | Jailhouse Rock @d6596867
+Mary J. Blige | Family Affair @d1161679
+Evanescence | Bring Me To Life @d80274512
+Depeche Mode | Just Can't Get Enough @d68513610
+Shaggy | It Wasn't Me @d952870
+Justin Timberlake | SexyBack @d15489383
+Kylie Minogue | Can't Get You out of My Head @d3098100
+Gossip | Heavy Cross @d3056960
+Depeche Mode | Personal Jesus @d68513563
+Franz Ferdinand | Take Me Out @d4315684
+Justin Timberlake | Cry Me a River @d969494
+Kavinsky | Nightcall @d64920072
+Jamiroquai | Virtual Insanity @d1884719637
+Madcon | Beggin @d16284181
+Iggy Pop | The Passenger @d3121463
+David Guetta | Sexy Bitch @d673165762
 Amy Winehouse | Rehab @d2176852
+Beyoncé | Halo @d2553265
+Stevie Wonder | Superstition @d596034702
+Madonna | Like a Prayer @d664507
+Juanes | La Camisa Negra @d1155001
+Jennifer Lopez | On The Floor @d8930372
+Fools Garden | Lemon Tree @d3750761902
+The Rolling Stones | Start Me Up @d4125592
+Michael Jackson | Smooth Criminal @d4603400
+Britney Spears | Oops!...I Did It Again @d13142617
+Lady Gaga | Just Dance @d4709947
+The Beatles | Let It Be @d116348656
+The Rolling Stones | Angie @d2124880
 Sean Kingston | Beautiful Girls @d13705276
-Rihanna | S&M @d13529559
+Placebo | The Bitter End @d1892440847
+Madonna | Hung Up @d679217
+David Guetta | Love Don't Let Me Go @d3087828
+Gnarls Barkley | Crazy @d2794160
+Britney Spears | Womanizer @d82199332
+Jermaine Jackson | When the Rain Begins to Fall @d4311056
+Green Day | Boulevard of Broken Dreams @d6611231
+The Cure | Close To Me @d1143634
+Cascada | Everytime We Touch @d79976878
+Aretha Franklin | Respect @d904732
+Aerosmith | Dream On @d2431707315
+Shaggy | Hey Sexy Lady @d502768092
+Ray Charles | Hit the Road Jack @d62882810
+Gwen Stefani | The Sweet Escape @d886428
+Santana | Maria Maria @d82241406
+t.A.T.u. | All The Things She Said @d884756
+Amy Macdonald | This Is The Life @d882691
+The Rembrandts | I'll Be There for You @d769477
+U2 | New Year's Day @d1579267
+Bon Jovi | It's My Life @d577487252
+Jason Mraz | I'm Yours @d2686140
+Katy Perry | Hot N Cold @d3160142
+Nelly Furtado | Promiscuous @d2430338
+Nelly Furtado | Maneater @d1151141
+Christina Aguilera | Lady Marmalade @d2438245
+The Pussycat Dolls | Don't Cha @d1161005
+Destiny's Child | Survivor @d5817089
+James Blunt | You're Beautiful @d2659940
+Jimi Hendrix | Hey Joe @d4969003
+Daft Punk | Harder, Better, Faster, Stronger @d3135556
+Daddy Yankee | Gasolina @d3165861441
+Madonna | Material Girl @d723861
+Richard Sanderson | Reality @d93114370
+Sum 41 | In Too Deep @d1125083
+Elton John | Can You Feel the Love Tonight @d3117869
+System of a Down | Chop Suey! @d859699
+Keane | Somewhere Only We Know @d2317363
+Muse | Uprising @d4195713
+Nelly Furtado | Say It Right @d1151147
+The Beatles | Here Comes The Sun @d116348464
+Maroon 5 | This Love @d1165301
+The Strokes | Last Nite @d958109
+The Ting Tings | Shut Up And Let Me Go @d873558
+Alanis Morissette | Ironic @d789250
+Patti Smith | Because the Night @d13438425
+Mario | Let Me Love You @d597166
+One-T | The Magic Key @d3026450
+Justice | D.A.N.C.E. @d10284909
+Hoobastank | The Reason @d634445372
+Counting Crows | Mr. Jones @d1138006
+Daniel Powter | Bad Day @d6685848
+Muse | Starlight @d3590185
+Avril Lavigne | Complicated @d15587465
+Red Hot Chili Peppers | Snow @d680518
+Phil Collins | Je Veux Savoir @d3118071
+Jimi Hendrix | All Along the Watchtower @d4952889
+P!nk | Get the Party Started @d7512049
+Nelly Furtado | I'm Like A Bird @d7562977
 # années 2010
-Macklemore | Can't Hold Us @d61424044
 Daft Punk | Get Lucky @d66609426
-Mark Ronson | Uptown Funk @d92734438
 Ed Sheeran | Shape of You @d139470659
-Pharrell Williams | Happy @d394338442
+Mark Ronson | Uptown Funk @d92734438
 The Weeknd | Blinding Lights @d908604612
-Justin Timberlake | Can't Stop the Feeling! @d124237488
-LMFAO | Party Rock Anthem @d12565420
-Shakira | Waka Waka @d68473089
-Lykke Li | I Follow Rivers @d15165351
-Pitbull | Timber @d71403230
-David Guetta | Titanium @d62847142
-Tom Odell | Another Love @d65723649
-David Guetta | Memories @d5400243
-Tones and I | Dance Monkey @d739870792
+Eagles | Hotel California @d426703682
+Lady Gaga | Shallow @d561856742
+R.E.M. | Losing My Religion @d136334560
 Carly Rae Jepsen | Call Me Maybe @d17826508
 Sia | Chandelier @d79587580
-Lady Gaga | Shallow @d561856742
-Calvin Harris | One Kiss @d482990352
-Sia | Cheap Thrills @d118195184
-Kungs | This Girl @d135373112
-Major Lazer | Lean On @d113876568
-Rihanna | Diamonds @d60978718
-Maroon 5 | Moves Like Jagger @d107369616
-Rihanna | We Found Love @d14525574
-Bruno Mars | 24K Magic @d136336110
-Macklemore | Thrift Shop | Macklemore & Ryan Lewis @d61424045
-OMI | Cheerleader @d78098991
-Avicii | Wake Me Up @d70266756
-Bruno Mars | Locked out of Heaven @d62724015
 Taylor Swift | Shake It Off @d89077555
-Rihanna | Only Girl @d13529563
-DJ Snake | Taki Taki @d716383912
-Pitbull | Give Me Everything @d10308117
-will.i.am | Scream & Shout @d62439051
-Eagles | Hotel California @d426703682
-Flo Rida | Good Feeling @d65232772
-Nicki Minaj | Starships @d28852751
-R.E.M. | Losing My Religion @d136334560
-Deorro | Bailar @d123373232
-Bruno Mars | Treasure @d62724017
-Dua Lipa | Levitating @d1124841682
-Drake | One Dance @d124603270
-LMFAO | Sexy And I Know It @d12565421
+Lykke Li | I Follow Rivers @d15165351
+Avicii | Wake Me Up @d70266756
+Justin Timberlake | CAN'T STOP THE FEELING! @d124237488
 Psy | Gangnam Style @d60726278
-Calvin Harris | How Deep Is Your Love @d103996098
-Shawn Mendes | Señorita @d698905582
-Zara Larsson | Lush Life @d144389048
-Katy Perry | Firework @d6812361
-The Weeknd | I Feel It Coming @d136889434
-Madcon | Don't Worry @d97094250
-Calvin Harris | This Is What You Came For @d123883254
-Calvin Harris | Feels @d374051471
-SAINt JHN | Roses @d770293952
-Måneskin | Beggin' @d437046332
+The Verve | Bitter Sweet Symphony @d398570642
+David Guetta | Titanium @d62847142
+Tones and I | Dance Monkey @d739870792
+Tom Odell | Another Love @d65723649
+LMFAO | Party Rock Anthem @d12565420
+Shakira | Waka Waka @d68473089
+Sia | Cheap Thrills @d118986142
+OMI | Cheerleader @d78098991
+Rage Against the Machine | Killing In The Name @d62082829
+Major Lazer | Lean On @d113876568
+Maroon 5 | Moves Like Jagger @d12724819
+Billie Eilish | bad guy @d655095912
 Adele | Rolling in the Deep @d8086126
-Foster the People | Pumped Up Kicks @d15546830
-Calvin Harris | Summer @d88936747
-Icona Pop | I Love It @d54420921
+The Rolling Stones | Paint It, Black @d7818900
+David Guetta | Memories @d5400243
+Calvin Harris | One Kiss @d482990352
+Kungs | This Girl @d135373112
+Metallica | Nothing Else Matters @d1483825282
+Ray Parker Jr. | Ghostbusters @d128547767
+Camila Cabello | Havana @d447098092
+Katy Perry | Firework @d6812361
+OneRepublic | Counting Stars @d78527795
 Rag'n'Bone Man | Human @d140869461
-David Bowie | Let's Dance @d565656032
-Robin Thicke | Blurred Lines @d70335406
-Daft Punk | Instant Crush @d67238732
-Justin Bieber | Beauty And A Beat @d37027991
-John Lennon | Imagine @d7193834
-Doja Cat | Say So @d797228462
-Maroon 5 | Sugar @d100052800
-Train | Hey, Soul Sister @d563683852
-Coldplay | Something Just Like This @d142706538
 Imagine Dragons | Believer @d528330441
+Prince | Purple Rain @d374283061
+Adele | Skyfall @d82715364
+Imagine Dragons | Radioactive @d63510358
+Foster the People | Pumped Up Kicks @d15546830
+John Lennon | Imagine @d7193834
+Bruno Mars | 24K Magic @d136336110
+The Weeknd | I Feel It Coming @d136889434
+Bruno Mars | Locked out of Heaven @d62724015
+DJ Snake | Taki Taki @d716383912
 John Legend | All of Me @d70079770
+Beyoncé | Run the World @d10686934
+will.i.am | Scream & Shout @d62439051
+Zara Larsson | Lush Life @d144389048
+Måneskin | Beggin' @d437046332
+Bruno Mars | Treasure @d62724017
+Robin Thicke | Blurred Lines @d65444691
+Gotye | Somebody That I Used To Know @d14993990
+LMFAO | Sexy And I Know It @d12565421
+Calvin Harris | Summer @d88936747
+Justin Bieber | Sorry @d112662366
+Justin Bieber | Baby @d5606967
+Phil Collins | In the Air Tonight @d134036212
+Phil Collins | Another Day in Paradise @d134036248
+Deep Purple | Smoke On The Water @d60840057
+Shawn Mendes | Señorita @d698905582
+Daft Punk | Instant Crush @d67238732
+Hozier | Take Me To Church @d84791735
+Ariana Grande | 7 rings @d629899842
+Metallica | Enter Sandman @d1483825212
+Dua Lipa | Levitating @d1124841682
+Maroon 5 | Sugar @d100052800
+Coldplay | A Sky Full of Stars @d78129603
+Twenty One Pilots | Stressed Out @d99976952
+Calvin Harris | Feels @d374051471
+Train | Hey, Soul Sister @d563683852
+Bananarama | Venus @d421388682
+Calvin Harris | This Is What You Came For @d123883254
+Adele | Someone Like You @d8086136
+Sade | Smooth Operator @d10686127
+Maroon 5 | Girls Like You @d498130042
+Passenger | Let Her Go @d64482460
+Sia | Unstoppable @d117708444
+Katy Perry | Roar @d71645431
+George Michael | Faith @d8146779
+Vance Joy | Riptide @d67354825
+Michael Jackson | Bad @d59509531
+David Bowie | "Heroes" @d461043312
+Major Lazer | Watch Out For This @d569166582
+ZZ Top | La Grange @d694980152
+Ed Sheeran | Thinking out Loud @d79875064
+The Beatles | Hey Jude @d116348632
+Imagine Dragons | Demons @d63510361
+Lana Del Rey | Summertime Sadness @d18190280
+Sia | Snowman @d424438852
+Sex Pistols | God Save The Queen @d60742395
+Lana Del Rey | Video Games @d15425694
+Coldplay | Paradise @d14299589
+The Smashing Pumpkins | 1979 @d68976286
+Genesis | I Can't Dance @d14637544
+Madcon | Don't Worry @d97094250
+Paul Simon | You Can Call Me Al @d6599483
+Calvin Harris | How Deep Is Your Love @d103996098
+SAINt JHN | Roses @d770293952
 # aujourd'hui
 Miley Cyrus | Flowers @d2105158337
 Harry Styles | As It Was @d1703487577
-Bad Bunny | NUEVAYoL @d3171002981
-Shakira | Dai Dai @d4015341011
-Rema | Calm Down @d1873297197
 ROSÉ et Bruno Mars | APT. | ROSÉ;Bruno Mars @d3050380851
-Elton John | Cold Heart @d1457025872
-Dua Lipa | Fever @d1120361182
-Taylor Swift | The Fate of Ophelia @d3579685431
-Bad Bunny | DtMF @d3171003131
+Rema | Calm Down @d1644464022
+Sabrina Carpenter | Espresso @d2743578151
+Shakira | Dai Dai @d4015341011
 Beyoncé | TEXAS HOLD 'EM @d2658723742
-ROSALÍA | LA FAMA @d1685337397
+Dua Lipa | Fever @d1120361182
 The Weeknd | Save Your Tears @d908604632
-Lady Gaga | Die With A Smile @d2947516331
-Dua Lipa | Training Season @d2661514912
-ROSALÍA | DESPECHÁ @d1841999507
 Dua Lipa | Houdini @d2525537871
+Bad Bunny | NUEVAYoL @d3171002981
+Taylor Swift | The Fate of Ophelia @d3579685431
 Benson Boone | Beautiful Things @d2610711672
+Bad Bunny | DtMF @d3171003131
+Billie Eilish | BIRDS OF A FEATHER @d2801558052
+ROSALÍA | DESPECHÁ @d1841999507
+Lady Gaga | Die With A Smile @d2947516331
+ROSALÍA | LA FAMA @d1685337397
+Dua Lipa | Training Season @d2661514912
+Elton John | Cold Heart @d1457025872
+Ed Sheeran | Bad Habits @d1409072752
 David Guetta | I'm Good @d2107937657
 Tame Impala | Dracula @d3818963601
-Bad Bunny | DÁKITI @d1122450992
