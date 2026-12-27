@@ -93,12 +93,13 @@ function salon() {
   const j = mien(), r = v.reglages, h = hote(), chef = v.joueurs.find(x => x.id === v.hote);
   const gens = `<ul class="gens">${v.joueurs.map(x => `<li class="${x.ici ? "" : "parti"}">${tete(x.avatar)}<span>${esc(x.nom)}</span>${h && x.id !== moi.id ? `<button data-a="exclure" data-v="${x.id}" aria-label="Retirer ${esc(x.nom)}">×</button>` : ""}</li>`).join("")}</ul>`;
   if (!h) return `<div class="centre">${tete(j.avatar, "grandetete")}<h1>${esc(j.nom)}</h1><p class="aide">Tu es dans la salle ${esc(code)}.<br>${esc(chef ? chef.nom : "L'hôte")} lance la partie.</p><button class="lien" data-a="changer">Changer de pseudo ou de personnage</button></div>${gens}`;
+  const pris = r.libres.filter(t => r.themes.includes(t.id)).length;
   const libres = r.libres.map(t => `<button data-a="regler" data-k="theme" data-v="${esc(JSON.stringify(t.id))}" aria-pressed="${r.themes.includes(t.id)}">${esc(t.nom)}</button>`).join("");
   return `<div class="haut">${tete(j.avatar)}<b>${esc(j.nom)}, tu es l'hôte</b><button class="lien" data-a="changer">Modifier</button></div>
-    <div class="groupe"><h2>Thèmes</h2><div class="choix">${v.themes.map(t => `<button data-a="regler" data-k="theme" data-v="${esc(JSON.stringify(t.id))}" aria-pressed="${r.themes.includes(t.id)}">${esc(t.nom)}</button>`).join("")}${libres}</div></div>
-    <div class="groupe"><h2>Thème libre</h2><div class="ligne"><input type="text" id="q" maxlength="100" placeholder="Artiste, genre, lien" autocomplete="off" enterkeyhint="search" value="${esc(ui.q)}"><button class="second" data-a="chercher">${ui.cherche ? "Recherche" : "Chercher"}</button></div>
+    <div class="groupe"><h2>Thèmes</h2><div class="choix">${v.themes.map(t => `<button data-a="regler" data-k="theme" data-v="${esc(JSON.stringify(t.id))}" aria-pressed="${r.themes.includes(t.id)}">${esc(t.nom)}</button>`).join("")}</div></div>
+    <details><summary>Thèmes perso${pris ? ` (${pris})` : ""}</summary><div class="groupe">${libres ? `<div class="choix">${libres}</div>` : ""}<div class="ligne"><input type="text" id="q" maxlength="100" placeholder="Artiste, genre, lien" autocomplete="off" enterkeyhint="search" value="${esc(ui.q)}"><button class="second" data-a="chercher">${ui.cherche ? "Recherche" : "Chercher"}</button></div>
       ${ui.ajout ? `<p class="erreur">${esc(ui.ajout)}</p>` : ""}
-      ${ui.liste ? `<div class="resultats">${ui.liste.map((x, i) => `<button data-a="ajouter" data-v="${i}"><img src="${esc(x.image)}" alt="" loading="lazy"><span><b>${esc(x.nom)}</b><small>${esc(x.detail)}</small></span></button>`).join("") || '<p class="aide">Rien trouvé. Essaie un autre mot.</p>'}</div>` : ""}</div>
+      ${ui.liste ? `<div class="resultats">${ui.liste.map((x, i) => `<button data-a="ajouter" data-v="${i}"><img src="${esc(x.image)}" alt="" loading="lazy"><span><b>${esc(x.nom)}</b><small>${esc(x.detail)}</small></span></button>`).join("") || '<p class="aide">Rien trouvé. Essaie un autre mot.</p>'}</div>` : ""}</div></details>
     <div class="groupe"><h2>Jeu</h2><div class="choix deux">${boutonsDe("mode", MODES, r.mode)}</div><p class="aide">${AIDES[r.mode]}</p></div>
     <div class="groupe"><h2>Nombre de morceaux</h2><div class="choix egal">${boutonsDe("manches", [10, 15, 20, 30].map(n => [n, n]), r.manches)}</div></div>
     <div class="groupe"><h2>Secondes d'écoute</h2><div class="choix egal">${boutonsDe("duree", [1, 5, 10, 15, 20, 30].map(n => [n, n]), r.duree)}</div>${v.apres ? `<p class="aide">Puis ${v.apres / 1000} secondes sans musique pour répondre.</p>` : ""}</div>
@@ -183,10 +184,11 @@ function afficher() {
   if (nouveau || app.dernier !== html) {
     const ici = document.activeElement?.id, texte = s && !nouveau ? s.value : "", haut = scrollY, ouvert = app.querySelector("details")?.open;
     app.innerHTML = app.dernier = html;
+    const menu = app.querySelector("details");
+    if (menu && ouvert && !nouveau) menu.open = true;
     const e = ici && document.getElementById(ici);
     if (e && !nouveau) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); }
     if (texte && document.getElementById("saisie")) document.getElementById("saisie").value = texte;
-    if (ouvert && !nouveau) app.querySelector("details").open = true;
     scrollTo(0, nouveau ? 0 : haut);
   }
   if (v && v.phase === "ecoute" && mien()) {

@@ -178,6 +178,7 @@ const AIDES = {
   voix: "Personne ne buzze. La télé donne la réponse à la fin.",
 };
 
+let deroule = false;
 function salon() {
   const r = v.reglages, ici = v.joueurs;
   $("combien").textContent = ici.length ? `${ici.length} joueur${ici.length > 1 ? "s" : ""}` : "On attend les joueurs";
@@ -189,7 +190,11 @@ function salon() {
     li.classList.toggle("parti", !x.ici);
     li.classList.toggle("hote", x.id === v.hote);
   });
-  boutons($("themes"), v.themes.concat(r.libres), id => r.themes.includes(id), id => regler("theme", id));
+  // Les thèmes perso restent repliés derrière un seul bouton.
+  const perso = r.libres.length ? [{ id: "perso", nom: "Thèmes perso" }] : [];
+  boutons($("themes"), v.themes.concat(perso, deroule ? r.libres : []),
+    id => id === "perso" ? r.libres.some(t => r.themes.includes(t.id)) : r.themes.includes(id),
+    id => { if (id !== "perso") return regler("theme", id); deroule = !deroule; salon(); });
   boutons($("modes"), MODES, id => r.mode === id, id => regler("mode", id));
   boutons($("manches"), [10, 15, 20, 30].map(n => ({ id: n, nom: String(n) })), id => r.manches === id, id => regler("manches", id));
   boutons($("durees"), [1, 5, 10, 15, 20, 30].map(n => ({ id: n, nom: String(n) })), id => r.duree === id, id => regler("duree", id));

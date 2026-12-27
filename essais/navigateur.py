@@ -77,6 +77,7 @@ with sync_playwright() as p:
     try:
         if MODE == "salon":
             h = tels[0]
+            photo(h, "tel-perso-replie"); assert not h.is_visible("#q"); h.click("summary")
             h.fill("#q", "Orelsan"); h.click("[data-a=chercher]")
             h.wait_for_selector(".resultats button", timeout=15000)
             photo(h, "tel-recherche")
@@ -84,6 +85,15 @@ with sync_playwright() as p:
             h.click(".resultats button")
             attends(h, "() => v.reglages.libres.length === 1", t=20)
             dire("thème libre :", h.evaluate("v.reglages.libres"))
+            for i, x in enumerate(("Daft Punk", "Stromae", "Queen"), 2):
+                h.fill("#q", x); h.click("[data-a=chercher]"); h.wait_for_selector(".resultats button", timeout=15000); h.click(".resultats button")
+                attends(h, "n => v.reglages.libres.length === n", i, t=20)
+            h.wait_for_timeout(400); photo(h, "tel-perso-ouvert"); dire("menu du tel resté ouvert :", h.is_visible("#q"), h.inner_text("summary"))
+            combien = lambda: tele.evaluate("[...document.querySelectorAll('#themes button')].map(b => b.textContent).slice(9)")
+            dire("télé, replié :", combien()); photo(tele, "perso-replie")
+            tele.focus("#themes button:nth-child(10)"); tele.keyboard.press("Enter"); tele.wait_for_timeout(300); dire("déplié :", combien()); photo(tele, "perso-ouvert")
+            dire("rien ne dépasse :", tele.evaluate("[...document.querySelectorAll('#salon [data-f]')].every(e => { const r = e.getBoundingClientRect(); return r.right < 1900 && r.bottom < 1070; })"))
+            tele.keyboard.press("Enter"); tele.wait_for_timeout(200); dire("replié de nouveau :", combien())
             tele.focus("#wifi"); tele.keyboard.press("Enter"); tele.wait_for_timeout(300); photo(tele, "wifi-vide")
             tele.fill("#w-nom", 'Café; "Essai"'); tele.fill("#w-cle", "motdepasse,faux"); tele.click("#fenetre-boutons .principal"); tele.wait_for_timeout(300); photo(tele, "wifi")
             tele.keyboard.press("Escape"); tele.wait_for_timeout(200)

@@ -97,6 +97,7 @@ input.code { font: 800 46px/1 Titre, sans-serif; letter-spacing: .12em; text-ali
 .score span:last-child { font: 800 19px/1 Titre, sans-serif; font-variant-numeric: tabular-nums; }
 .score span:nth-child(3) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 details { background: var(--carte); border-radius: 16px; padding: 0 16px; }
+details .groupe { padding-bottom: 16px; }
 summary { min-height: 54px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .morceaux { list-style: none; padding-bottom: 12px; display: grid; gap: 10px; }
 .morceaux li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; line-height: 1.25; }
