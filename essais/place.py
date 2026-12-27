@@ -87,8 +87,12 @@ with sync_playwright() as p:
         if os.environ.get("IMAGE"): page.screenshot(path=os.environ["IMAGE"])
         ordre(type="suivant"); phase("ecoute"); page.wait_for_timeout(500); controler(page, f"{mode} manche suivante")
         if mode == "qcm":
-            for _ in range(4): ordre(type="suivant"); phase("revele"); page.wait_for_timeout(60); ordre(type="suivant"); page.wait_for_function("['ecoute', 'classement'].includes(v.phase)", timeout=9000)
-            phase("classement"); eprouver("classement")
+            for _ in range(4):
+                for id, s in (("lea111", "secret1"), ("tom111", "secret2")): page.evaluate("([id, s]) => partie.demander(id, { type: 'choix', i: partie.triche().bonne, s })", [id, s])
+                phase("revele"); page.wait_for_timeout(60); ordre(type="suivant"); page.wait_for_function("['ecoute', 'classement'].includes(v.phase)", timeout=9000)
+            phase("classement")
+            if page.inner_text("#serie") != "Léa et Tom : 4 bonnes réponses de suite": rates.append("série : " + page.inner_text("#serie"))
+            eprouver("classement")
         ordre(type="finir"); phase("podium"); page.wait_for_timeout(1500); controler(page, f"{mode} fin")
         ordre(type="salon"); phase("salon"); controler(page, f"{mode} retour au salon")
     page.reload(); phase("salon"); controler(page, "appli rouverte")

@@ -9,6 +9,8 @@ const DUREES = [1, 5, 10, 15, 20, 30];
 const APRES = 10000; // après 1, 5 ou 10 secondes de musique, le temps qui reste pour répondre
 const AVATARS = 12;
 const REPONDRE = 10000; // le temps de parler après un buzz
+const REPONSE = 18000; // la réponse à l'écran ; la moitié une fois que l'hôte a tranché un buzz
+const BUZZ = { tout: 1000, moitie: 500, non: -500 };
 const TOP = { id: "top", nom: "Top du moment", type: "chanson", playlist: 1109890291 };
 
 const melanger = l => {
@@ -227,15 +229,14 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   };
   const reponse = j => {
     const r = manche().reponses;
-    if (!r.has(j.id)) r.set(j.id, { trouve: {}, passe: false, bloque: false });
+    if (!r.has(j.id)) r.set(j.id, { trouve: {}, passe: false });
     return r.get(j.id);
   };
   const fini = j => {
     const r = manche().reponses.get(j.id);
     if (!r) return false;
     if (reglages.mode === "qcm") return r.choix !== undefined;
-    if (reglages.mode === "buzzer") return r.bloque;
-    if (reglages.mode === "voix") return false;
+    if (reglages.mode === "buzzer" || reglages.mode === "voix") return false;
     return r.passe || Object.keys(r.trouve).length === manche().cibles.length;
   };
   function peutEtreFinir() {
@@ -279,9 +280,9 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   }
 
   // Le premier message reçu coupe la musique ; le gagnant est celui qui a appuyé le plus tôt.
-  // Il a dix secondes pour parler, puis la réponse s'affiche et l'hôte dit si c'était bon.
+  // Il a dix secondes pour parler, moins si l'hôte montre la réponse avant ; l'hôte dit ensuite si c'était bon.
   function buzzer(j, quand) {
-    if (pause || reglages.mode !== "buzzer" || (phase !== "ecoute" && !(phase === "buzz" && !buzz.id)) || reponse(j).bloque) return;
+    if (pause || reglages.mode !== "buzzer" || (phase !== "ecoute" && !(phase === "buzz" && !buzz.id))) return;
     const h = Date.now(), appui = Number.isFinite(quand) ? Math.min(h, Math.max(h - 1500, quand)) : h;
     if (phase === "ecoute") {
       const celui = buzz = { id: null, appuis: [], reste: reste(), depuis: h };
@@ -310,26 +311,16 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   }
 
   function juger(verdict) {
-    const bon = verdict === "tout" || verdict === "moitie";
-    if (!bon && verdict !== "non") return;
-    if (phase === "revele" && manche().attend) {
-      const j = joueurs.get(manche().attend);
-      manche().attend = null;
-      if (j) { if (bon) reponse(j).juste = verdict; crediter(j); rangs(); }
-      dans(5000, suivant);
-      return diffuser();
-    }
-    if (phase !== "buzz" || !buzz.id) return;
-    const j = joueurs.get(buzz.id);
-    if (bon && j) {
-      Object.assign(reponse(j), { juste: verdict, temps: buzz.temps });
-      buzz = null;
-      return reveler();
-    }
-    if (j) reponse(j).bloque = true;
-    const l = actifs();
-    if (l.length && l.every(fini)) { buzz = null; return reveler(); }
-    reprendre();
+    if (!["tout", "moitie", "non"].includes(verdict) || phase !== "revele" || !manche().attend) return;
+    // Un double appui sur « Voir la réponse » ne doit pas tomber sur « Tout bon ».
+    if (Date.now() - manche().montree < 600 / vitesse) return;
+    const j = joueurs.get(manche().attend);
+    manche().attend = null;
+    reponse(j).verdict = verdict;
+    crediter(j);
+    rangs();
+    dans(REPONSE / 2, suivant);
+    diffuser();
   }
 
   function points(r, m) {
@@ -339,7 +330,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
       const juste = r.choix === m.bonne;
       return { gain: juste ? dizaine(300 + 700 * part(r.temps)) : 0, juste };
     }
-    if (reglages.mode === "buzzer") return { gain: !r.juste ? 0 : r.juste === "tout" ? 1000 : 500, juste: !!r.juste };
+    if (reglages.mode === "buzzer") return { gain: BUZZ[r.verdict] || 0, juste: BUZZ[r.verdict] > 0 };
     if (reglages.mode === "voix") return { gain: 0, juste: false };
     const l = Object.values(r.trouve), nb = m.cibles.length;
     const gain = l.reduce((s, x) => s + dizaine((300 + 700 * part(x.temps)) / nb) + (x.premier ? 100 : 0), 0);
@@ -373,13 +364,13 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     rangs();
     vus.add(cleDe(m.piste));
     jouees.push({ cle: cleDe(m.piste), titre: m.piste.t, artiste: m.piste.a, oeuvre: m.piste.o || "", pochette: m.pochette });
-    // Personne n'a encore dit si c'était bon : on laisse le temps de trancher.
-    dans(m.attend ? 25000 : 9000, suivant);
+    m.montree = Date.now();
+    // Après un buzz, la réponse reste tant que l'hôte n'a pas tranché.
+    if (m.attend) arreter(); else dans(REPONSE, suivant);
     diffuser();
   }
 
   function suivant() {
-    if (manche().attend) { const j = joueurs.get(manche().attend); manche().attend = null; if (j) crediter(j); }
     if (phase === "revele" && reglages.mode !== "voix" && (n + 1) % 5 === 0 && n + 1 < total) {
       phase = "classement";
       dans(7000, suivant);
@@ -449,6 +440,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   function sortir(id) {
     if (!joueurs.delete(id)) return;
     if (phase === "buzz" && buzz.id === id) reprendre();
+    if (phase === "revele" && manche().attend === id) { manche().attend = null; dans(REPONSE / 2, suivant); }
     if (hote === id) nouvelHote();
     peutEtreFinir();
   }
@@ -517,7 +509,9 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   }
 
   function avancer() {
+    if (phase === "buzz" && !buzz.id) return;
     if (phase === "ecoute" || phase === "buzz") return reveler();
+    if (phase === "revele" && manche().attend) return;
     if (phase === "revele" || phase === "classement") { pause = false; return suivant(); }
   }
 
@@ -566,7 +560,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
         const r = ouverte ? m.reponses.get(j.id) : null;
         return {
           id: j.id, nom: j.nom, avatar: j.avatar, score: j.score, rang: j.rang, avant: j.avant, ici: j.ici, serie: j.serie,
-          fini: ouverte ? fini(j) : false, trouve: r ? Object.keys(r.trouve) : [], bloque: !!(r && r.bloque),
+          fini: ouverte ? fini(j) : false, trouve: r ? Object.keys(r.trouve) : [],
           ...(montre && { gain: j.gain, juste: j.juste, temps: j.temps, fois: j.fois, choix: r ? r.choix : undefined }),
         };
       }),

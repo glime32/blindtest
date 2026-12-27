@@ -121,7 +121,7 @@ async function buzzer() {
   assert.equal(t.v.phase, "buzz", "seul l'hôte tranche");
 }
 
-// Dix secondes après le buzz la réponse tombe toute seule, et l'hôte dit alors si c'était bon.
+// La réponse tombe toute seule dix secondes après le buzz, ou dès que l'hôte la demande ; il ne tranche qu'ensuite.
 async function dixSecondes() {
   const t = table(undefined, 12);
   t.entrer("lea111", "Léa"); t.entrer("tom111", "Tom");
@@ -137,6 +137,12 @@ async function dixSecondes() {
   assert.equal(t.v.attend, "tom111");
   assert.ok(t.v.solution.titre);
   assert.equal(t.v.joueurs[1].score, 0);
+  t.faire("lea111", { type: "juger", v: "tout" });
+  assert.equal(t.v.attend, "tom111", "un double appui ne tranche pas");
+  await pause(2200);
+  assert.deepEqual([t.v.phase, t.v.attend], ["revele", "tom111"], "la réponse reste tant que l'hôte n'a pas tranché");
+  t.faire("lea111", { type: "suivant" });
+  assert.equal(t.v.phase, "revele", "il faut trancher avant de passer");
   t.faire("lea111", { type: "juger", v: "moitie" });
   assert.equal(t.v.attend, null);
   assert.deepEqual([t.v.joueurs[1].score, t.v.joueurs[1].serie, t.v.joueurs[1].rang], [500, 1, 1]);
@@ -144,18 +150,30 @@ async function dixSecondes() {
   assert.equal(t.v.joueurs[1].score, 500, "on ne tranche qu'une fois");
   t.faire("lea111", { type: "suivant" });
   await attendre(() => t.v.phase === "ecoute" && t.v.manche === 2, "manche 2");
-  const reste = t.v.reste;
-  t.faire("tom111", { type: "buzz" });
-  await attendre(() => t.v.buzz && t.v.buzz.id, "buzz");
-  t.faire("lea111", { type: "juger", v: "non" });
-  assert.equal(t.v.phase, "ecoute", "raté : la musique repart pour les autres");
-  assert.ok(Math.abs(t.v.reste - reste) < 60, "le temps d'écoute n'a pas filé pendant le buzz");
-  t.faire("tom111", { type: "buzz" });
-  assert.equal(t.v.phase, "ecoute", "Tom est hors jeu pour ce morceau");
   t.faire("lea111", { type: "buzz" });
-  await attendre(() => t.v.buzz && t.v.buzz.id === "lea111", "Léa");
+  t.faire("lea111", { type: "suivant" });
+  assert.equal(t.v.phase, "buzz", "pas de réponse avant de savoir qui a buzzé");
+  await attendre(() => t.v.buzz && t.v.buzz.id, "buzz");
+  for (const x of ["tout", "moitie", "non"]) t.faire("lea111", { type: "juger", v: x });
+  assert.equal(t.v.phase, "buzz", "on ne tranche pas avant la réponse");
+  t.faire("tom111", { type: "suivant" });
+  assert.equal(t.v.phase, "buzz", "seul l'hôte montre la réponse");
+  t.faire("lea111", { type: "suivant" });
+  assert.deepEqual([t.v.phase, t.v.attend], ["revele", "lea111"], "la réponse tout de suite");
+  t.faire("tom111", { type: "buzz" });
+  assert.equal(t.v.phase, "revele", "la manche est finie pour tout le monde");
+  await pause(60);
   t.faire("lea111", { type: "juger", v: "non" });
-  assert.equal(t.v.phase, "revele", "plus personne ne peut buzzer");
+  assert.deepEqual(t.v.joueurs.map(j => [j.score, j.gain, j.juste, j.rang]), [[-500, -500, false, 2], [500, 0, false, 1]]);
+  const f = Date.now();
+  await attendre(() => t.v.phase === "ecoute" && t.v.manche === 3, "manche 3");
+  assert.ok(Math.abs(Date.now() - f - 908) < 120, "neuf secondes pour voir les points, puis l'annonce : " + (Date.now() - f));
+  t.faire("tom111", { type: "buzz" });
+  await attendre(() => t.v.buzz && t.v.buzz.id, "buzz de Tom");
+  t.faire("lea111", { type: "suivant" });
+  t.faire("tom111", { type: "sortir" });
+  assert.equal(t.v.attend, null, "le buzzeur parti ne bloque pas la partie");
+  await attendre(() => t.v.phase === "ecoute" && t.v.manche === 4, "manche 4");
   t.p.fermer();
 }
 

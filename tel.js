@@ -123,7 +123,7 @@ function ecoute() {
   if (mode === "texte") return `${debut}<div class="cibles">${v.cibles.map(c => `<div class="cible" data-c="${c}">${NOMS[c]}<span></span></div>`).join("")}</div>
     <div class="ligne"><input type="text" id="saisie" maxlength="80" placeholder="${DIRE[v.genre] || ""}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="second" data-a="envoyer">OK</button></div>
     <p class="retour" role="status"></p><button class="lien" data-a="passer">Je passe</button>${commandes()}`;
-  return `${debut}<div class="centre"><button class="buzzer" data-a="buzz" ${j.bloque ? "disabled" : ""}>${j.bloque ? "Raté" : "Buzz"}</button></div>${commandes()}`;
+  return `${debut}<div class="centre"><button class="buzzer" data-a="buzz">Buzz</button></div>${commandes()}`;
 }
 
 const verdict = () => !hote() ? "" : `<div class="arbitre"><div class="duo"><button data-a="juger" data-v="tout">${v.cibles.length === 2 ? "Tout bon" : "Bon"}</button>${v.cibles.length === 2 ? '<button data-a="juger" data-v="moitie">La moitié</button>' : ""}<button class="non" data-a="juger" data-v="non">Raté</button></div></div>`;
@@ -131,7 +131,7 @@ const verdict = () => !hote() ? "" : `<div class="arbitre"><div class="duo"><but
 function buzz() {
   const b = v.buzz.id && v.joueurs.find(x => x.id === v.buzz.id);
   if (!b) return `${haut(mien())}<div class="centre"><h1>Buzz</h1></div>`;
-  return `${haut(mien())}<div class="temps"><i></i></div><div class="centre">${tete(b.avatar, "grandetete")}<h1>${b.id === moi.id ? "À toi, parle !" : esc(b.nom)}</h1></div>${verdict()}`;
+  return `${haut(mien())}<div class="temps"><i></i></div><div class="centre">${tete(b.avatar, "grandetete")}<h1>${b.id === moi.id ? "À toi, parle !" : esc(b.nom)}</h1></div>${hote() ? '<div class="arbitre"><button class="gros" data-a="voir">Voir la réponse</button></div>' : ""}`;
 }
 
 function revele() {
@@ -143,7 +143,7 @@ function revele() {
   if (parle) return `${suite}<div class="centre">${sol}${tete(parle.avatar, "grandetete")}<h1>${esc(parle.nom)}</h1></div>${verdict()}`;
   if (v.reglages.mode === "voix") return `${suite}<div class="centre">${sol}</div>${commandes()}`;
   if (j.juste) return `${suite}<div class="centre pleine"><p class="geant">+${nombre(j.gain)}</p>${j.fois > 1 ? `<p><b>${j.serie} de suite, points ×${String(j.fois).replace(".", ",")}</b></p>` : ""}${sol}<p>${rang}</p></div>${hote() ? '<div style="height:20px"></div>' + commandes() : ""}`;
-  return `${suite}<div class="centre">${tete(j.avatar, "grandetete")}<p class="geant">Raté</p>${sol}<p class="aide">${rang}</p></div>${commandes()}`;
+  return `${suite}<div class="centre">${tete(j.avatar, "grandetete")}<p class="geant">Raté</p>${j.gain < 0 ? `<p><b>${nombre(j.gain)} points</b></p>` : ""}${sol}<p class="aide">${rang}</p></div>${commandes()}`;
 }
 
 const scores = () => `<ol class="score">${[...v.joueurs].sort((a, b) => a.rang - b.rang).map(j => `<li class="${j.id === moi.id ? "moi" : ""}"><span>${j.rang}</span>${tete(j.avatar)}<span>${esc(j.nom)}</span><span>${nombre(j.score)}</span></li>`).join("")}</ol>`;
@@ -252,6 +252,11 @@ const gestes = {
   choix(i) { ui.choix = Number(i); demander({ type: "choix", i: ui.choix }).catch(() => { ui.choix = null; afficher(); }); afficher(); },
   envoyer: ecrire, chercher,
   ajouter: i => ajouter(ui.liste[i]),
+  voir() {
+    const b = app.querySelector("[data-a=voir]");
+    b.disabled = true;
+    demander({ type: "suivant" }).catch(() => { b.disabled = false; });
+  },
   juger: x => demander({ type: "juger", v: x }).catch(() => {}),
   finir() { if (ui.finir) { ui.finir = false; return demander({ type: "finir" }).catch(() => {}); } ui.finir = true; afficher(); setTimeout(() => { ui.finir = false; if (entre) afficher(); }, 3000); },
 };

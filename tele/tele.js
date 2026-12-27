@@ -236,9 +236,9 @@ function personnages() {
   }
   liste(s, l, j => elem("div", `<b class="gain"></b><div class="points"></div>${COCHE}<div class="geste"><div class="danse">${tete(j.avatar)}</div></div><p class="nom"></p>`, "perso"), (d, j) => {
     const c = d.classList;
-    c.toggle("pret", ecoute && !!j.fini && !j.bloque);
+    c.toggle("pret", ecoute && !!j.fini);
     c.toggle("parti", !j.ici);
-    if (v.phase !== "revele") { c.remove("gagne"); c.toggle("perd", ecoute && !!j.bloque); }
+    if (v.phase !== "revele") c.remove("gagne", "perd", "moins");
     ecrire(d.lastChild, j.nom);
     const p = ecoute && v.reglages.mode === "texte" && v.cibles.length > 1 && !j.fini ? v.cibles.map(x => `<i class="${j.trouve.includes(x) ? "oui" : ""}"></i>`).join("") : "";
     if (d.points !== p) d.querySelector(".points").innerHTML = d.points = p;
@@ -288,17 +288,17 @@ function buzz() {
     q.innerHTML = Avatars.dessin(j.avatar);
     $("buzz-nom").textContent = j.nom;
   }
-  if (v.buzz.id) verdict($("verdict"), j, true);
+  $("verdict").style.visibility = v.buzz.id ? "visible" : "hidden";
+  if (v.buzz.id && !fenetre.ouverte) $("voir").focus();
 }
 function rebours() {
   const e = $("buzz-reste"), fin = performance.now() + v.reste;
   for (let s = Math.ceil(v.reste / 1000); s >= 0; s--) plusTard(fin - performance.now() - s * 1000, () => { e.textContent = s; if (s && s <= 3) Son.effet.compte(); });
   e.textContent = Math.ceil(v.reste / 1000);
 }
-// Bon, la moitié (artiste ou titre seulement) ou raté : au buzz comme après la réponse.
-function verdict(boite, j, viser) {
-  boite.style.visibility = j ? "visible" : "hidden";
-  if (!j) return;
+// Bon, la moitié (artiste ou titre seulement) ou raté, une fois la réponse montrée.
+function verdict() {
+  const boite = $("attend-boutons");
   const l = v.cibles.length === 2 ? [["tout", "Tout bon"], ["moitie", "La moitié"], ["non", "Raté"]] : [["tout", "Bon"], ["non", "Raté"]];
   const deja = boite.contains(document.activeElement);
   liste(boite, l.map(([id, nom]) => ({ id, nom })), x => {
@@ -307,7 +307,7 @@ function verdict(boite, j, viser) {
     b.onclick = () => partie.commander({ type: "juger", v: x.id });
     return b;
   }, () => {});
-  if (viser && !deja && !fenetre.ouverte) boite.firstElementChild.focus();
+  if (!deja && !fenetre.ouverte) boite.firstElementChild.focus();
 }
 
 // La réponse est mise en place hors de l'écran pendant l'écoute : pochette et textes sont déjà dessinés
@@ -326,7 +326,6 @@ function preparerReponse() {
   habit = m.son && m.son.couleurs || { fond: ORANGE, encre: "#000000", accent: "#000000" };
   for (const e of [$("revele"), $("ensuite"), $("scene")]) for (const c of ["fond", "encre", "accent"]) e.style.setProperty("--" + c, habit[c]);
   if (v.reglages.mode !== "buzzer") return teindre(habit.fond);
-  verdict($("verdict"), true);
   $("buzz-reste").textContent = 10;
 }
 function revele() {
@@ -336,24 +335,28 @@ function revele() {
 function trouves() {
   const j = v.attend && joueur(v.attend);
   $("attend").hidden = !j;
-  if (j) { $("attend-qui").innerHTML = tete(j.avatar) + `<span>${esc(j.nom)}</span>`; return verdict($("attend-boutons"), j, true); }
+  if (j) { $("attend-qui").innerHTML = tete(j.avatar) + `<span>${esc(j.nom)}</span>`; return verdict(); }
   const voix = v.reglages.mode === "voix";
   for (const d of $("scene").children) {
     const j = joueur(d.dataset.id), gagne = voix || !!(j && j.juste);
     d.classList.remove("perd", "gagne");
     d.classList.add(gagne ? "gagne" : "perd");
+    d.classList.toggle("moins", !!j && j.gain < 0);
     d.firstChild.textContent = "";
     if (!voix && gagne) compter(d.firstChild, 0, j.gain, "+");
+    else if (j && j.gain < 0) compter(d.firstChild, 0, j.gain);
   }
   if (!voix) plusTard(250, () => v.joueurs.some(j => j.juste) ? Son.effet.bravo() : Son.effet.rate());
 }
 
 // Les colonnes poussent, puis ceux qui montent sautent par-dessus les autres.
 function classement() {
-  const l = v.joueurs, n = l.length, pas = Math.min(420, 1776 / n), w = Math.min(380, pas - 24), max = Math.max(1, ...l.map(j => j.score));
+  const l = v.joueurs, n = l.length, pas = Math.min(420, 1776 / n), w = Math.min(380, pas - 24), max = Math.max(1, ...l.map(j => Math.max(j.score, j.score - j.gain)));
   const debut = [...l].sort((a, b) => (a.avant || a.rang) - (b.avant || b.rang)), apres = [...l].sort((a, b) => a.rang - b.rang);
   const y = s => Math.min(890 - 500 * s / max, 640) - w; // le nom et le score restent à l'écran, même à zéro point
   const x = i => (1776 - pas * (n - 1) - w) / 2 + i * pas;
+  const serie = Math.max(...l.map(j => j.serie)), noms = l.filter(j => j.serie === serie).map(j => j.nom);
+  $("serie").textContent = serie < 2 ? "" : `${noms.join(", ").replace(/, ([^,]*)$/, " et $1")} : ${serie} bonnes réponses de suite`;
   $("rangs").className = n > 6 ? "serre" : "";
   $("rangs").style.setProperty("--w", w + "px");
   $("rangs").innerHTML = "";
@@ -648,6 +651,7 @@ document.addEventListener("keydown", e => {
 
 $("lancer").onclick = $("rejouer").onclick = () => partie.commander({ type: "lancer" });
 $("changer").onclick = () => partie.commander({ type: "salon" });
+$("voir").onclick = () => partie.commander({ type: "suivant" });
 $("wifi").onclick = wifi;
 
 // Chaque écran passe une fois sous le titre d'ouverture, à peine transparent : la puce graphique apprend à les

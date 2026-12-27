@@ -107,18 +107,16 @@ else for (const mode of ["qcm", "texte", "buzzer", "voix"]) {
     await tels[2].faire({ type: "buzz" });
     await jusqua("v.phase === 'buzz' && v.buzz.id", 5);
     dire("le buzz coupe la musique", !(await lire("Son.joue()")));
-    await chef.faire({ type: "juger", v: "non" });
-    dire("raté : elle repart", await lire("Son.joue()"));
-    await tels[1].faire({ type: "buzz" });
     const d = Date.now();
     await jusqua("v.phase === 'revele'", 14);
     dire("la réponse tombe après dix secondes", Math.abs(Date.now() - d - 10000) < 900, Date.now() - d + " ms");
-    await chef.faire({ type: "juger", v: "tout" });
+    await pause(700);
+    await chef.faire({ type: "juger", v: "non" });
   }
   if (mode === "voix") await chef.faire({ type: "suivant" });
   await jusqua("v.phase === 'revele'", 20);
   const g = await lire("v.joueurs.map(j => j.gain)");
-  dire(mode + " : points", mode === "qcm" ? g[0] > 300 && g[1] > 300 && !g[2] && !g[3] : mode === "texte" ? g.every(x => x > 300) : mode === "voix" ? g.every(x => !x) : g[1] === 1000 && !g[2], g.join(" "));
+  dire(mode + " : points", mode === "qcm" ? g[0] > 300 && g[1] > 300 && !g[2] && !g[3] : mode === "texte" ? g.every(x => x > 300) : mode === "voix" ? g.every(x => !x) : g[2] === -500 && !g[1], g.join(" "));
   await pause(700);
   for (let i = 0; i < 2; i++) { await chef.faire({ type: "pause" }); await pause(350); }
   await droite(mode + ", pause sur la réponse");

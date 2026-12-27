@@ -12,7 +12,7 @@ Un blind test de soirée pour télé Samsung (Tizen). La télé joue la musique 
 2. Chacun scanne, choisit un pseudo et un personnage. Le premier arrivé est l'hôte : il règle la partie depuis son tel, ou avec la télécommande.
 3. La musique part, et la télé dit quoi trouver : Film, Série, Dessin animé, Anime, Jeu vidéo, ou Artiste et titre. Le thème du morceau suivant est déjà écrit dans un coin. Quatre façons de jouer :
    - **4 choix** : plus tu réponds vite, plus tu marques (de 1000 à 300 points). Trois bonnes réponses de suite donnent ×1,5, cinq donnent ×2.
-   - **Buzzer** : le premier qui buzze coupe la musique. Il a dix secondes pour parler, puis la réponse s'affiche et l'hôte dit si c'était bon.
+   - **Buzzer** : le premier qui buzze coupe la musique. Il a dix secondes pour parler, puis la réponse s'affiche (l'hôte peut la montrer avant) et l'hôte dit si c'était bon. Raté : 500 points de moins.
    - **Clavier** : chacun écrit sur son tel, les fautes de frappe passent, le premier a un bonus.
    - **Voix haute** : ni buzzer ni propositions, la télé donne la réponse à la fin. Marche même sans téléphone.
 
