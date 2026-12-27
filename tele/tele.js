@@ -79,8 +79,15 @@ const musique = creerMusique({
   },
 });
 
+// Le journal de la partie : en mémoire pendant le jeu, écrit dans la télé une fois la réponse affichée.
+const journal = garde.lire("bt-journal") || [];
+const noter = texte => { journal.push(new Date().toISOString().slice(5, 23) + " " + texte); };
+const ranger = () => { journal.splice(0, Math.max(0, journal.length - 1500)); garde.ecrire("bt-journal", journal); };
+addEventListener("error", e => noter("ERREUR " + e.message + " " + e.lineno));
+addEventListener("unhandledrejection", e => noter("ERREUR " + (e.reason && e.reason.message)));
+
 /* la partie et la salle */
-const partie = creerPartie({ musique, morceaux: MORCEAUX, diffuser });
+const partie = creerPartie({ musique, morceaux: MORCEAUX, diffuser, noter });
 function diffuser() {
   if (demande) return;
   demande = true;
@@ -296,15 +303,14 @@ function compte() {
 }
 
 function buzz() {
-  const id = v.buzz.id || v.buzz.premier, j = joueur(id), q = $("buzz-qui");
+  const id = v.buzz.id, j = joueur(id), q = $("buzz-qui");
   if (j && q.joueur !== id) {
     q.joueur = id;
     teindre(Avatars.couleur(j.avatar));
     q.innerHTML = Avatars.dessin(j.avatar);
     $("buzz-nom").textContent = j.nom;
   }
-  $("verdict").style.visibility = v.buzz.id ? "visible" : "hidden";
-  if (v.buzz.id && !fenetre.ouverte) $("voir").focus();
+  if (!fenetre.ouverte) $("voir").focus();
 }
 function rebours() {
   const e = $("buzz-reste"), fin = performance.now() + v.reste;
@@ -514,6 +520,7 @@ function afficher(e) {
   const change = !avant || avant.phase !== v.phase || avant.manche !== v.manche;
   if (change) {
     passe = performance.now();
+    noter(`${v.phase} ${v.manche}/${v.total}${v.solution ? " " + v.solution.artiste + " / " + v.solution.titre : ""}`);
     for (const m of minuteurs) clearTimeout(m);
     minuteurs.clear();
     document.body.dataset.ecran = v.phase;
@@ -537,6 +544,7 @@ function afficher(e) {
   }
   if (v.phase === "buzz") { buzz(); if (change) rebours(); }
   if (change) {
+    if (["revele", "podium", "salon"].includes(v.phase)) plusTard(1500, ranger);
     if (v.phase === "chargement") $("ouverture-texte").textContent = v.manche > 1 ? "Le prochain morceau arrive" : "On choisit les morceaux";
     if (v.phase === "compte") { compte(); plusTard(450, () => { manche(); personnages(); preparerDanse(); }); }
     if (v.phase === "revele") {
@@ -545,7 +553,7 @@ function afficher(e) {
     }
     if (v.phase === "classement") classement();
     if (v.phase === "podium") podium();
-    if (!fenetre.ouverte) viser();
+    if (!fenetre.ouverte && v.phase !== "buzz") viser();
   }
   // Les personnages réagissent une fois l'aplat passé, pour ne pas tout calculer dans la même image.
   if (v.phase === "revele" && change && !v.attend) plusTard(480, trouves);

@@ -118,12 +118,14 @@ async function buzzer() {
   assert.equal(t.v.options, undefined, "pas de propositions au buzzer");
   await pause(100);
   const h = Date.now();
-  t.faire("tom111", { type: "buzz", quand: h - 10 });
-  assert.equal(t.v.phase, "buzz");
-  await pause(40);
-  t.faire("ines11", { type: "buzz", quand: h - 60 });
-  await attendre(() => t.v.buzz && t.v.buzz.id, "gagnant du buzz");
-  assert.equal(t.v.buzz.id, "ines11", "le premier appui gagne, pas le premier reçu");
+  t.faire("tom111", { type: "buzz", n: 0, quand: h });
+  t.faire("tom111", { type: "buzz", quand: h - 5000 });
+  assert.equal(t.v.phase, "ecoute", "un appui de la manche d'avant ne compte pas");
+  t.faire("tom111", { type: "buzz", n: 1, quand: h + 9000 });
+  assert.equal(t.v.buzz.id, "tom111", "l'horloge du tel ne compte pas");
+  t.faire("ines11", { type: "buzz", n: 1, quand: h - 60 });
+  await pause(60);
+  assert.equal(t.v.buzz.id, "tom111", "le premier reçu garde la main");
   t.faire("tom111", { type: "juger", v: "tout" });
   assert.equal(t.v.phase, "buzz", "seul l'hôte tranche");
 }
@@ -159,8 +161,8 @@ async function dixSecondes() {
   await attendre(() => t.v.phase === "ecoute" && t.v.manche === 2, "manche 2");
   t.faire("lea111", { type: "buzz" });
   t.faire("lea111", { type: "suivant" });
-  assert.equal(t.v.phase, "buzz", "pas de réponse avant de savoir qui a buzzé");
-  await attendre(() => t.v.buzz && t.v.buzz.id, "buzz");
+  assert.equal(t.v.phase, "buzz", "un Suivant parti trop tôt ne coupe pas le buzz");
+  await pause(80);
   for (const x of ["tout", "moitie", "non"]) t.faire("lea111", { type: "juger", v: x });
   assert.equal(t.v.phase, "buzz", "on ne tranche pas avant la réponse");
   t.faire("tom111", { type: "suivant" });
@@ -176,7 +178,7 @@ async function dixSecondes() {
   await attendre(() => t.v.phase === "ecoute" && t.v.manche === 3, "manche 3");
   assert.ok(Math.abs(Date.now() - f - 908) < 120, "neuf secondes pour voir les points, puis l'annonce : " + (Date.now() - f));
   t.faire("tom111", { type: "buzz" });
-  await attendre(() => t.v.buzz && t.v.buzz.id, "buzz de Tom");
+  await pause(80);
   t.faire("lea111", { type: "suivant" });
   t.faire("tom111", { type: "sortir" });
   assert.equal(t.v.attend, null, "le buzzeur parti ne bloque pas la partie");

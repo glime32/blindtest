@@ -42,7 +42,7 @@ Les extraits de 30 secondes viennent des API publiques de Deezer, et d'iTunes en
 | `service/` | un petit serveur Node, lancé seulement si la télé interdit à la page d'aller chercher la musique elle-même |
 | `morceaux/` | la liste des morceaux, une ligne chacun |
 
-La télé tient la partie et compte les points. Elle n'envoie jamais la réponse aux téléphones avant la révélation. L'heure des buzz est corrigée du retard de chaque téléphone, pour que la 4G ne soit pas désavantagée.
+La télé tient la partie et compte les points. Elle n'envoie jamais la réponse aux téléphones avant la révélation. Au Buzzer, le premier appui reçu gagne, sans se fier à l'horloge des téléphones.
 
 Le service ne démarre pas avec la télé et s'arrête avec l'appli.
 

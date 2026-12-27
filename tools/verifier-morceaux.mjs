@@ -1,6 +1,6 @@
 // Cherche chaque ligne de morceaux/*.txt sur Deezer (puis iTunes), garde celles qui ont un extrait
 // (« @d123 » en fin de ligne impose un numéro Deezer ; « # séries : serie » donne le mot affiché : film, serie, dessin, anime)
-// et écrit jeu/morceaux.js. Relance sans risque : ce qui est déjà trouvé est gardé en mémoire.
+// et écrit jeu/morceaux.js. Avec des noms de thèmes (« pop jeux »), les autres restent tels quels. Relance sans risque : ce qui est déjà trouvé est gardé en mémoire.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 const ici = new URL("..", import.meta.url).pathname;
@@ -15,7 +15,8 @@ setInterval(garder, 5000).unref();
 const file = ecart => { let quand = 0; return () => { const t = Math.max(Date.now(), quand); quand = t + ecart; return pause(t - Date.now()); }; };
 const tourDeezer = file(108), tourItunes = file(3100);
 const AVEC_ITUNES = !process.argv.includes("--sans-itunes");
-const ORDRE = ["rapfr", "rapus", "pop", "soiree", "annees2000", "films", "animes", "jeux"];
+const SEULS = process.argv.slice(2).filter(x => !x.startsWith("--"));
+const ORDRE = ["rapfr", "rapus", "pop", "soiree", "annees2000", "films", "animes", "jeux", "top"];
 const REFUS = /karaok|tribute|made famous|in the style|originally performed|cover|instrumental|remix|\blive\b|en concert|en public|8[- ]?bit|lullaby|sped up|speed up|slowed|nightcore|acoustic|acoustique|piano version|music box|ringtone|workout|playback|a cappella|acapella|medley|mashup|\bdemo\b|reprise|orchestr.* version|\blofi\b|lo-fi/i;
 
 const forme = x => { const a = comparer(x[0], x[1]), b = comparer(x[1], x[0]); return a === 2 && b === 2 ? 2 : a === 2 || b === 2 ? 1 : 0 };
@@ -77,8 +78,9 @@ async function chercher(x) {
 const themes = [], demandes = [];
 for (const f of ORDRE) {
   const [entete, ...lignes] = readFileSync(`${ici}morceaux/${f}.txt`, "utf8").trim().split("\n");
-  const [id, nom, type] = entete.replace(/^=\s*/, "").split("|").map(x => x.trim());
-  themes.push({ id, nom, type });
+  const [id, nom, type, connus] = entete.replace(/^=\s*/, "").split("|").map(x => x.trim());
+  themes.push({ id, nom, type, ...(connus && { connus: true }) });
+  if (SEULS.length && !SEULS.includes(id)) continue;
   let groupe = "", genre = "";
   for (let ligne of lignes) {
     const force = (/ @(d\d+)$/.exec(ligne) || [])[1];
@@ -105,6 +107,10 @@ for (const { id, groupe, genre, ligne, a, t, o, alias, net, p } of demandes) {
   vus.add(cle);
   if (process.argv.includes("--voir") || p.note < 25) douteux.push(`${id} : ${o ? o + " = " : ""}${a} / ${t}  ->  ${p.artiste} / ${p.titre} [${p.album}] ${p.s}${p.id} ${p.rang}`);
   pistes.push({ th: id, g: groupe, s: p.s, i: p.id, a, t: net, ...(o && { o, e: genre }), ...(alias.length && { al: alias }) });
+}
+if (SEULS.length) {
+  const avant = createRequire(import.meta.url)("../jeu/morceaux.js").pistes, neuves = pistes.splice(0);
+  for (const { id } of themes) pistes.push(...(SEULS.includes(id) ? neuves : avant).filter(p => p.th === id));
 }
 for (const { id } of themes) console.log(id, pistes.filter(p => p.th === id).length, "gardés");
 // Une longue liste se lit deux fois plus vite en JSON qu'écrite comme un objet.

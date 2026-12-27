@@ -25,7 +25,7 @@ You choose how long the music plays, from 30 seconds down to one. At 1, 5 or 10 
 
 ## How it works
 
-The TV page runs the game and keeps the score. Phones open a static page on GitHub Pages and talk to the TV through two public MQTT relays (`lib/salle.js`). The answer never leaves the TV before it is revealed, and buzz times are corrected for each phone's delay.
+The TV page runs the game and keeps the score. Phones open a static page on GitHub Pages and talk to the TV through two public MQTT relays (`lib/salle.js`). The answer never leaves the TV before it is revealed. In Buzzer mode the first press received wins, whatever the phone clocks say.
 
 Tracks are 30-second previews from the public Deezer API, with iTunes as a fallback. If the TV does not let the page fetch them, a small Node service (`service/`) does it during the game. It does not start with the TV and stops with the app.
 

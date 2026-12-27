@@ -1,262 +1,77 @@
 = jeux | Jeux vidéo | oeuvre
-# jeux : jeu
-Minecraft | C418 | Sweden
-Minecraft | C418 | Wet Hands
-Minecraft | C418 | Subwoofer Lullaby
-Minecraft | C418 | Minecraft
-Minecraft | Lena Raine | Pigstep
-Undertale | Toby Fox | MEGALOVANIA
-Undertale | Toby Fox | Hopes and Dreams
-Undertale | Toby Fox | Bonetrousle
-Undertale | Toby Fox | Death by Glamour
-Undertale | Toby Fox | Spider Dance
-Undertale | Toby Fox | Once Upon a Time
-Deltarune | Toby Fox | Rude Buster
-Deltarune | Toby Fox | BIG SHOT
-Deltarune | Toby Fox | THE WORLD REVOLVING
-Halo | Martin O'Donnell & Michael Salvatori | Halo
-Halo | Martin O'Donnell | One Final Effort
-Skyrim | Jeremy Soule | Dragonborn | The Elder Scrolls V ; Elder Scrolls
-Skyrim | Jeremy Soule | Secunda | The Elder Scrolls V ; Elder Scrolls
-Skyrim | Jeremy Soule | Far Horizons | The Elder Scrolls V ; Elder Scrolls
-Oblivion | Jeremy Soule | Reign of the Septims | The Elder Scrolls IV ; Elder Scrolls
-Morrowind | Jeremy Soule | Nerevar Rising | The Elder Scrolls III ; Elder Scrolls
-Assassin's Creed II | Jesper Kyd | Ezio's Family | Assassin's Creed 2 ; Assassin's Creed
-Assassin's Creed IV Black Flag | Brian Tyler | Assassin's Creed IV Black Flag Main Theme | Assassin's Creed 4 ; Black Flag ; Assassin's Creed
-Assassin's Creed III | Lorne Balfe | Assassin's Creed III Main Theme | Assassin's Creed 3 ; Assassin's Creed
-Assassin's Creed Odyssey | The Flight | Odyssey | Assassin's Creed
-The Witcher 3 | Marcin Przybyłowicz | Geralt of Rivia | The Witcher
-The Witcher 3 | Marcin Przybyłowicz | The Trail | The Witcher
-The Witcher 3 | Marcin Przybyłowicz | Silver for Monsters... | The Witcher
-The Witcher 3 | Marcin Przybyłowicz | The Wolven Storm | The Witcher
-Cyberpunk 2077 | P.T. Adamczyk | The Rebel Path | Cyberpunk
-Cyberpunk 2077 | Marcin Przybyłowicz | V | Cyberpunk
-Cyberpunk 2077 | SAMURAI | Chippin' In | Cyberpunk
-Cyberpunk 2077 | SAMURAI | Never Fade Away | Cyberpunk
-GTA San Andreas | Michael Hunter | Grand Theft Auto: San Andreas | GTA ; Grand Theft Auto San Andreas
-GTA IV | Michael Hunter | Soviet Connection | GTA 4 ; GTA ; Grand Theft Auto IV
-GTA V | Oh No | Welcome to Los Santos | GTA 5 ; GTA ; Grand Theft Auto V
-Red Dead Redemption | José González | Far Away | RDR
-Red Dead Redemption | Bill Elm & Woody Jackson | Born Unto Trouble | RDR
-Red Dead Redemption II | D'Angelo | Unshaken | Red Dead Redemption 2 ; Red Dead Redemption ; RDR2 ; RDR 2
-Red Dead Redemption II | Daniel Lanois | That's The Way It Is | Red Dead Redemption 2 ; Red Dead Redemption ; RDR2 ; RDR 2
-Uncharted | Greg Edmonson | Nate's Theme
-God of War | Bear McCreary | God of War
-God of War | Bear McCreary | Memories of Mother
-Horizon Zero Dawn | Joris de Man | Aloy's Theme | Horizon
-Death Stranding | Low Roar | Don't Be So Serious
-Death Stranding | Ludvig Forssell | BB's Theme
-Metal Gear Solid 3 | Cynthia Harrell | Snake Eater | Metal Gear Solid ; MGS
-Metal Gear Solid 2 | Harry Gregson-Williams | Metal Gear Solid Main Theme | Metal Gear Solid ; MGS
-Metal Gear Solid V | Donna Burke | Sins of the Father | Metal Gear Solid 5 ; Metal Gear Solid ; MGS
-Final Fantasy VII | Nobuo Uematsu | One-Winged Angel | Final Fantasy 7 ; Final Fantasy ; FF7
-Final Fantasy VII | Nobuo Uematsu | Aerith's Theme | Final Fantasy 7 ; Final Fantasy ; FF7
-Final Fantasy VII | Nobuo Uematsu | Tifa's Theme | Final Fantasy 7 ; Final Fantasy ; FF7
-Final Fantasy VII | Nobuo Uematsu | Opening - Bombing Mission | Final Fantasy 7 ; Final Fantasy ; FF7
-Final Fantasy X | Nobuo Uematsu | To Zanarkand | Final Fantasy 10 ; Final Fantasy ; FFX
-Final Fantasy VIII | Faye Wong | Eyes on Me | Final Fantasy 8 ; Final Fantasy ; FF8
-Final Fantasy VIII | Nobuo Uematsu | Liberi Fatali | Final Fantasy 8 ; Final Fantasy ; FF8
-Final Fantasy XIII | Masashi Hamauzu | Blinded By Light | Final Fantasy 13 ; Final Fantasy ; FF13
-Kingdom Hearts | Yoko Shimomura | Dearly Beloved
-Kingdom Hearts | Hikaru Utada | Simple And Clean
-Kingdom Hearts II | Hikaru Utada | Sanctuary | Kingdom Hearts 2 ; Kingdom Hearts
-Chrono Trigger | Yasunori Mitsuda | Chrono Trigger
-Chrono Cross | Yasunori Mitsuda | CHRONO CROSS ~Scars of Time~
-NieR: Automata | Keiichi Okabe | Weight of the World | Nier
-NieR: Automata | Keiichi Okabe | A Beautiful Song | Nier
-NieR: Automata | Keiichi Okabe | City Ruins | Nier
-Persona 5 | Lyn | Last Surprise | Persona
-Persona 5 | Lyn | Life Will Change | Persona
-Persona 5 | Lyn | Beneath the Mask | Persona
-Persona 5 | Lyn | Wake Up, Get Up, Get Out There | Persona
-Persona 4 | Shihoko Hirata | Reach Out To The Truth | Persona
-Mortal Kombat | The Immortals | Techno Syndrome
-Sonic Adventure 2 | Crush 40 | Live And Learn | Sonic Adventure ; Sonic
-Sonic Adventure | Crush 40 | Open Your Heart | Sonic
-Sonic Adventure 2 | Tony Harnell | Escape From The City | Sonic Adventure ; Sonic
-Sonic Heroes | Crush 40 | Sonic Heroes | Sonic
-Sonic the Hedgehog | Masato Nakamura | Green Hill Zone | Sonic
-Mega Man 2 | Capcom Sound Team | Dr. Wily Stage 1 | Mega Man
-Devil May Cry 5 | Casey Edwards | Devil Trigger | Devil May Cry ; DMC
-Devil May Cry 5 | Casey Edwards | Bury the Light | Devil May Cry ; DMC
-Monster Hunter | Capcom Sound Team | Proof of a Hero
-Silent Hill 2 | Akira Yamaoka | Theme of Laura | Silent Hill
-Silent Hill 2 | Akira Yamaoka | Promise | Silent Hill
-Dark Souls | Motoi Sakuraba | Gwyn, Lord of Cinder
-Dark Souls | Motoi Sakuraba | Firelink Shrine
-Dark Souls | Motoi Sakuraba | Ornstein & Smough
-Dark Souls III | Yuka Kitamura | Soul of Cinder | Dark Souls 3 ; Dark Souls
-Bloodborne | Ryan Amon | Cleric Beast
-Bloodborne | Nobuyoshi Suzuki | Ludwig, the Holy Blade
-Elden Ring | Tsukasa Saitoh | Elden Ring
-Elden Ring | FromSoftware Sound Team | Elden Ring
-DOOM | Mick Gordon | BFG Division
-DOOM | Mick Gordon | Rip & Tear
-DOOM | Bobby Prince | At Doom's Gate
-Half-Life 2 | Valve | CP Violation | Half-Life
-Half-Life 2 | Valve | Triage at Dawn | Half-Life
-Portal | Aperture Science Psychoacoustic Laboratories | Still Alive
-Portal 2 | Aperture Science Psychoacoustic Laboratories | Want You Gone | Portal
-Portal 2 | Aperture Science Psychoacoustic Laboratories | Cara Mia Addio | Portal
-Team Fortress 2 | Valve Studio Orchestra | Team Fortress 2 | TF2
-League of Legends | League of Legends | Warriors | LoL
-League of Legends | League of Legends | Legends Never Die | LoL
-League of Legends | League of Legends | RISE | LoL
-League of Legends | League of Legends | Awaken | LoL
-League of Legends | League of Legends | GODS | LoL
-League of Legends | League of Legends | Burn It All Down | LoL
-League of Legends | League of Legends | Get Jinxed | LoL
-League of Legends | League of Legends | Silver Scrapes | LoL
-League of Legends | K/DA | POP/STARS | LoL
-League of Legends | K/DA | THE BADDEST | LoL
-League of Legends | K/DA | MORE | LoL
-League of Legends | Pentakill | Mortal Reminder | LoL
-Valorant | Grabbitz | Die For You
-Valorant | ARB4 | VISIONS
-Valorant | Ashnikko | Fire Again
-Overwatch | Derek Duke | Overwatch
-Overwatch | Overwatch | Overture
-World of Warcraft | Jason Hayes | Legends of Azeroth | WoW ; Warcraft
-World of Warcraft | Russell Brower | Invincible | WoW ; Warcraft
-World of Warcraft | Neal Acree | Arthas, My Son | WoW ; Warcraft
-World of Warcraft | Tracy W. Bush | Elwynn Forest | WoW ; Warcraft
-Diablo | Matt Uelmen | Tristram
-Hearthstone | Peter McConnell | Hearthstone
-Civilization IV | Christopher Tin | Baba Yetu | Civilization 4 ; Civilization ; Civ
-Civilization VI | Christopher Tin | Sogno di Volare | Civilization 6 ; Civilization ; Civ
-Les Sims | Jerry Martin | Now Entering | The Sims ; Sims
-Les Sims | Marc Russo | Buying Lumber | The Sims ; Sims
-Les Sims | Jerry Martin | Buy Mode 1 | The Sims ; Sims
-Les Sims | EA Games Soundtrack | The Sims Theme | The Sims ; Sims
-Les Sims 2 | Mark Mothersbaugh | Sims 2 Theme | The Sims 2 ; Les Sims ; The Sims ; Sims
-Les Sims 3 | Steve Jablonsky | The Sims 3 Theme | The Sims 3 ; Les Sims ; The Sims ; Sims
-Les Sims 4 | Ilan Eshkeri | The Sims 4 Theme | The Sims 4 ; Les Sims ; The Sims ; Sims
-Command & Conquer | Frank Klepacki | Hell March | Alerte rouge ; Red Alert
-Angry Birds | Ari Pulkkinen | Angry Birds Theme
-Plants vs. Zombies | Laura Shigihara | Zombies on Your Lawn | Plantes contre zombies
-Plants vs. Zombies | Laura Shigihara | Grasswalk | Plantes contre zombies
-Plants vs. Zombies | Laura Shigihara | Crazy Dave | Plantes contre zombies
-Among Us | Innersloth | Among Us Main Theme
-Fall Guys | Jukio Kallio | Everybody Falls
-Fall Guys | Jukio Kallio | Fall 'N' Roll
-Stardew Valley | ConcernedApe | Stardew Valley Overture
-Stardew Valley | ConcernedApe | Spring (It's a Big World Outside)
-Stardew Valley | ConcernedApe | Summer (Nature's Crescendo)
-Terraria | Scott Lloyd Shelly | Overworld Day
-Terraria | Scott Lloyd Shelly | Boss 1
-Celeste | Lena Raine | First Steps
-Celeste | Lena Raine | Resurrections
-Celeste | Lena Raine | Reach for the Summit
-Hollow Knight | Christopher Larkin | Hollow Knight
-Hollow Knight | Christopher Larkin | City of Tears
-Hollow Knight | Christopher Larkin | Dirtmouth
-Hollow Knight | Christopher Larkin | Greenpath
-Cuphead | Kristofer Maddigan | Don't Deal With the Devil
-Cuphead | Kristofer Maddigan | Floral Fury
-Cuphead | Kristofer Maddigan | Die House
-Cuphead | Kristofer Maddigan | Inkwell Isle One
-Hotline Miami | M.O.O.N. | Hydrogen
-Hotline Miami | Scattle | Knock Knock
-Hotline Miami 2 | Carpenter Brut | Roller Mobster | Hotline Miami
-Journey | Austin Wintory | Apotheosis
-Journey | Austin Wintory | Nascence
-Ori and the Blind Forest | Gareth Coker | Ori, Lost In the Storm | Ori
-Ori and the Blind Forest | Gareth Coker | Light of Nibel | Ori
-Rayman Legends | Christophe Héral | Castle Rock | Rayman
-Rayman Origins | Christophe Héral | Rayman Origins | Rayman
-Beyond Good & Evil | Christophe Héral | Propaganda
-Bastion | Darren Korb | Build That Wall
-Transistor | Darren Korb | We All Become
-Hades | Darren Korb | No Escape
-Hades | Darren Korb | Good Riddance
-Hades | Darren Korb | In the Blood
-Disco Elysium | Sea Power | Instrument of Surrender
-Disco Elysium | Sea Power | Whirling-in-Rags, 8 AM
-Life is Strange | Syd Matters | Obstacles
-Life is Strange | Syd Matters | To All of You
-FTL | Ben Prunty | Space Cruise | Faster Than Light
-Shovel Knight | Jake Kaufman | Strike the Earth!
-Geometry Dash | ForeverBound | Stereo Madness
-Geometry Dash | DJVI | Back On Track
-Geometry Dash | Waterflame | Electroman Adventures
-Geometry Dash | Waterflame | Clutterfunk
-Geometry Dash | Step | Polargeist
-Geometry Dash | F-777 | Deadlocked
-Subway Surfers | Subway Surfers | Subway Surfers Main Theme
-Subway Surfers | SYBO | Subway Surfers Main Theme
-Five Nights at Freddy's | The Living Tombstone | Five Nights at Freddy's | FNAF
-Friday Night Funkin' | Kawai Sprite | Fresh | FNF
-Friday Night Funkin' | Kawai Sprite | Bopeebo | FNF
-Friday Night Funkin' | Kawai Sprite | Blammed | FNF
-Genshin Impact | HOYO-MiX | Genshin Impact Main Theme
-Genshin Impact | HOYO-MiX | Rage Beneath the Mountains
-Honkai: Star Rail | HOYO-MiX | Wildfire | Star Rail
-Clair Obscur: Expedition 33 | Lorien Testard | Alicia | Expedition 33 ; Clair Obscur
-Clair Obscur: Expedition 33 | Lorien Testard | Lumière | Expedition 33 ; Clair Obscur
-Clair Obscur: Expedition 33 | Lorien Testard | Une vie à t'aimer | Expedition 33 ; Clair Obscur
-Clair Obscur: Expedition 33 | Lorien Testard | Gommage | Expedition 33 ; Clair Obscur
-Baldur's Gate 3 | Borislav Slavov | Down by the River | Baldur's Gate
-Baldur's Gate 3 | Borislav Slavov | I Want to Live | Baldur's Gate
-Baldur's Gate 3 | Borislav Slavov | Raphael's Final Act | Baldur's Gate
-Mass Effect | Jack Wall | Vigil
-Mass Effect 2 | Jack Wall | Suicide Mission | Mass Effect
-Mass Effect 3 | Clint Mansell | Leaving Earth | Mass Effect
-Fallout 4 | Inon Zur | Fallout 4 Main Theme | Fallout
-Fallout 3 | Inon Zur | Fallout 3 Main Title | Fallout
-Starfield | Inon Zur | Starfield Suite
-Far Cry 3 | Skrillex | Make It Bun Dem | Far Cry
-Far Cry 5 | Dan Romer | Now That This Old World Is Ending | Far Cry
-BioShock | Garry Schyman | Cohen's Masterpiece
-BioShock Infinite | Courtnee Draper | Will the Circle Be Unbroken | BioShock
-Borderlands | Cage The Elephant | Ain't No Rest for the Wicked
-Borderlands 2 | The Heavy | Short Change Hero | Borderlands
-Tony Hawk's Pro Skater | Goldfinger | Superman | Tony Hawk
-Guitar Hero III | DragonForce | Through the Fire and Flames | Guitar Hero
-Gran Turismo | Masahiro Andoh | Moon Over The Castle
-Tomb Raider | Nathan McCree | Tomb Raider Theme
-Deus Ex: Human Revolution | Michael McCann | Icarus | Deus Ex
-Detroit: Become Human | Nima Fakhrara | Hostage | Detroit
-Detroit: Become Human | Philip Sheppard | Kara Main Theme | Detroit
-Heavy Rain | Normand Corbeil | Ethan Mars' Main Theme
-Shadow of the Colossus | Kow Otani | The Opened Way
-Crash Bandicoot | Josh Mancell | N. Sanity Beach
-Outer Wilds | Andrew Prahlow | Timber Hearth
-Outer Wilds | Andrew Prahlow | Outer Wilds
-Outer Wilds | Andrew Prahlow | Travelers
-No Man's Sky | 65daysofstatic | Supermoon
-Sea of Thieves | Robin Beanland | We Shall Sail Together
-Subnautica | Simon Chylinski | Abandon Ship
-Call of Duty: Modern Warfare 2 | Hans Zimmer | Opening Titles | Call of Duty ; Modern Warfare 2 ; COD
-Call of Duty: Black Ops | Elena Siegman | 115 | Call of Duty ; Black Ops ; COD
-Call of Duty: Black Ops | Kevin Sherwood | Damned | Call of Duty ; Black Ops ; COD
-Balatro | LouisF | Main Theme
-Cult of the Lamb | River Boy | Cult of the Lamb
-Pizza Tower | Mr. Sauceman | It's Pizza Time!
-Pizza Tower | Mr. Sauceman | The Death That I Deservioli
-Doki Doki Literature Club | Dan Salvato | Your Reality
-OMORI | OMORI | My Time
-Risk of Rain 2 | Chris Christodoulou | Thermodynamic Equilibrium | Risk of Rain
-Dead Cells | Yoann Laulan | Prisoner's Awakening
-Rocket League | Hollywood Principle | Breathing Underwater
-Dofus | Ankama | Dofus
-Dofus | Ankama | Amakna
-Sekiro | Yuka Kitamura | Sekiro
-A Plague Tale | Olivier Derivière | A Plague Tale
-Stray | Yann van der Cruyssen | Stray
-Pokémon Rouge et Bleu | GAME FREAK | Opening | Pokémon
-Pokémon Rouge et Bleu | GAME FREAK | Pallet Town Theme | Pokémon
-Pokémon Rouge et Bleu | GAME FREAK | Lavender Town Theme | Pokémon
-Pokémon Émeraude | GAME FREAK | Littleroot Town | Pokémon
-Tekken 3 | Bandai Namco Game Music | Tekken 3 | Tekken
-Katamari Damacy | Bandai Namco Game Music | Katamari on the Rocks | Katamari
-Resident Evil 4 | Capcom Sound Team | Serenity | Resident Evil
-Phoenix Wright: Ace Attorney | Capcom Sound Team | Phoenix Wright | Ace Attorney ; Phoenix Wright
-Yakuza 0 | SEGA SOUND TEAM | Baka Mitai | Yakuza
-Crazy Taxi | The Offspring | All I Want
-Prince of Persia : Les Sables du Temps | Stuart Chatwood | Time Only Knows | Prince of Persia
-Splinter Cell | Amon Tobin | El Cargo
-Dead Space | Jason Graves | Dead Space
-Ghost of Tsushima | Ilan Eshkeri | The Way of the Ghost
-Spider-Man (jeu PS4) | John Paesano | Spider-Man | Spider-Man
-Batman: Arkham Knight | Nick Arundel | All Who Follow You | Batman Arkham Knight ; Batman
-Batman: Arkham City | Nick Arundel | Arkham City Main Theme | Batman Arkham City ; Batman
+# nintendo : jeu
+Super Mario | Koji Kondo | Super Mario Bros. Main Theme | Mario;Mario Bros;Super Mario Bros @d135338590
+Super Mario | Koji Kondo | Super Mario World Theme | Mario;Super Mario World @d4335822742
+Super Mario | Koji Kondo | Dire Dire Docks | Mario;Super Mario 64;Mario 64 @d4350124332
+Super Mario | Koji Kondo | Gusty Garden Galaxy | Mario;Super Mario Galaxy;Mario Galaxy @d14779872
+Mario Kart | Nintendo | Mario Kart 8 Theme | Mario Kart 8 @d1140698872
+Mario Kart | Nintendo | Coconut Mall | Mario Kart Wii @d1037729442
+Mario Kart | Nintendo | Rainbow Road | Mario Kart 8 @d784126442
+Wii Sports | Kazumi Totaka | Wii Sports Theme | Wii Sport @d480786822
+Wii Sports Resort | Nintendo | Wii Sports Resort Theme | Wii Sport Resort @d668738122
+Chaîne Mii | Kazumi Totaka | Mii Channel | Mii;Mii Channel;Nintendo Wii;Chaine Mii Wii @d438887212
+Zelda | Koji Kondo | The Legend of Zelda Theme | The Legend of Zelda @d4454236241
+Zelda | Koji Kondo | Lost Woods | The Legend of Zelda;Zelda Ocarina of Time;Ocarina of Time @d4342404722
+Zelda | Koji Kondo | Song of Storms | The Legend of Zelda;Zelda Ocarina of Time;Ocarina of Time @d4342404762
+Zelda | Koji Kondo | Gerudo Valley | The Legend of Zelda;Zelda Ocarina of Time;Ocarina of Time @d4342404772
+Pokémon | Junichi Masuda | Opening | Pokémon Rouge;Pokémon Bleu;Pokémon Jaune @d4339413862
+Pokémon | Le Club des Juniors | Attrapez-les tous ! | Pokemon @d84793863
+Animal Crossing | Kazumi Totaka | Animal Crossing New Horizons | Animal Crossing New Horizons @d912841712
+Donkey Kong | David Wise | Donkey Kong Country Theme | Donkey Kong Country @d4339413832
+Super Smash Bros. | Nintendo | Lifelight | Smash Bros;Super Smash Bros Ultimate;Smash @d3148364991
+Kirby | Jun Ishikawa | Gourmet Race | Kirby Super Star @d4339413852
+Professeur Layton | Tomohito Nishiura | Professor Layton's Theme | Layton;Professor Layton @d1488131402
+# classiques : jeu
+Tetris | Hirokazu Tanaka | Korobeiniki | Tétris @d4339413752
+Pac-Man | Toshio Kai | Pac-Man Theme | Pacman @d4339413782
+Sonic | Masato Nakamura | Green Hill Zone | Sonic the Hedgehog @d1402032692
+Street Fighter | Capcom Sound Team | Guile's Theme | Street Fighter 2;Street Fighter II @d2705684212
+Mortal Kombat | The Immortals | Techno Syndrome @d441426162
+Crash Bandicoot | Josh Mancell | Crash Bandicoot Theme | Crash @d4339414032
+Tomb Raider | Nathan McCree | Tomb Raider Theme @d1930578607
+Final Fantasy VII | Nobuo Uematsu | One-Winged Angel | Final Fantasy;Final Fantasy 7;FF7 @d2192152267
+Les Sims | Mark Mothersbaugh | Sims 2 Theme | Sims;Les Sims 2;The Sims @d862071782
+Les Sims | Steve Jablonsky | The Sims 3 Theme | Sims;Les Sims 3;The Sims @d977459372
+Guitar Hero | DragonForce | Through the Fire and Flames | Guitar Hero 3;Guitar Hero III @d2213095667
+Rayman | Christophe Héral | Rayman Legends Main Theme | Rayman Legends @d4357182192
+# actuels : jeu
+Minecraft | C418 | Sweden @d3765726752
+Minecraft | C418 | Subwoofer Lullaby @d3765726602
+Minecraft | C418 | Wet Hands @d3765726702
+Minecraft | C418 | Minecraft @d3765726652
+Fortnite | Epic Games | Battle Royale Main Theme | Fortnite Battle Royale @d492551752
+Fortnite | Epic Games | Default Dance | Fortnite Battle Royale @d627031642
+GTA San Andreas | Michael Hunter | Grand Theft Auto: San Andreas | GTA;San Andreas;Grand Theft Auto San Andreas @d2461610925
+GTA IV | Michael Hunter | Soviet Connection | GTA;GTA 4;Grand Theft Auto IV @d2023250297
+GTA V | Oh No | Welcome to Los Santos | GTA;GTA 5;Grand Theft Auto V @d2023238017
+GTA Vice City | Lex Horton | Grand Theft Auto: Vice City | GTA;Vice City;Grand Theft Auto Vice City @d3199067361
+Angry Birds | Ari Pulkkinen | Angry Birds Theme @d1899511177
+Clash of Clans | Supercell | Main Theme | COC @d125703606
+Among Us | Innersloth | Among Us Theme @d1124750982
+Subway Surfers | Subway Surfers | Subway Surfers Main Theme | Subway Surfer @d1397984092
+Geometry Dash | ForeverBound | Stereo Madness @d346043141
+Plants vs. Zombies | Laura Shigihara | Grasswalk | Plantes contre zombies;Plants vs Zombies @d820650062
+Rocket League | Kaskade | Flip Reset @d1158170372
+Fall Guys | Jukio Kallio | Everybody Falls @d1038150622
+League of Legends | League of Legends | Warriors | LoL @d3497474751
+League of Legends | League of Legends | Legends Never Die | LoL @d3497475851
+League of Legends | K/DA | POP/STARS | LoL @d3497815281
+League of Legends | League of Legends | Get Jinxed | LoL @d3504588861
+Valorant | Grabbitz | Die For You @d3504208471
+Five Nights at Freddy's | The Living Tombstone | Five Nights at Freddy's | FNAF;Freddy @d936965532
+Undertale | Toby Fox | MEGALOVANIA @d413935242
+# aventure : jeu
+Assassin's Creed | Jesper Kyd | Ezio's Family | Assassin's Creed 2;Assassin's Creed II @d4602681
+Assassin's Creed | Brian Tyler | Black Flag Main Theme | Assassin's Creed 4;Assassin's Creed Black Flag;Black Flag @d74599153
+Skyrim | Jeremy Soule | Dragonborn | The Elder Scrolls;The Elder Scrolls V @d3627500332
+Halo | Martin O'Donnell & Michael Salvatori | Halo Theme @d2239340967
+Call of Duty | Hans Zimmer | Modern Warfare 2 Opening Titles | COD;Call of Duty Modern Warfare 2;Modern Warfare 2 @d1159495782
+Call of Duty | Kevin Sherwood | Damned | COD;Call of Duty Zombies;Call of Duty Black Ops;Black Ops @d1159504932
+The Last of Us | Gustavo Santaolalla | The Last of Us | Last of Us @d67770820
+The Witcher 3 | Marcin Przybyłowicz | Geralt of Rivia | The Witcher;Witcher @d448311842
+Red Dead Redemption II | Daniel Lanois | That's The Way It Is | Red Dead Redemption;Red Dead;Red Dead Redemption 2;RDR2 @d688442502
+Cyberpunk 2077 | Rosa Walton | I Really Want to Stay at Your House | Cyberpunk @d1144909952
+God of War | Bear McCreary | God of War @d484077812
+Uncharted | Greg Edmonson | Nate's Theme @d1240947622
+Elden Ring | Tsukasa Saitoh | Elden Ring @d1892294737
+World of Warcraft | Jason Hayes | Legends of Azeroth | WoW;Warcraft @d3338140571

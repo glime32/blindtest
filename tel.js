@@ -257,7 +257,8 @@ const gestes = {
   voir() {
     const b = app.querySelector("[data-a=voir]");
     b.disabled = true;
-    demander({ type: "suivant" }).catch(() => { b.disabled = false; });
+    demander({ type: "suivant" }).catch(() => {});
+    setTimeout(() => { b.disabled = false; }, 1000);
   },
   juger: x => demander({ type: "juger", v: x }).catch(() => {}),
   finir() { if (ui.finir) { ui.finir = false; return demander({ type: "finir" }).catch(() => {}); } ui.finir = true; afficher(); setTimeout(() => { ui.finir = false; if (entre) afficher(); }, 3000); },
@@ -271,7 +272,7 @@ document.addEventListener("click", e => {
 // Le buzz part dès que le doigt touche, pas quand il se lève.
 document.addEventListener("pointerdown", e => {
   const b = e.target.closest("[data-a=buzz]");
-  if (b && !b.disabled) demander({ type: "buzz" }).catch(() => {});
+  if (b && !b.disabled) demander({ type: "buzz", n: v.manche }).catch(() => {});
 });
 document.addEventListener("keydown", e => {
   if (e.key !== "Enter") return;

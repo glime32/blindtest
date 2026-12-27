@@ -1,0 +1,541 @@
+= soiree | Variété et soirée | chanson
+# variété
+Michel Sardou | Les lacs du Connemara
+Michel Sardou | La maladie d'amour
+Michel Sardou | Je vais t'aimer
+Michel Sardou | En chantant
+Jean-Jacques Goldman | Quand la musique est bonne
+Jean-Jacques Goldman | Envole-moi
+Jean-Jacques Goldman | Encore un matin
+Jean-Jacques Goldman | Je te donne
+Jean-Jacques Goldman | Il suffira d'un signe
+Jean-Jacques Goldman | On ira
+Téléphone | Un autre monde
+Téléphone | Ça (c'est vraiment toi)
+Téléphone | New York avec toi
+Indochine | L'aventurier
+Indochine | J'ai demandé à la lune
+Indochine | 3e sexe
+Indochine | Trois nuits par semaine
+France Gall | Ella, elle l'a
+France Gall | Résiste
+France Gall | Il jouait du piano debout
+Daniel Balavoine | Le chanteur
+Daniel Balavoine | L'Aziza
+Daniel Balavoine | Tous les cris les S.O.S.
+Johnny Hallyday | Allumer le feu
+Johnny Hallyday | Que je t'aime
+Johnny Hallyday | Gabrielle
+Johnny Hallyday | L'envie
+Johnny Hallyday | Marie
+Claude François | Alexandrie Alexandra
+Claude François | Cette année-là
+Claude François | Comme d'habitude
+Claude François | Magnolias for Ever
+Joe Dassin | Les Champs-Élysées
+Joe Dassin | L'été indien
+Joe Dassin | Et si tu n'existais pas
+Joe Dassin | Dans les yeux d'Émilie
+Dalida | Laissez-moi danser
+Dalida | Gigi l'amoroso
+Dalida | Mourir sur scène
+Dalida | Paroles, paroles
+Édith Piaf | Non, je ne regrette rien
+Édith Piaf | La vie en rose
+Édith Piaf | La foule
+Édith Piaf | L'hymne à l'amour
+Charles Aznavour | La bohème
+Charles Aznavour | Emmenez-moi
+Charles Aznavour | For me formidable
+Jacques Brel | Ne me quitte pas
+Jacques Brel | Amsterdam @d137676467
+Renaud | Mistral gagnant
+Renaud | Dès que le vent soufflera
+Francis Cabrel | Je l'aime à mourir
+Francis Cabrel | La corrida
+Francis Cabrel | Petite Marie
+Alain Souchon | Foule sentimentale
+Alain Bashung | Gaby oh Gaby
+Alain Bashung | La nuit je mens
+Serge Gainsbourg | Bonnie and Clyde
+Nino Ferrer | Le Sud
+Nino Ferrer | Les cornichons
+Jacques Dutronc | Il est cinq heures, Paris s'éveille
+Jacques Dutronc | J'aime les filles
+Jacques Dutronc | Et moi, et moi, et moi
+Michel Polnareff | On ira tous au paradis
+Michel Polnareff | Lettre à France
+Michel Berger | Le paradis blanc
+Michel Fugain | Une belle histoire | Michel Fugain et le Big Bazar
+Michel Delpech | Pour un flirt
+Gérard Lenorman | La ballade des gens heureux
+Christophe | Aline
+Christophe | Les mots bleus
+Véronique Sanson | Amoureuse
+Vanessa Paradis | Joe le taxi
+Patrick Bruel | Casser la voix
+Patrick Bruel | Place des grands hommes
+Mylène Farmer | Désenchantée
+Mylène Farmer | Libertine
+Mylène Farmer | Pourvu qu'elles soient douces
+Étienne Daho | Tombé pour la France
+Céline Dion | Pour que tu m'aimes encore
+Céline Dion | J'irai où tu iras
+Florent Pagny | Ma liberté de penser
+Florent Pagny | Savoir aimer
+Marc Lavoine | Elle a les yeux revolver
+Julien Clerc | Ma préférence
+Maxime Le Forestier | San Francisco
+Noir Désir | Le vent nous portera
+Noir Désir | L'homme pressé
+Louise Attaque | J't'emmène au vent
+Louise Attaque | Ton invitation
+Michel Sardou | Être une femme @d882931
+Michel Sardou | La java de Broadway @d2294374
+Michel Sardou | Afrique adieu @d774810102
+Michel Sardou | Rouge @d908813
+Jean-Jacques Goldman | Au bout de mes rêves @d7120484
+Jean-Jacques Goldman | Comme toi @d7120485
+Jean-Jacques Goldman | Là-bas @d582157
+Jean-Jacques Goldman | Puisque tu pars @d582165
+Johnny Hallyday | Je te promets @d2308590
+Johnny Hallyday | Quelque chose de Tennessee @d2461757
+Claude François | Le mal aimé @d535691
+Claude François | Bélinda @d535666
+Claude François | Le lundi au soleil @d535660
+Dalida | Monday, Tuesday... Laissez-moi danser @d1149273
+France Gall | Si maman si @d61424388
+France Gall | Poupée de cire, poupée de son @d639971642
+France Gall | Diego libre dans sa tête @d61397421
+France Gall | Musique @d46328881
+Michel Berger | La groupie du pianiste @d46280411
+Michel Berger | Vivre @d1925818467
+Michel Berger | Chanter pour ceux qui sont loin de chez eux @d46279231
+Michel Berger | Quelques mots d'amour @d46280471
+Daniel Balavoine | Sauver l'amour @d1157007172
+Daniel Balavoine | Je ne suis pas un héros @d886322
+Daniel Balavoine | Mon fils ma bataille @d886320
+Daniel Balavoine | Quand on arrive en ville @d789203012
+Francis Cabrel | Encore et encore @d72064788
+Francis Cabrel | Je t'aimais, je t'aime, je t'aimerai @d72066529
+Francis Cabrel | L'encre de tes yeux @d72064755
+Renaud | Manhattan-Kaboul @d624630922
+Renaud | Morgane de toi @d69125492
+Renaud | Laisse béton @d69125500
+Renaud | Hexagone @d128093263
+Alain Souchon | La ballade de Jim @d3370295
+Alain Souchon | J'ai dix ans @d2242551
+Alain Souchon | L'amour à la machine @d3371749
+Alain Souchon | Le baiser @d3088316
+Indochine | 3 nuits par semaine @d1048898
+Indochine | La vie est belle @d402757442
+Indochine | Nos célébrations @d960695062
+Indochine | Victoria @d2979047541
+Téléphone | Cendrillon @d3256397
+Téléphone | Ça c'est vraiment toi @d3135725
+Téléphone | Le Jour s'est levé @d114339092
+Téléphone | La Bombe humaine @d3256040
+Louise Attaque | Léa @d983258
+Louise Attaque | Les nuits parisiennes @d983248
+Mylène Farmer | Sans contrefaçon @d2157280
+Étienne Daho | Le Premier jour @d3456566
+Étienne Daho | Week-end à Rome @d775737962
+Étienne Daho | Comme un boomerang @d3457053
+Vanessa Paradis | Dès que j'te vois @d906719
+Vanessa Paradis | Divine idylle @d906716
+Vanessa Paradis | Il y a @d5169813
+Joe Dassin | Siffler sur la colline @d561690
+Joe Dassin | À toi @d561702
+Joe Dassin | L'équipe à Jojo @d561694
+Joe Dassin | Salut les amoureux @d561682
+Michel Polnareff | Love Me, Please Love Me @d1150880
+Michel Polnareff | Goodbye Marylou @d557337022
+Michel Polnareff | La poupée qui fait non @d1150885
+Jacques Dutronc | Les cactus @d540428
+Jacques Dutronc | L'opportuniste @d540434
+Jacques Dutronc | Fais pas ci, fais pas ça @d540433
+Charles Aznavour | Hier encore @d3148151
+Charles Aznavour | Comme Ils Disent @d3148132
+Édith Piaf | Milord @d3156607
+Édith Piaf | Hymne à l'amour @d29190691
+Édith Piaf | L'homme a la moto @d64550218
+Jacques Brel | Vesoul @d2266776
+Jacques Brel | Quand on n'a que l'amour @d931797
+Jacques Brel | La Valse à mille temps @d70780721
+Jacques Brel | La chanson des vieux amants @d2297147
+Serge Gainsbourg | Je suis venu te dire que je m'en vais @d89077407
+Serge Gainsbourg | La javanaise @d508426542
+Serge Gainsbourg | Initials B.B. @d119874072
+Nino Ferrer | La Rua Madureira @d1108106
+Gérard Lenorman | Si J'Etais President @d3418035441
+Gérard Lenorman | Voici les clés @d1041861
+Michel Fugain | Fais comme l'oiseau @d3786033532
+Michel Fugain | Je n'aurai pas le temps @d2445017
+Michel Fugain | Attention Mesdames et Messieurs @d568102
+Michel Fugain | Chante... @d2307760985
+Michel Delpech | Le chasseur @d2422118
+Michel Delpech | Wight Is Wight @d3711783622
+Michel Delpech | Chez Laurette @d2232685
+Michel Delpech | Quand j'étais chanteur @d1572075
+Véronique Sanson | Chanson sur ma drôle de vie @d800613
+Véronique Sanson | Besoin de personne @d800582
+Véronique Sanson | Rien que de l'eau @d800788
+Véronique Sanson | Vancouver @d800659
+Julien Clerc | Femmes... Je vous aime @d68641704
+Julien Clerc | Ce n'est rien @d3105615
+Julien Clerc | Mélissa @d3105627
+Julien Clerc | Laissons entrer le soleil @d617719232
+Maxime Le Forestier | Mon frère @d12711453
+Maxime Le Forestier | Né quelque part @d2270444
+Marc Lavoine | Le parking des anges @d742375952
+Marc Lavoine | Dis-moi que l'amour @d371635831
+Marc Lavoine | Toi Mon Amour @d2527464
+Florent Pagny | Et un jour une femme @d2359145325
+Florent Pagny | Chanter @d984203
+Alain Bashung | Vertige de l'amour @d2238913
+Alain Bashung | Osez Joséphine @d983903
+# soirée
+Patrick Sébastien | Les sardines
+Patrick Sébastien | Le petit bonhomme en mousse @d2186142
+Patrick Hernandez | Born to Be Alive
+Gilbert Montagné | On va s'aimer
+Gilbert Montagné | Les sunlights des tropiques
+Début de Soirée | Nuit de folie
+Images | Les démons de minuit | Émile et Images
+Jean-Pierre Mader | Macumba
+Desireless | Voyage, voyage
+Peter & Sloane | Besoin de rien, envie de toi
+Philippe Lavil | Il tape sur des bambous
+La Compagnie Créole | C'est bon pour le moral
+La Compagnie Créole | Le bal masqué
+Zouk Machine | Maldòn
+Kassav' | Zouk la sé sèl médikaman nou ni
+Kaoma | Lambada
+Gipsy Kings | Bamboléo
+Gipsy Kings | Djobi, Djoba
+Licence IV | Viens boire un p'tit coup à la maison
+Jean-Luc Lahaye | Femme que j'aime
+Cookie Dingler | Femme libérée
+Lio | Banana Split
+Plastic Bertrand | Ça plane pour moi
+Rita Mitsouko | Marcia Baïla | Les Rita Mitsouko
+Rita Mitsouko | Andy | Les Rita Mitsouko
+Caroline Loeb | C'est la ouate
+Partenaire Particulier | Partenaire particulier
+Niagara | L'amour à la plage
+Émile et Images | Corps à corps
+Gold | Capitaine abandonné
+Gold | Plus près des étoiles
+Jean Schultheis | Confidence pour confidence
+Bernard Minet | Bioman
+Larusso | Tu m'oublieras
+Ophélie Winter | Dieu m'a donné la foi
+Khaled | Aïcha
+Khaled | Didi
+Khaled | C'est la vie
+Taha Khaled Faudel | Abdel Kader | Khaled ; Rachid Taha ; Faudel ; 1, 2, 3 Soleils
+Cheb Mami | Parisien du Nord
+Faudel | Tellement N'brick
+Zebda | Tomber la chemise
+Matmatah | Lambé an dro
+Tri Yann | La jument de Michao
+Tryo | L'hymne de nos campagnes
+Manu Chao | Me gustas tu
+Manu Chao | Clandestino
+Magic System | 1er Gaou
+Magic System | Zouglou Dance
+Bob Sinclar | World, Hold On
+Bob Sinclar | Love Generation
+Alizée | Moi... Lolita
+Philippe Katerine | Louxor j'adore | Katerine
+Stromae | Alors on danse
+Stromae | Papaoutai
+Stromae | Formidable
+Stromae | Tous les mêmes
+Collectif Métissé | Laisse tomber tes problèmes
+Marc Antoine | Tant besoin de toi
+Colonel Reyel | Celui
+Keen'V | J'aimerais trop
+Clara Luciani | La grenade
+Clara Luciani | Respire encore
+Angèle | Balance ton quoi
+Angèle | Tout oublier
+Angèle | Bruxelles je t'aime
+Juliette Armanet | Le dernier jour du disco
+Vianney | Je m'en vais
+Kendji Girac | Color Gitano
+Kendji Girac | Andalouse
+Louane | Avenir
+Christophe Maé | On s'attache
+Zaz | Je veux
+Pierre de Maere | Un jour je marierai un ange
+Zaho de Sagazan | La symphonie des éclairs
+Soprano | À la vie à l'amour
+Soprano | Cosmo
+Niagara | Pendant que les champs brûlent @d984872
+Niagara | J'ai vu @d2270687
+Images | Corps à corps @d4108061
+Début de Soirée | La vie la nuit @d14515361
+Desireless | John @d464410332
+Gold | Ville de lumière @d3785977722
+Gold | Laissez-nous chanter @d3785977622
+Kendji Girac | Elle m'a aimé @d98356884
+Kendji Girac | Conmigo @d98356888
+Stromae | Ma Meilleure Ennemie @d3289333861
+Stromae | L’enfer @d1674114577
+Stromae | carmen @d69879256
+Stromae | Ta fête @d69879249
+Christophe Maé | La lune @d3760706922
+Christophe Maé | Y'a que de l'amour chez toi @d3790399122
+Vianney | D'or et d'étain @d4160528852
+Vianney | J'ai menti @d4288566592
+Angèle | Flemme @d546875662
+Clara Luciani | Le reste @d1366461792
+Clara Luciani | Amour toujours @d1366461832
+Juliette Armanet | A la Folie @d455225312
+Louane | On était beau @d416171292
+Zaho de Sagazan | Dis-moi que tu m'aimes @d2206500537
+Tryo | Toi et moi @d56889651
+Tryo | Mam'selle bulle @d915301832
+Zebda | Oualalaradime @d2277543
+Zebda | Le bruit et l'odeur @d919714
+La Compagnie Créole | Bons baisers de Fort-De-France @d13025824
+La Compagnie Créole | Ça fait rire les oiseaux @d13025820
+La Compagnie Créole | Ba Moin En Ti Bo @d13025826
+La Compagnie Créole | Vive le Douanier Rousseau @d13025823
+Kassav' | Syé Bwa @d141665481
+Kassav' | Siwo @d135944328
+Kassav' | Kolé Séré @d135944344
+Kassav' | Ou Lé @d135944326
+Zouk Machine | Sove lanmou @d62605726
+MAGIC SYSTEM | Magic in the Air @d77698470
+MAGIC SYSTEM | Ambiance à l'africaine @d7827696
+MAGIC SYSTEM | Chérie Coco @d9997935
+MAGIC SYSTEM | TAPER POTO @d4422762731
+Khaled | Bakhta @d2448444
+Faudel | Mon pays @d391533052
+Faudel | Tellement je t'aime @d391533072
+Gipsy Kings | Volare @d958716372
+Gipsy Kings | A Mi Manera @d958647872
+Patrick Sebastien | Tourner les serviettes @d2186141
+Licence IV | Viens boire un petit coup a la maison @d263290
+Philippe Katerine | La banane @d7045888
+Philippe Katerine | Des Bisoux @d7045885
+Manu Chao | Bongo Bong @d71590747
+Manu Chao | Je ne t'aime plus @d71590748
+Matmatah | L'apologie @d17143862
+Matmatah | Les moutons @d17143866
+Tri Yann | Les prisons de Nantes @d2282331
+Tri Yann | Le loup le renard et la belette @d553711982
+Gilbert Montagné | J'ai le blues de toi @d1142343
+Gilbert Montagné | Liberté @d1142342
+Jean-Luc Lahaye | Papa Chanteur @d2228892
+Jean-Luc Lahaye | Débarquez-Moi @d2228891
+Philippe Lavil | Elle Préfère L'Amour En Mer @d552428
+Lio | Le banana split @d2417394
+Lio | Fallait pas commencer @d122543028
+Lio | Amoureux solitaires @d122545118
+# autres
+Laurent Voulzy | Rockollection @d632222
+Laurent Voulzy | Le pouvoir des fleurs @d1082083
+Laurent Voulzy | Belle-Île-en-Mer, Marie-Galante @d2170521
+Laurent Voulzy | Jeanne @d14882624
+Les Rita Mitsouko | Marcia Baïla @d355774881
+Les Rita Mitsouko | C'est comme ça @d355704321
+Les Rita Mitsouko | Andy @d355704311
+Jeanne Mas | En rouge et noir @d3099820
+Jeanne Mas | Toute première fois @d3099813
+Jeanne Mas | Johnny, Johnny @d3099816
+Jeanne Mas | Sauvez-moi @d3099809
+Françoise Hardy | Comment te dire adieu @d4328867092
+Françoise Hardy | Le temps de l'amour @d540006
+Françoise Hardy | Mon amie la rose @d7956107
+Georges Brassens | Les copains d'abord @d2420855
+Georges Brassens | Les passantes @d2305243
+Georges Brassens | La Mauvaise Réputation @d14396298
+Hugues Aufray | Santiano @d2235136
+Hugues Aufray | Stewball @d2150023
+Sheila | Spacer @d740773
+Sheila | Bang Bang @d687712
+Sheila | Vous les copains @d5511399
+Sylvie Vartan | L'amour c'est comme une cigarette @d3786102682
+Sylvie Vartan | La Maritza @d3786127122
+Sylvie Vartan | Nicolas @d3786050362
+Eddy Mitchell | Couleur menthe à l'eau @d14268341
+Eddy Mitchell | Pas de boogie woogie @d2269602
+Eddy Mitchell | La dernière séance @d923186
+Nicoletta | Mamy Blue @d1124189
+Nicoletta | Il est mort le soleil @d1125186
+Mike Brant | Qui saura @d3121387
+Mike Brant | Laisse moi t'aimer @d3121388
+Mike Brant | C'est comme ça que je t'aime @d2647040082
+Mike Brant | Rien qu'une larme @d3099777
+Bernard Lavilliers | Idées noires @d2307737
+Bernard Lavilliers | On The Road Again @d1126389
+Yves Duteil | Prendre un enfant @d365936121
+Serge Lama | Je suis malade @d2326603
+Serge Lama | D'aventures en aventures @d1121033
+Serge Lama | Les p'tites femmes de Pigalle @d1121057
+Pierre Bachelet | Les corons @d100936224
+Pierre Bachelet | Elle est d'ailleurs @d1060044
+Didier Barbelivien | À toutes les filles @d814553392
+Didier Barbelivien | Elsa @d814553402
+Herbert Leonard | Pour le plaisir @d142785622
+Herbert Leonard | Quand tu m'aimes @d142785690
+Herbert Leonard | Amoureux fous @d142785686
+François Feldman | Les valses de Vienne @d929610
+François Feldman | Joue pas @d929601
+François Feldman | Joy @d1168847
+François Feldman | Rien que pour toi @d929595
+Pascal Obispo | Lucie @d3471092231
+Pascal Obispo | Tombé pour elle @d3471272911
+Pascal Obispo | Ceux qui restent @d4280601332
+Pascal Obispo | Il faudrait que pleuve l’amour @d3939568161
+Calogero | Un Jour Au Mauvais Endroit @d78516612
+Calogero | 1987 @d429944902
+Calogero | Si seulement je pouvais lui manquer @d132629132
+Zazie | Je suis un homme @d2576083
+Zazie | Peu importe @d3982631071
+Zazie | J'envoie valser @d1085736
+Zazie | Rue de la Paix @d2576099
+Patricia Kaas | Mon mec à moi @d2425914
+Patricia Kaas | Il me dit que je suis belle @d5106308
+Patricia Kaas | Mademoiselle chante le blues @d2425929
+Patricia Kaas | Quand Jimmy dit @d2425924
+Lara Fabian | Tu Es Mon Autre @d80920774
+Lara Fabian | Tout @d80921586
+Lara Fabian | Je T’aime @d80921604
+Hélène Ségara | Il y a trop de gens qui t'aiment @d907396
+Hélène Ségara | Elle, tu l'aimes @d907399
+Garou | Seul @d871452
+M. Pokora | Tombé @d662153222
+M. Pokora | Déjà vu @d4453023161
+M. Pokora | Les planètes @d641517922
+Claudio Capéo | Si j'avais su @d1934307187
+Claudio Capéo | Qu'est-ce qu'il me restera ? @d3574381651
+Amir | On dirait @d123494360
+Amir | Longtemps @d581235412
+Amir | Carrousel @d1072855592
+Pierre Garnier | Ceux qu'on était @d2642921822
+Pierre Garnier | L'horizon @d2787705102
+SANTA | Popcorn Salé @d1682630947
+SANTA | Recommence-moi @d2754899851
+SANTA | Dis-moi oui @d3532091011
+Tiken Jah Fakoly | Plus rien ne m'étonne @d125534414
+Tiken Jah Fakoly | Africain à Paris @d125534422
+Les Négresses Vertes | Sous le soleil de Bodega @d355615581
+Les Négresses Vertes | Voilà l'été @d355628701
+Les Négresses Vertes | Zobi la mouche @d355635601
+Francky Vincent | Fruit de la passion @d915362462
+Francky Vincent | Tu veux mon zizi @d841665062
+Francky Vincent | Vas y Francky c'est Bon @d842556542
+Rachid Taha | Ya Rayah @d2120967
+Rachid Taha | Écoute-moi camarade @d1571920
+Boney M. | Sunny @d3409416781
+Boney M. | Rivers of Babylon @d968798
+Village People | In The Navy @d3809085952
+Village People | Macho Man @d3807492342
+Village People | Go West @d3809085962
+Gloria Gaynor | I Am What I Am @d76485944
+Gloria Gaynor | Never Can Say Goodbye @d975367
+Gloria Gaynor | Can't Take My Eyes from You @d4131414
+Donna Summer | Hot Stuff @d538706952
+Donna Summer | Bad Girls @d538706962
+Donna Summer | I Feel Love @d1560033
+Earth, Wind & Fire | Let's Groove @d27533911
+Earth, Wind & Fire | Boogie Wonderland @d27533081
+Earth, Wind & Fire | Fantasy @d487484162
+Kool & The Gang | Celebration @d95873824
+Kool & The Gang | Get Down On It @d94556154
+Kool & The Gang | Fresh @d541622012
+Kool & The Gang | Ladies Night @d541625242
+Chic | Le Freak @d72060062
+Chic | Good Times @d6614292
+Chic | I Want Your Love @d69863389
+Sister Sledge | We Are Family @d846327
+Sister Sledge | He's the Greatest Dancer @d691615
+Sister Sledge | Thinking of You @d6640574
+Diana Ross | I'm Coming Out @d4677575
+Diana Ross | Love Hangover @d2602268
+Diana Ross | Chain Reaction @d3436849
+Diana Ross | Ain't No Mountain High Enough @d729586022
+Cerrone | Supernature @d1013210122
+Ottawan | Qui va garder mon crocodile cet été? @d1436238622
+Ottawan | T'es OK, T'es Bath, T'es In @d1436238652
+Ottawan | D.I.S.C.O. @d1431802592
+Haddaway | Rock My Heart @d3782896912
+Vengaboys | We Like To Party! @d1802244617
+Vengaboys | Up & Down @d1802290987
+Vengaboys | To Brazil! @d1802244677
+Vengaboys | Shalala Lala @d1802244767
+Aqua | Turn Back Time @d1115051
+Aqua | Doctor Jones @d1115046
+Aqua | Lollipop @d1115049
+Snap! | Ooops Up @d3783188372
+2 Unlimited | No Limit @d134706074
+2 Unlimited | Tribal Dance @d134706076
+Culture Beat | Mr. Vain @d29794781
+Scatman John | Scatman @d99360002
+Scatman John | Scatman's World @d99359996
+Lou Bega | Mambo No.5 @d78934975
+Mano Negra | Mala Vida @d370304431
+Mano Negra | Pas assez de toi @d370304561
+Soldat Louis | Du rhum des femmes @d10489875
+Les Innocents | Un homme extraordinaire @d355615151
+Les Innocents | L'autre Finistère @d355615171
+Les Innocents | Colore @d355704171
+L'Affaire Louis' Trio | Mobilis In Mobile @d2602013
+Pow woW | Le lion est mort ce soir @d2149986
+Pow woW | Le chat @d2149985
+Richard Cocciante | Le coup de soleil @d3897156851
+Richard Cocciante | Marguerite @d3897161861
+Umberto Tozzi | Ti Amo @d1357589612
+Umberto Tozzi | Tu @d1351336652
+Umberto Tozzi | Gloria @d84718345
+Ricchi e Poveri | Sarà perché ti amo @d636405
+Ricchi e Poveri | Mamma Maria @d636403
+Gigi D'Agostino | Bla Bla Bla @d61057255
+Gigi D'Agostino | L'Amour Toujours @d61751399
+Gigi D'Agostino | The Riddle @d61419158
+Eros Ramazzotti | Una storia importante @d604845
+Eros Ramazzotti | Più bella cosa @d604840
+Eros Ramazzotti | Cose della vita @d605066
+Laura Pausini | La solitudine @d760199
+Laura Pausini | On n'oublie jamais rien, on vit avec @d907374
+Zucchero | Baila Morena @d1565238
+Zucchero | Senza Una Donna @d1087180
+Al Bano & Romina Power | Felicità @d1005379
+Al Bano & Romina Power | Ci sarà @d1005387
+Carlos | Big bisous @d705016622
+Carlos | Papayou @d705016602
+Carlos | Le tirelipimpon @d3409757
+Annie Cordy | La Bonne Du Curé @d3783354092
+Annie Cordy | Tata Yoyo @d3785416142
+Elli & Jacno | Main dans la main @d12269955
+Taxi Girl | Cherchez le garçon @d5645692
+Axel Bauer | À ma place @d922213
+Axel Bauer | Cargo @d3145846901
+Jean-Louis Aubert | Juste une illusion @d3125436
+Jean-Louis Aubert | Alter ego @d3088341
+Raphaël | Et dans 150 ans @d3129435
+Raphaël | Sur la route @d3299776
+Bénabar | L'effet papillon @d2243411
+Bénabar | Je suis de celles @d838081
+Bénabar | Quatre murs et un toit @d15723843
+Bénabar | Y'a une fille qu'habite chez moi @d631697
+Vincent Delerm | Fanny ardant et moi @d605653282
+Cali | Elle m'a dit @d3092237
+Cali | C'est quand le bonheur ? @d3092236
+Superbus | Lola @d3198384621
+Superbus | Ça mousse @d1180682
+Superbus | Addictions @d6970163
+Kyo | Le Graal @d76108761
+Kyo | Brûlant @d4378786651
+Luke | La sentinelle @d2312106
+Dionysos | Song For Jedi @d2712475
+Shaka Ponk | I'm Picky @d4126792631
+Shaka Ponk | My Name Is Stain @d4126793151
+Skip the Use | Nameless World @d75345469
+Skip the Use | Etre heureux @d75345476
+TRUST | Antisocial @d606908
+TRUST | Le mitard @d1040201

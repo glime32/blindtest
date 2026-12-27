@@ -167,8 +167,10 @@ with sync_playwright() as p:
                         tele.wait_for_timeout(1200); photo(tele, "buzz"); photo(b, "tel-buzzeur"); photo(h, "tel-arbitre")
                         phase("revele", 12); dire("réponse donnée", round(time.time() - d, 1), "s après le buzz"); tele.wait_for_timeout(1200)
                         photo(tele, "buzz-reponse"); photo(h, "tel-trancher")
-                    elif n % 2: tele.keyboard.press("Enter")
-                    else: h.click("[data-a=voir]")
+                    else:
+                        tele.wait_for_timeout(900) # la télé ignore un « Suivant » qui suit le buzz de trop près
+                        if n % 2: tele.keyboard.press("Enter")
+                        else: h.click("[data-a=voir]")
                     phase("revele", 3); h.wait_for_selector("[data-a=juger]"); tele.wait_for_timeout(700)
                     if n == 2: dire("réponse demandée :", round(time.time() - d, 1), "s après le buzz")
                     h.click("[data-v=non]" if n in (2, 5) else "[data-v=tout]")

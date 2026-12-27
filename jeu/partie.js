@@ -11,7 +11,6 @@ const AVATARS = 12;
 const REPONDRE = 10000; // le temps de parler après un buzz
 const REPONSE = 18000; // la réponse à l'écran ; la moitié une fois que l'hôte a tranché un buzz
 const BUZZ = { tout: 1000, moitie: 500, non: -500 };
-const TOP = { id: "top", nom: "Top du moment", type: "chanson", playlist: 1109890291 };
 
 const melanger = l => {
   const m = l.slice();
@@ -63,9 +62,16 @@ function ciblesDe(p, type) {
   return [{ cle: "artiste", valeurs: p.a.split(/\s(?:&|et|and|x|feat\.?|ft\.?)\s|, /i).concat(p.a, p.al || []) }, titre];
 }
 
+// Une liste rangée du plus connu au moins connu, par époques : les plus connus d'abord, à peu près, et une époque après l'autre.
+function parEpoques(l) {
+  const epoques = new Map();
+  l.forEach(p => epoques.set(p.g, (epoques.get(p.g) || []).concat(p)));
+  const files = melanger([...epoques.values()].map(e => e.map((p, i) => [i + Math.random() * 25, p]).sort((a, b) => a[0] - b[0]).map(x => x[1])));
+  return l.map((_, i) => files.map(f => f[i])).flat().filter(Boolean);
+}
+
 function tirage(listes, vus) {
-  const files = melanger(listes).map(l => {
-    const m = melanger(l);
+  const files = melanger(listes).map(m => {
     return m.filter(p => !vus.has(cleDe(p))).concat(m.filter(p => vus.has(cleDe(p))));
   });
   const pris = [], tard = [], noms = new Set(), cles = new Set();
@@ -73,8 +79,9 @@ function tirage(listes, vus) {
     for (const f of files) {
       while (f.length) {
         const p = f.shift();
-        if (cles.has(cleDe(p))) continue;
-        cles.add(cleDe(p));
+        const chanson = normaliser(p.a + " " + p.t);
+        if (cles.has(cleDe(p)) || cles.has(chanson)) continue;
+        cles.add(cleDe(p)).add(chanson);
         const n = normaliser(nomDe(p));
         if (noms.has(n)) { tard.push(p); continue; }
         noms.add(n);
@@ -86,7 +93,7 @@ function tirage(listes, vus) {
   return pris.concat(tard);
 }
 
-return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
+return function creerPartie({ musique, morceaux, diffuser, vitesse = 1, noter = () => {} }) {
   const joueurs = new Map();
   const vus = new Set();
   const reglages = { themes: ["rapfr", "pop", "soiree"], libres: [], manches: 15, duree: 20, mode: "qcm" };
@@ -94,7 +101,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   let manches = [], n = 0, total = 0, file = [], pool = [], jouees = [], podium = null;
   let buzz = null, pause = false, minuteur = null;
 
-  const themes = morceaux.themes.concat(TOP);
+  const { themes } = morceaux;
   const themeDe = id => themes.find(t => t.id === id) || reglages.libres.find(t => t.id === id);
   const manche = () => manches[n];
   const apres = () => reglages.duree < 15 && reglages.mode !== "buzzer" ? APRES : 0;
@@ -143,7 +150,6 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     const listes = await Promise.all(reglages.themes.map(async id => {
       const t = themeDe(id);
       if (!t) return [];
-      if (t.playlist && !t.pistes) t.pistes = await musique.liste("playlist", t.playlist, id).catch(() => []);
       return t.pistes || morceaux.pistes.filter(p => p.th === id);
     }));
     if (moi !== passage) return;
@@ -151,7 +157,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     const genres = new Set(pool.filter(p => p.o).map(p => p.e));
     const deja = new Set(pool);
     pool = pool.concat(morceaux.pistes.filter(p => genres.has(p.e) && !deja.has(p)));
-    file = tirage(listes.filter(l => l.length), vus);
+    file = tirage(listes.filter(l => l.length).map(l => (themeDe(l[0].th) || {}).connus ? parEpoques(l) : melanger(l)), vus);
     total = Math.min(total, file.length);
     if (!total) return echouer("Impossible de charger la musique. Vérifie la connexion de la télé.");
     preparer(0, moi);
@@ -218,13 +224,14 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     phase = "ecoute";
     const m = manche();
     m.trouvees = {};
+    m.debut = Date.now();
     dans(duree(), reveler);
     diffuser();
   }
 
-  // « quand » est l'heure d'appui dite par le téléphone : au mieux une seconde et demie avant sa réception.
+  // « quand » est l'heure d'appui dite par le téléphone : au mieux trois dixièmes de seconde avant sa réception.
   const temps = quand => {
-    const retard = Number.isFinite(quand) ? Math.min(1500, Math.max(0, Date.now() - quand)) : 0;
+    const retard = Number.isFinite(quand) ? Math.min(300, Math.max(0, Date.now() - quand)) : 0;
     return Math.max(0, duree() - (reste() + retard) * vitesse);
   };
   const reponse = j => {
@@ -279,26 +286,17 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     peutEtreFinir();
   }
 
-  // Le premier message reçu coupe la musique ; le gagnant est celui qui a appuyé le plus tôt.
-  // Il a dix secondes pour parler, moins si l'hôte montre la réponse avant ; l'hôte dit ensuite si c'était bon.
-  function buzzer(j, quand) {
-    if (pause || reglages.mode !== "buzzer" || (phase !== "ecoute" && !(phase === "buzz" && !buzz.id))) return;
-    const h = Date.now(), appui = Number.isFinite(quand) ? Math.min(h, Math.max(h - 1500, quand)) : h;
-    if (phase === "ecoute") {
-      const celui = buzz = { id: null, appuis: [], reste: reste(), depuis: h };
-      phase = "buzz";
-      dans(REPONDRE, reveler);
-      setTimeout(() => {
-        if (buzz !== celui) return;
-        const p = celui.appuis.filter(x => joueurs.has(x.id)).sort((x, y) => x.temps - y.temps)[0];
-        if (!p) return reprendre();
-        Object.assign(celui, p);
-        diffuser();
-      }, 300);
-    }
-    if (!buzz.appuis.some(x => x.id === j.id)) {
-      buzz.appuis.push({ id: j.id, temps: Math.max(0, duree() - (buzz.reste + buzz.depuis - appui) * vitesse) });
-    }
+  // Le premier buzz reçu gagne, tout de suite. L'heure donnée par un téléphone ne compte pas : une horloge mal réglée
+  // volait le buzz des autres. « n » est la manche que le téléphone affichait : un appui d'avant arrivé en retard est refusé.
+  // Le gagnant a dix secondes pour parler, moins si l'hôte montre la réponse avant ; l'hôte dit ensuite si c'était bon.
+  function buzzer(j, vue, quand) {
+    const vieux = phase === "ecoute" && (vue === undefined ? quand < manche().debut - 2000 : vue !== n + 1);
+    const refus = pause ? "pause" : reglages.mode !== "buzzer" || phase !== "ecoute" ? phase + (buzz ? " de " + joueurs.get(buzz.id).nom : "") : vieux ? "manche d'avant" : "";
+    noter(`buzz ${j.nom} ${refus ? "refusé (" + refus + ")" : "gagne"}, manche du tel ${vue}, horloge ${Math.round(Date.now() - quand)} ms`);
+    if (refus) return;
+    buzz = { id: j.id, debut: Date.now(), temps: Math.max(0, duree() - reste() * vitesse), reste: reste() };
+    phase = "buzz";
+    dans(REPONDRE, reveler);
     diffuser();
   }
 
@@ -432,13 +430,16 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
       joueurs.set(id, { id, secret, nom, avatar, ici: true, parti: Date.now(), ...neuf() });
       if (phase !== "salon") rangs();
     }
+    noter(`${nom} entre`);
     if (!hote || !joueurs.has(hote)) hote = id;
     diffuser();
     return { ok: true, avatar };
   }
 
   function sortir(id) {
-    if (!joueurs.delete(id)) return;
+    if (!joueurs.has(id)) return;
+    noter(joueurs.get(id).nom + " sort");
+    joueurs.delete(id);
     if (phase === "buzz" && buzz.id === id) reprendre();
     if (phase === "revele" && manche().attend === id) { manche().attend = null; dans(REPONSE / 2, suivant); }
     if (hote === id) nouvelHote();
@@ -455,6 +456,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     const j = joueurs.get(id);
     if (!j || j.ici === ici) return;
     j.ici = ici;
+    noter(j.nom + (ici ? " revient" : " ne répond plus"));
     j.parti = Date.now();
     peutEtreFinir();
   }
@@ -509,14 +511,16 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
   }
 
   function avancer() {
-    if (phase === "buzz" && !buzz.id) return;
+    // Un « Suivant » parti juste avant le buzz ne doit pas couper celui qui vient de buzzer.
+    if (phase === "buzz" && Date.now() - buzz.debut < 800 / vitesse) return noter("suivant ignoré, buzz trop récent");
     if (phase === "ecoute" || phase === "buzz") return reveler();
     if (phase === "revele" && manche().attend) return;
     if (phase === "revele" || phase === "classement") { pause = false; return suivant(); }
   }
 
   // Ce que l'hôte et la télécommande ont le droit de faire.
-  function commander(a) {
+  function commander(a, qui = "télé") {
+    if (a.type !== "chercher") noter(`${qui} : ${a.type} ${a.cle || ""} ${a.v ?? ""}`);
     switch (a.type) {
       case "regler": return regler(a.cle, a.v);
       case "lancer": return ["salon", "podium"].includes(phase) ? lancer() : undefined;
@@ -541,9 +545,9 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
       case "choix": return choisir(j, a.i, a.quand);
       case "texte": return ecrire(j, String(a.v || "").slice(0, 100), a.quand);
       case "passer": return passer(j);
-      case "buzz": return buzzer(j, a.quand);
+      case "buzz": return buzzer(j, a.n, a.quand);
       case "sortir": return sortir(j.id);
-      default: return j.id === hote ? commander(a) : undefined;
+      default: return j.id === hote ? commander(a, j.nom) : undefined;
     }
   }
 
@@ -568,7 +572,7 @@ return function creerPartie({ musique, morceaux, diffuser, vitesse = 1 }) {
     };
     if (m) Object.assign(v, { theme: m.theme, genre: m.genre, cibles: m.cibles.map(c => c.cle), dernier: n + 1 >= total, suite: n + 1 < total && manches[n + 1] ? manches[n + 1].theme : "" });
     if ((ouverte || (m && tele)) && reglages.mode === "qcm") v.options = m.options;
-    if (phase === "buzz") v.buzz = { id: buzz.id, premier: buzz.appuis[0].id };
+    if (phase === "buzz") v.buzz = { id: buzz.id };
     if (montre) Object.assign(v, { bonne: m.bonne, attend: m.attend || null, solution: { ...solutionDe(m.piste), pochette: m.pochette, cle: cleDe(m.piste) } });
     if (podium) v.podium = { ...podium, morceaux: jouees };
     return v;
